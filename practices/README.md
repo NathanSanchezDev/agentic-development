@@ -21,3 +21,7 @@ Each guide starts from an engineer’s published account or working repository. 
 4. **Review what to keep.** Track task success, unintended effects and effort. Remove redundant guidance only after the original failure stays covered. Keep project-specific conclusions close to that project.
 
 For the earlier studies of [Lauren Tan and Philipp Schmid](../research/README.md), start with runtime verification and the cost of tool responses. To find these procedures from another workspace, use [handbook search](../integrations/handbook-search.md).
+
+## Adapt a practice to a specific stack
+
+Use the [environment directory](../environments/README.md) to narrow a general practice to the checks you can actually run. The [Lauren Tan crosswalk](../environments/lauren-tan.md) links timestamps and pstack procedures to independent examples.

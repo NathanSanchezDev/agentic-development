@@ -15,3 +15,7 @@ Start from one observed failure. Pick the narrowest change to setup, tooling, co
 ## Maintaining the handbook
 
 Edit the canonical files in `skills/`. Keep optional discovery wrappers aligned. For new Markdown pages, stage only the intended files before rebuilding with `python3 tools/handbook.py build`. Review the generated catalog. Run [validation](README.md#validation) and include a realistic search regression when adding a practice. Never put private work logs, live credentials or customer data in fixtures.
+
+## Adapt to the environment
+
+Select the [environment modules](environments/README.md) that match the actual task. Check access and runtime separately. Do not assume an upgrade, an approved external model or a live desktop. If the required observation needs another operator, provide a concrete test card and mark the result pending.

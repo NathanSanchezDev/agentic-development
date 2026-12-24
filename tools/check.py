@@ -45,7 +45,7 @@ def check():
     count = 0
     sections = ["docs", "examples", "skills", ".agents/skills", "agents", "attributions",
                 "evaluations", "harness", "integrations", "mcp", "patterns", "playbooks",
-                "principles", "research", "practices"]
+                "principles", "research", "practices", "environments"]
     for section in sections:
         if section not in {"docs", "examples", ".agents/skills"}:
             require((ROOT / section / "README.md").is_file(), section)

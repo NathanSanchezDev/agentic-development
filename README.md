@@ -8,6 +8,12 @@ A practical handbook for building and evaluating software with AI agents. **12 p
 
 [Eight field guides](practices/README.md) trace how engineers changed their workflows and give you a local exercise for each. Start with [Mitchell Hashimoto on repeated mistakes](practices/feedback.md), [Matt Pocock on domain language](practices/domain.md) or [Scott Cooper on investigating slow queries](practices/traces.md). Use the [trial record](evaluations/improvement.md) to decide whether a practice helps your project.
 
+## Work within a specific environment
+
+Choose a [standalone environment module](environments/README.md) for [restricted organizations](environments/restricted-access.md), [classic .NET builds](environments/framework-build.md), [Prism for WPF](environments/prism-wpf.md), [WinForms](environments/winforms.md), [C# APIs](environments/csharp-api.md) or [internal tooling and MCP](environments/internal-tools.md). Combine only the modules that apply.
+
+[Watch six talks](environments/talks.md) · [Apply Lauren Tan’s practices](environments/lauren-tan.md) · [Run the WinForms lab](examples/winforms-events/README.md) · [Add a new environment](environments/profile.md)
+
 ## Give an agent a search tool
 
 Search from this checkout with Python 3.10+. Use the returned document ID for a bounded read.
@@ -23,7 +29,7 @@ For another project, point its agent at the [read-only MCP server](integrations/
 
 A customer reports a duplicate shipment. A patch ignores consecutive copies of a message. The test passes, but inventory still drops twice when another shipment arrives between the copies. How would you get an agent to find that mistake?
 
-From the repository root, run the following with Python 3.10 or newer. The offline labs use synthetic data and the standard library. They need no model, account, database or network connection.
+From the repository root, run the following with Python 3.10 or newer. The shipment labs use synthetic data and the standard library. They need no model, account, database or network connection.
 
 ```sh
 python3 -B tools/pilot.py
@@ -67,7 +73,7 @@ python3 -B -m unittest discover -s tests -v
 (cd examples/replay && go test -v replay_test.go)
 ```
 
-The last check needs Go. The optional [MCP round-trip test](integrations/handbook-search.md) needs the Python SDK. In a Git checkout validation checks the search catalog for drift. To use the skills in another checkout, see [export and migration](integrations/README.md). The portable files live in `skills/`. Older scripts referencing `.agents/skills/` need a path update.
+The last check needs Go. A separate [Windows CI exercise](examples/winforms-events/README.md) builds the classic .NET Framework 4.8 fixture. The optional [MCP round-trip test](integrations/handbook-search.md) needs the Python SDK. In a Git checkout validation checks the search catalog for drift. To use the skills in another checkout, see [export and migration](integrations/README.md). The portable files live in `skills/`. Older scripts referencing `.agents/skills/` need a path update.
 
 ## Where the ideas came from
 

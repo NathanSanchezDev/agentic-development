@@ -42,6 +42,28 @@ class Handbook(unittest.TestCase):
                 self.assertEqual(book.search(phrase, 1)["results"][0]["id"], expected)
         self.assertEqual(book.search("qwertyMissing9999")["results"], [])
 
+    def test_environment_routing(self):
+        for phrase, key in [
+            ("limited access internal organizations", "restricted-access"),
+            ("air gapped environment", "restricted-access"),
+            ("MSB3644", "framework-build"),
+            ("Prism event aggregator duplicate", "prism-wpf"),
+            ("Windows Forms designer", "winforms"),
+            ("C# APIs", "csharp-api"),
+            ("legacy ASP.NET web API 2", "csharp-api"),
+            ("legacy applications MCP", "internal-tools"),
+            ("Lauren Tan legacy practices", "lauren-tan"),
+            ("Marcel de Vries", "talks"),
+            ("environment profile", "profile"),
+            ("legacy AI development", "README"),
+        ]:
+            with self.subTest(phrase=phrase):
+                first = book.search(phrase, 1)["results"][0]
+                self.assertEqual(first["id"], "environments/" + key)
+                self.assertEqual(first["kind"], "environment")
+        lab = book.search("winforms callbacks rebinding", 1)["results"][0]
+        self.assertEqual(lab["id"], "examples/winforms-events/README")
+
     def test_limits(self):
         for phrase, limit in [("", 1), ("x" * 241, 1), ("CI", 11), ("CI", 0), ("CI", True)]:
             with self.assertRaises(ValueError):

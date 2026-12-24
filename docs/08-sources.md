@@ -1,4 +1,4 @@
-# 08 · Video notes and references
+# 08 · Lauren Tan video notes and references
 
 [Guide](../README.md) / [Previous · Field guide](07-field-guide.md)
 
@@ -52,3 +52,7 @@ These references support the implementation discussion. They do not verify the s
 - [Go data race detector](https://go.dev/doc/articles/race_detector) explains the scope of runtime detection.
 
 [Return to the guide](../README.md) · [Try the replay lab](../examples/replay/README.md)
+
+## Applying the talk under constraints
+
+The [environment guide](../environments/lauren-tan.md) maps selected points from the recording to desktop verification, limited access, API compatibility and internal tools. These are our proposed adaptations.

@@ -49,3 +49,7 @@ For an update, compare the pinned file inventory, licensing and acknowledgements
 ## Further engineering practices
 
 See the [field guide index](../practices/README.md) for the eight additional authors. Each guide distinguishes published practice from the proposed experiment and links upstream work. Stripe’s article describes internal systems. The public goose project is an ancestor of their implementation.
+
+## Legacy environments
+
+The [recording guide](../environments/talks.md) credits Marcel de Vries, GitLab, the .NET channel, Brian Lagunas, Emily Bache and Krystal Folkes. The modules cite the Prism Library, Microsoft, GitHub and GitLab documentation and link to pinned public examples. The [Lauren Tan mapping](../environments/lauren-tan.md), test cases, prompts and [WinForms exercise](../examples/winforms-events/README.md) are original handbook applications.

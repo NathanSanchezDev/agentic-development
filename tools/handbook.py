@@ -9,11 +9,23 @@ ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "index.json"
 SECTIONS = {"agents", "attributions", "docs", "evaluations", "examples", "harness",
             "integrations", "mcp", "patterns", "playbooks", "practices", "principles",
-            "research", "skills"}
+            "research", "skills", "environments"}
 PAGES = {"AGENTS.md", "README.md", "ATTRIBUTION.md"}
 PAGE_SIZE = 3600
 # Curated terms bridge the symptom a reader names and the practice that addresses it.
 ALIASES = {
+    "environments/README": "modular legacy AI development environment niches restricted organization engineering",
+    "environments/restricted-access": "restricted internal organization enterprise limited access no installs offline air gap airgapped locked down workstation self hosted local restricted source approval policies",
+    "environments/framework-build": "classic legacy dotnet framework MSBuild MSB3644 reference assemblies targeting pack private NuGet offline restore packages.config Visual Studio",
+    "environments/prism-wpf": "Prism WPF event aggregator IEventAggregator MVVM navigation region lifetime viewmodel duplicate subscription commands XAML UIThread",
+    "environments/winforms": "WinForms windows forms desktop controls designer CSharp legacy click handlers binding cross thread InvokeAsync",
+    "environments/csharp-api": "legacy ASP.NET Web API 2 CSharp System.Web.Http old client serialization contract compatibility route JSON XML IIS",
+    "environments/internal-tools": "MCP legacy application adapter tool framework existing internal service operator evidence read only",
+    "environments/profile": "niche stack environment profile template constraints baseline",
+    "environments/talks": "legacy AI lectures talks videos .NET modernization Marcel de Vries GitLab Emily Bache Brian Lagunas",
+    "environments/lauren-tan": "Lauren Tan pstack practice mapping environment desktop legacy verification feature maps constraints",
+    "examples/winforms-events/README": "WinForms CSharp duplicate callbacks rebinding test fixture intentional clicks Windows lab",
+
     "skills/ad-build/references/repair-loop": "retry retrying failing tests broken suite stuck flaky red feedback fix loop",
     "examples/replay/README": "diagnose duplicate shipment inventory consumer bug replay idempotent retries",
     "skills/ad-improve/references/session-lesson": "retrospective session lessons capture recurring mistakes",
@@ -75,6 +87,8 @@ def build():
                 kind = {"practices": "practice", "agents": "role"}[part]
             summary = next((plain(l) for l in body.splitlines()
                             if len(l) > 36 and (l[0].isalpha() or l.startswith("**Assignment."))), title[1])
+        if part == "environments":
+            kind = "environment"
         if key == "skills/ad-docs/references/pages":
             summary = "Select a tutorial, reference or troubleshooting format and a matching acceptance test."
         if len(summary) > 240:
@@ -96,7 +110,8 @@ def catalog():
 
 
 def words(value):
-    raw = set(re.findall(r"[a-z0-9]+", value.casefold())) - STOP
+    normalized = value.casefold().replace("c#", "csharp").replace(".net", " dotnet")
+    raw = set(re.findall(r"[a-z0-9]+", normalized)) - STOP
     return {w[:-3] + "y" if w.endswith("ies") and len(w) > 4 else
             w[:-1] if len(w) > 4 and w.endswith("s") and not w.endswith("ss") else w
             for w in raw if len(w) > 1}
@@ -107,6 +122,10 @@ def search(query, limit=5):
         raise ValueError("enter search terms of up to 240 characters")
     if type(limit) is not int or not 1 <= limit <= 10:
         raise ValueError("limit must be 1 through 10")
+    # For a name alone, lead with the original research before its adaptations.
+    primary = {frozenset(words(name)): key for name, key in [
+        ("Lauren Tan", "docs/08-sources"), ("Philipp Schmid", "docs/12-harness-engineering")
+    ]}
     ranked = []
     for item in catalog().values():
         title = words(item["title"] + " " + item["id"])
@@ -115,6 +134,8 @@ def search(query, limit=5):
         body = words(plain(document(item["path"])))
         score = sum(10 if t in title else 8 if t in tags else 4 if t in summary
                     else 1 if t in body else 0 for t in terms)
+        if item["id"] == primary.get(frozenset(terms)):
+            score += 5
         if score:
             result = {k: item[k] for k in ("id", "title", "path", "kind", "summary")}
             ranked.append((-score, item["id"], result))

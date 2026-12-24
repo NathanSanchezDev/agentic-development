@@ -110,7 +110,7 @@
       "id": "docs/08-sources",
       "path": "docs/08-sources.md",
       "kind": "guide",
-      "title": "08 · Video notes and references",
+      "title": "08 · Lauren Tan video notes and references",
       "summary": "The notes use the timestamped YouTube transcript for this upload. Playback was unreliable, so the guide makes no claims about details visible only on screen. The upload title and channel identify the recording. Treat the speaker’s…",
       "keywords": "Lauren Tan talk verification timestamps"
     },
@@ -142,6 +142,86 @@
       "title": "12 · How much does an agent need to read?",
       "summary": "A shipment has been deducted twice. You ask an agent to find the shortest sequence that reproduces the bug. Should its tool send back every inventory balance after every delivery, or can it return one failing sequence and a count of…",
       "keywords": "Philipp Schmid harness tokens cost compact payload"
+    },
+    {
+      "id": "environments/README",
+      "path": "environments/README.md",
+      "kind": "environment",
+      "title": "AI-assisted development in legacy and restricted environments",
+      "summary": "Choose one module for the constraint that changes how you work. Add another only if it changes the evidence you need. A locked-down company may run a modern service. A 15-year-old WinForms application may have excellent CI. Treat…",
+      "keywords": "modular legacy AI development environment niches restricted organization engineering"
+    },
+    {
+      "id": "environments/csharp-api",
+      "path": "environments/csharp-api.md",
+      "kind": "environment",
+      "title": "C# APIs: preserve the contract of an existing client",
+      "summary": "Use when a legacy client depends on a C# HTTP service. A local code improvement can break a client through routing, serialization or an error response even if the business calculation is unchanged.",
+      "keywords": "legacy ASP.NET Web API 2 CSharp System.Web.Http old client serialization contract compatibility route JSON XML IIS"
+    },
+    {
+      "id": "environments/framework-build",
+      "path": "environments/framework-build.md",
+      "kind": "environment",
+      "title": "Reproduce a classic .NET Framework build",
+      "summary": "Use when a C# project works in a long-lived Visual Studio installation but fails on a new machine or isolated worker. The first deliverable is an explanation of the baseline. Keep upgrades separate from maintenance unless the task…",
+      "keywords": "classic legacy dotnet framework MSBuild MSB3644 reference assemblies targeting pack private NuGet offline restore packages.config Visual Studio"
+    },
+    {
+      "id": "environments/internal-tools",
+      "path": "environments/internal-tools.md",
+      "kind": "environment",
+      "title": "Internal tools and MCP around legacy applications",
+      "summary": "Use when a repeated support task requires an existing application, a managed workstation or a service that an assistant cannot directly access. Start with a named business question and the smallest allowed evidence. The same operation…",
+      "keywords": "MCP legacy application adapter tool framework existing internal service operator evidence read only"
+    },
+    {
+      "id": "environments/lauren-tan",
+      "path": "environments/lauren-tan.md",
+      "kind": "environment",
+      "title": "Applying Lauren Tan’s practices under real constraints",
+      "summary": "Use this map when an agent cannot run the whole system, a module has a hidden lifecycle or a team needs evidence before granting more autonomy. The left column points to Tan’s recorded discussion. The implementation choices and…",
+      "keywords": "Lauren Tan pstack practice mapping environment desktop legacy verification feature maps constraints"
+    },
+    {
+      "id": "environments/prism-wpf",
+      "path": "environments/prism-wpf.md",
+      "kind": "environment",
+      "title": "Prism for WPF: trace navigation and event ownership",
+      "summary": "Use when a WPF screen receives the same notification twice, stops refreshing after a tab switch or displays an old selection. This module assumes Prism for WPF. Confirm the package version, container and project conventions before…",
+      "keywords": "Prism WPF event aggregator IEventAggregator MVVM navigation region lifetime viewmodel duplicate subscription commands XAML UIThread"
+    },
+    {
+      "id": "environments/profile",
+      "path": "environments/profile.md",
+      "kind": "environment",
+      "title": "Write an environment profile",
+      "summary": "Use this template to extend the handbook to another stack, such as a mainframe batch job, an on-premises message broker or a mobile app tested only on managed devices. Start with a recurring failure and the real observation surface. A…",
+      "keywords": "niche stack environment profile template constraints baseline"
+    },
+    {
+      "id": "environments/restricted-access",
+      "path": "environments/restricted-access.md",
+      "kind": "environment",
+      "title": "Working inside a restricted organization",
+      "summary": "Use when a managed workstation, air gap, restricted source code, private package feed or limited permissions change what the assistant can see or run. This module applies to any language. Establish the rules of the actual project…",
+      "keywords": "restricted internal organization enterprise limited access no installs offline air gap airgapped locked down workstation self hosted local restricted source approval policies"
+    },
+    {
+      "id": "environments/talks",
+      "path": "environments/talks.md",
+      "kind": "environment",
+      "title": "Talks and documentation for legacy development",
+      "summary": "Choose a recording by the decision you need to make. Dates refer to YouTube publication. The descriptions and jump links below use the publishers’ descriptions and chapter markers. The exercises are our own. Some sources teach…",
+      "keywords": "legacy AI lectures talks videos .NET modernization Marcel de Vries GitLab Emily Bache Brian Lagunas"
+    },
+    {
+      "id": "environments/winforms",
+      "path": "environments/winforms.md",
+      "kind": "environment",
+      "title": "Windows Forms: verify behavior and designer compatibility",
+      "summary": "Use when a form, user control or data grid behaves differently after a reopen, a binding refresh or an asynchronous callback. Start with the existing framework and designer. Keep a bug fix independent of any modernization decision.",
+      "keywords": "WinForms windows forms desktop controls designer CSharp legacy click handlers binding cross thread InvokeAsync"
     },
     {
       "id": "evaluations/README",
@@ -180,6 +260,14 @@
       "kind": "guide",
       "title": "Where would you spend an afternoon on performance?",
       "summary": "Three operations appear in a synthetic window with the same collection policy. Before running the exercise, choose the largest contributor to total observed span time. Then choose the slowest operation on average."
+    },
+    {
+      "id": "examples/winforms-events/README",
+      "path": "examples/winforms-events/README.md",
+      "kind": "guide",
+      "title": "WinForms lab: one action, two callbacks",
+      "summary": "A panel changes selection from order A to B. After that, a single lookup action calls the service twice. This offline exercise uses a real Windows Forms button, two registration strategies and a recording delegate in place of the…",
+      "keywords": "WinForms CSharp duplicate callbacks rebinding test fixture intentional clicks Windows lab"
     },
     {
       "id": "harness/README",

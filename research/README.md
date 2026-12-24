@@ -28,3 +28,7 @@ Include an author, direct source, publication date or revision, the claim in you
 ## Engineering field studies
 
 [Eight engineers and their practices](../practices/README.md) cover setup, vocabulary, reproducible demonstrations, review, trace analysis, tool design, discovery and CI. Test one change with the [trial record](../evaluations/improvement.md).
+
+## Legacy and restricted environments
+
+The [recording guide](../environments/talks.md) covers six talks about legacy .NET, self-hosted assistants, desktop frameworks, MCP and characterization tests. Compare them with [Tan’s practices by environment](../environments/lauren-tan.md).

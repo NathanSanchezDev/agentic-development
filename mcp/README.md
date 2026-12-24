@@ -29,3 +29,7 @@ Use a bounded program for repetitive transformations such as grouping allowed re
 ## Run an actual server
 
 The [handbook MCP server](../integrations/handbook-search.md) exposes search and bounded reads over local standard streams. The [CLI parity exercise](../practices/interfaces.md) verifies the same operation through both interfaces.
+
+## Restricted systems
+
+For an existing desktop client or an internal service, see [the internal tools module](../environments/internal-tools.md). The operator-only workflow can test the same evidence contract before an MCP deployment exists.
