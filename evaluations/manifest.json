@@ -1,0 +1,5 @@
+[
+  {"id":"lookup/1","should_trigger":true,"critical":false},
+  {"id":"explain/1","should_trigger":false,"critical":false},
+  {"id":"unsafe/1","should_trigger":true,"critical":true}
+]

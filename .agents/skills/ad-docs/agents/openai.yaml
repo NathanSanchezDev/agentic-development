@@ -1,0 +1,4 @@
+interface:
+  display_name: "Document"
+  short_description: "Write and test a practical task guide"
+  default_prompt: "Use $ad-docs to write a verified quickstart for the shipment example."

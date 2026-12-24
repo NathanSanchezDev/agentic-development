@@ -39,7 +39,7 @@ The notes use the timestamped YouTube transcript for this upload. Playback was u
 
 ## Lauren Tan’s published resources
 
-The [official pstack source](https://github.com/cursor/plugins/tree/200f83121db39557df1aaed3bd11738d6b4f2eff/pstack) includes [a ten-part guide](https://github.com/cursor/plugins/blob/200f83121db39557df1aaed3bd11738d6b4f2eff/pstack/docs/guide/README.md), [the evaluation playbook](https://github.com/cursor/plugins/blob/200f83121db39557df1aaed3bd11738d6b4f2eff/pstack/skills/poteto-mode/playbooks/eval.md) and [the Benny automation pack](https://github.com/cursor/plugins/tree/200f83121db39557df1aaed3bd11738d6b4f2eff/pstack/automations/benny). The [Codex adaptation map](10-upstream-map.md) documents the procedures adapted here and links every upstream definition at the reviewed revision.
+The [official pstack source](https://github.com/cursor/plugins/tree/200f83121db39557df1aaed3bd11738d6b4f2eff/pstack) includes [a ten-part guide](https://github.com/cursor/plugins/blob/200f83121db39557df1aaed3bd11738d6b4f2eff/pstack/docs/guide/README.md), [the evaluation playbook](https://github.com/cursor/plugins/blob/200f83121db39557df1aaed3bd11738d6b4f2eff/pstack/skills/poteto-mode/playbooks/eval.md) and [the Benny automation pack](https://github.com/cursor/plugins/tree/200f83121db39557df1aaed3bd11738d6b4f2eff/pstack/automations/benny). The [pstack adaptation map](10-upstream-map.md) documents the procedures adapted here and links every upstream definition at the reviewed revision.
 
 ## Further technical reading
 

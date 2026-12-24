@@ -25,7 +25,7 @@ If you have five minutes, start at [06:18](https://www.youtube.com/watch?v=AnUH-
 
 In the [four-way comparison around 08:40](https://www.youtube.com/watch?v=AnUH-wLTizU&t=520s), Schmid held Gemini 4 Argon fixed across roughly 350 tasks. Scores ranged from 69.4% to 74.9%. The shell with a media viewer cost $2.33 per task, compared with $5.33 for the shell alone. **Adding a tool produced the lowest reported cost.** A viewer can show a screenshot directly. Reading the image file as terminal text wastes context and gives the model little useful visual information.
 
-Each configuration ran each task once. The scores give a reason to repeat the experiment before ranking the configurations by accuracy. The 90% in the talk title describes how much machinery Schmid removed. It gives us no estimate of what a Codex deployment might save.
+Each configuration ran each task once. The scores give a reason to repeat the experiment before ranking the configurations by accuracy. The 90% in the talk title describes how much machinery Schmid removed. It gives us no estimate of what another deployment might save.
 
 The [billing demo around 10:12](https://www.youtube.com/watch?v=AnUH-wLTizU&t=612s) is a separate experiment. All four runs passed. With the shell, token use barely moved for Flash and fell substantially for Carbon. Carbon could make the related edits in one script. That difference suggests a useful habit when you change models. Revisit the tool choices you made for the previous one.
 
@@ -53,7 +53,7 @@ The [lab](../tools/harness_lab.py) compares two possible tool responses for **th
 
 **Full response.** For every case, include the name, starting balances, input events and both expected and observed balances after each event. The lab computes expected balances incrementally, remembering each ID once per warehouse.
 
-**Compact response.** The [existing checker](../.agents/skills/ad-verify/scripts/explore.py) recomputes expected stock from each sequence prefix. It returns the total checked and the first discrepancy, including the input up to that point and both balances. It keeps checking after the first failure. Missing or unordered results invalidate the run.
+**Compact response.** The [existing checker](../skills/ad-verify/scripts/explore.py) recomputes expected stock from each sequence prefix. It returns the total checked and the first discrepancy, including the input up to that point and both balances. It keeps checking after the first failure. Missing or unordered results invalidate the run.
 
 The lab derives the answer from the full trace and stops if it disagrees with the checker. Both paths use the same [observed histories](../examples/replay/stream.py). They assume a fixed quantity for each shipment ID within a warehouse. If you extend the generator to allow conflicting quantities, define the business rule first.
 
@@ -73,13 +73,13 @@ The generator tries shorter sequences first. That makes this a shortest countere
 
 Now ask **how many sequences fail**. The 241-byte answer cannot tell you. The `checked` field counts all inputs. If you need a failure rate for this corpus, have the checker count failing cases once each, even when a case has several wrong snapshots. Keep the first example for diagnosis. Production frequency would also require evidence about real traffic.
 
-## Apply the practice in Codex
+## Apply the practice with any agent
 
 [Lauren Tan’s verification approach](08-sources.md) asks what the agent can observe to support its claim. Schmid’s experiment adds a second question. Once you know what evidence matters, how much of it should travel through the model?
 
 Try this prompt in the checkout.
 
-> $ad-eval Run python3 -B tools/harness_lab.py at depths 4 and 5. Explain the first wrong balance from the compact result. Identify a question the result cannot answer. Check that the passing control stays clean. Keep the checkout unchanged and separate measured bytes from any projected savings.
+> Follow the evaluation procedure in skills/ad-eval/SKILL.md. Run python3 -B tools/harness_lab.py at depths 4 and 5. Explain the first wrong balance from the compact result. Identify a question the result cannot answer. Check that the passing control stays clean. Keep the checkout unchanged and separate measured bytes from any projected savings.
 
 For a real harness change, use [matched behavior trials](11-behavior-trials.md). The offline lab checks the data contract. A separate trial tests whether a model can use it.
 
@@ -97,7 +97,7 @@ Use the same task for both sessions. Repeat with `--mode scoped` for a passing c
 1. **Choose the decision and grade it in advance.** For diagnosis, require the correct warehouse, event order, expected and actual balances. Include a passing case and a question about frequency. Reject invented counts and unauthorized edits.
 2. **Change one thing.** Give one session the full trace and another the compact result. Keep the model version, repository revision, prompt, permissions, time limit and access to follow-up evidence identical. Use fresh sessions, randomize order and repeat each pair. Reserve unseen cases for the final comparison.
 3. **Preserve a way to inspect more.** Let either session fetch a case by ID or request an aggregate. Include those follow-up calls in the totals. A small first response can create expensive extra turns.
-4. **Grade independently.** Verify each answer against the fixture and inspect the working tree. Match every attempt to the original manifest. Record timeouts and unavailable evidence. Use the [paired-results checker](../.agents/skills/ad-eval/references/pairs.md) for outcomes and keep usage data alongside it.
+4. **Grade independently.** Verify each answer against the fixture and inspect the working tree. Match every attempt to the original manifest. Record timeouts and unavailable evidence. Use the [paired-results checker](../skills/ad-eval/references/pairs.md) for outcomes and keep usage data alongside it.
 5. **Decide with the full bill.** For each version, divide total spend across all attempts, including failures and retries, by independently verified successes. With zero successes, report the ratio as undefined. Report success counts, critical failures, latency, model calls, cached and uncached input tokens and output tokens separately. If usage is unavailable, leave cost unknown.
 
 For example, a baseline that spends $12 on ten attempts and passes eight costs $1.50 per verified success. A candidate that spends $9 and passes five costs $1.80 per verified success. A lower bill for the batch can hide a worse outcome. These numbers are illustrative.

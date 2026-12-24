@@ -1,28 +1,31 @@
-# Agentic development
+# Agentic Development
 
-**Nine Codex skills, 22 engineering playbooks and a hands-on guide to verifying agent work.**
+A practical handbook for building and evaluating software with AI agents. **12 portable skills · 29 playbooks · 3 agent roles**. Use the procedures with a person, a coding assistant or your own runtime.
 
-[Get started in Codex](docs/09-codex.md) · [Browse the skills](.agents/skills/agentic-dev/SKILL.md) · [Compare with pstack](docs/10-upstream-map.md) · [Credits](ATTRIBUTION.md)
+[Choose a skill](skills/README.md) · [Browse playbooks](playbooks/README.md) · [Run an evaluation](evaluations/README.md) · [Integrate with a project](integrations/README.md) · [Credits](attributions/README.md)
 
-Adapted from [Lauren Tan’s pstack](https://github.com/cursor/plugins/tree/200f83121db39557df1aaed3bd11738d6b4f2eff/pstack). This independent Codex implementation includes [her original MIT notice](.agents/skills/agentic-dev/LICENSE.pstack).
+## Start with a bug
 
-[Measure harness overhead](docs/12-harness-engineering.md) with a second lecture and an offline experiment. Can you diagnose a duplicate shipment from 241 bytes of evidence?
+A customer reports a duplicate shipment. A patch ignores consecutive copies of a message. The test passes, but inventory still drops twice when another shipment arrives between the copies. How would you get an agent to find that mistake?
 
-## Try it in Codex
+From the repository root, run the following with Python 3.10 or newer. The labs use synthetic data and the standard library. They need no model, account, database or network connection.
 
-Open this checkout in Codex and ask the following.
+```sh
+python3 -B tools/pilot.py
+```
 
-> $agentic-dev Investigate the duplicate shipment in examples/replay. Run the pilot, identify the shortest failing sequence and explain which property is still untested. Leave the code unchanged.
+Look for `A, B, A` in the first failure. The west warehouse should have seven units. It has five. Across 121 ordered inputs, a consumer that remembers IDs per warehouse fixes 48 failures and preserves 73 passes. That establishes a bounded result for these two programs. To test an agent, use [the behavior trials](docs/11-behavior-trials.md).
 
-Or run `python3 tools/pilot.py` from the repository root. Python 3.10+ is enough. The pilot compares two consumers across 121 ordered inputs, scores the differences and recommends a triage action. It runs offline.
+## Pick a learning path
 
-## The problem
-
-A customer reports that a single shipment reduced inventory twice. An agent adds a check for consecutive duplicate messages. Its new test passes. The patch still loses stock when *another shipment arrives between the two copies*.
-
-That gap is the subject of this guide. It follows one bug from a vague report through reproduction, evaluation, architectural checks, review and release. The running example uses synthetic data. You can try it locally without an AI account, database or network connection.
-
-[Start reading](docs/01-trust.md) · [Run the replay lab](examples/replay/README.md) · [Use the review template](docs/07-field-guide.md) · [Jump to the video notes](docs/08-sources.md)
+| Goal | Start here | Put it to work |
+| --- | --- | --- |
+| Verify a proposed fix | [Engineering principles](principles/README.md) | [Replay lab and Go example](examples/replay/README.md) |
+| Improve an agent’s decisions | [Workflow patterns](patterns/README.md) | [Roles and handoffs](agents/README.md) |
+| Build a tool integration | [MCP and tool boundaries](mcp/README.md) | [Discover a tool and inspect its contract](examples/tool-discovery/README.md) |
+| Reduce overhead | [Harness design](harness/README.md) | [Compare full and compact responses](docs/12-harness-engineering.md) |
+| Decide whether to keep a skill | [Skill authoring](skills/ad-improve/references/authoring-a-skill.md) | [Score enabled and disabled trials](evaluations/README.md) |
+| Adopt the pack | [Portable setup](integrations/README.md) | [Optional Codex adapter](docs/09-codex.md) |
 
 ## Reading guide
 
@@ -30,31 +33,29 @@ That gap is the subject of this guide. It follows one bug from a vague report th
 | --- | --- |
 | 01 · [Trust and delegation](docs/01-trust.md) | Which decisions can an agent make on its own? |
 | 02 · [Runtime verification](docs/02-verification.md) | What observation would disprove the proposed fix? |
-| 03 · [Skills and evaluations](docs/03-evaluations.md) | How can we tell whether a new instruction actually helps? |
-| 04 · [Cloud agents and MCP](docs/04-orchestration.md) | How do we turn an incoming report into a reproducible investigation? |
+| 03 · [Skills and evaluations](docs/03-evaluations.md) | How can we tell whether an instruction helps? |
+| 04 · [Cloud agents and MCP](docs/04-orchestration.md) | How do we turn a report into a reproducible investigation? |
 | 05 · [Architecture and CI](docs/05-architecture.md) | Which recurring review comments belong in code? |
 | 06 · [Delivery, cost and risk](docs/06-delivery.md) | When does greater autonomy pay for itself? |
-| 07 · [Field guide](docs/07-field-guide.md) | What should go in the task, evidence report and rollout plan? |
-| 08 · [Video notes and references](docs/08-sources.md) | What did Tan actually report, and what remains unproven? |
-| 09 · [Codex setup and examples](docs/09-codex.md) | How do I run the skills here or copy them into another repository? |
-| 10 · [Upstream adaptation map](docs/10-upstream-map.md) | Where did each skill, principle and playbook go? |
-| 11 · [Behavior trials](docs/11-behavior-trials.md) | How can I assess an actual Codex session? |
+| 07 · [Field guide](docs/07-field-guide.md) | What goes in a task, evidence report and rollout plan? |
+| 08 · [Video notes and references](docs/08-sources.md) | What did Lauren Tan report, and what remains unproven? |
+| 09 · [Optional Codex integration](docs/09-codex.md) | How does the original integration work? |
+| 10 · [pstack adaptation map](docs/10-upstream-map.md) | Where did each upstream definition go? |
+| 11 · [Behavior trials](docs/11-behavior-trials.md) | How can I assess an agent session? |
 | 12 · [Harness engineering](docs/12-harness-engineering.md) | How much does an agent need to read to diagnose a bug? |
 
-## Try one experiment
-
-From the repository root, run the following with Python 3.10 or newer.
+## Validation
 
 ```sh
-python3 examples/replay/replay.py compare
+python3 tools/check.py
+python3 -B -m unittest discover -s tests -v
+(cd examples/replay && go test -v replay_test.go)
 ```
 
-The command runs three implementations against the same cases. Look at the row for `interleaved`. Two implementations pass the easy duplicate test. Only one passes the interleaved case. The [lab](examples/replay/README.md) also includes a Go implementation and an exercise that breaks a seemingly reasonable fix.
+The last check needs Go. To use the skills in another checkout, see [export and migration](integrations/README.md). The portable files live in `skills/`. Older scripts referencing `.agents/skills/` need a path update.
 
 ## Where the ideas came from
 
-The original guide is an independent reading of Lauren Tan’s [*SpaceX AI Engineer Lauren Tan: Part 1*](https://www.youtube.com/watch?v=XALMxKMRFS8), uploaded by Agentic AI on December 3, 2026. The guide draws on the timestamped transcript. The examples, decision tables, measurements and rollout recommendations are original teaching material. They do not describe an employer’s production environment.
+Lauren Tan’s [pstack](https://github.com/cursor/plugins/tree/200f83121db39557df1aaed3bd11738d6b4f2eff/pstack) and [talk](https://www.youtube.com/watch?v=XALMxKMRFS8&t=339s) inform the verification practices. Philipp Schmid’s [ia-agents](https://github.com/philschmid/ia-agents), [skill evaluation guide](https://www.philschmid.de/testing-skills) and [AI Engineer lecture](https://www.youtube.com/watch?v=AnUH-wLTizU&t=378s) inform the workflows, tools and evaluation exercises.
 
-The most useful place to start in the recording is [05:39](https://www.youtube.com/watch?v=XALMxKMRFS8&t=339s), where Tan explains what an agent needs to observe for itself.
-
-[Chapter 12](docs/12-harness-engineering.md) builds on Philipp Schmid’s [AI Engineer Code Summit talk](https://www.youtube.com/watch?v=AnUH-wLTizU), published December 7, 2026. Start at [06:18](https://www.youtube.com/watch?v=AnUH-wLTizU&t=378s) for the comparison. Run `python3 -B tools/harness_lab.py` to see what a compact tool response preserves in this repository’s replay.
+[Research notes](research/README.md) · [Source-by-source decisions](attributions/README.md) · [Credit and licensing](ATTRIBUTION.md)

@@ -54,4 +54,4 @@ The consumer processes a finite sequence in one process with a fresh initial sta
 
 ## Explore beyond the five fixtures
 
-Run [the pilot](../../tools/pilot.py) from the repository root with `python3 tools/pilot.py --depth 5`. It sends 364 sequences through [the stream adapter](stream.py) and checks each stock transition. See [the model and its limits](../../.agents/skills/ad-verify/references/model.md).
+Run [the pilot](../../tools/pilot.py) from the repository root with `python3 tools/pilot.py --depth 5`. It sends 364 sequences through [the stream adapter](stream.py) and checks each stock transition. See [the model and its limits](../../skills/ad-verify/references/model.md).

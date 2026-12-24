@@ -9,7 +9,7 @@ from time import perf_counter_ns
 from statistics import median
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILLS = ROOT / ".agents/skills"
+SKILLS = ROOT / "skills"
 REPLAY = ROOT / "examples/replay"
 
 

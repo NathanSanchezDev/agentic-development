@@ -1,4 +1,4 @@
-"""Offline acceptance cases for the Codex pack. No credentials or AI calls."""
+"""Offline acceptance cases for the portable pack. No credentials or AI calls."""
 import json
 import subprocess
 import sys
@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PACK = ROOT / ".agents/skills"
+PACK = ROOT / "skills"
 MODEL = PACK / "ad-verify/scripts/explore.py"
 PAIR = PACK / "ad-eval/scripts/pairs.py"
 QUEUE = PACK / "ad-deliver/scripts/queue_check.py"

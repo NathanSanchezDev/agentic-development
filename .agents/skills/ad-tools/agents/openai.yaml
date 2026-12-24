@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tool discovery"
+  short_description: "Select and verify a bounded tool call"
+  default_prompt: "Use $ad-tools to plan a read-only lookup for the interleaved case."
