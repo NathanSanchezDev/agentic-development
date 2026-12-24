@@ -1,0 +1,4 @@
+interface:
+  display_name: "Improve workflows"
+  short_description: "Turn repeated mistakes into tested engineering controls"
+  default_prompt: "Use $ad-improve to turn repeated retry mistakes into a regression check and compare the workflow before and after."

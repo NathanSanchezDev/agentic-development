@@ -51,3 +51,7 @@ The second delivery in `scoped_ids` should now fail. East starts with 12 and sho
 ## What passing means
 
 The consumer processes a finite sequence in one process with a fresh initial state per case. Fixtures assume valid positive quantities and identical payloads for retries of the same scoped ID. They intentionally omit persistence, concurrent workers, corrections, external effects and crash recovery. [Chapter 5](../../docs/05-architecture.md) explains why these boundaries matter.
+
+## Explore beyond the five fixtures
+
+Run [the pilot](../../tools/pilot.py) from the repository root with `python3 tools/pilot.py --depth 5`. It sends 364 sequences through [the stream adapter](stream.py) and checks each stock transition. See [the model and its limits](../../.agents/skills/ad-verify/references/model.md).

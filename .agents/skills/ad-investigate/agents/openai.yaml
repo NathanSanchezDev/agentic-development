@@ -1,0 +1,4 @@
+interface:
+  display_name: "Investigate"
+  short_description: "Trace behavior, history, profiles and change impact"
+  default_prompt: "Use $ad-investigate to explain where the first duplicate delivery changes state. Cite the code."

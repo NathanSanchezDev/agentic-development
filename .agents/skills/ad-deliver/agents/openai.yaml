@@ -1,0 +1,4 @@
+interface:
+  display_name: "Deliver"
+  short_description: "Check pull requests, dependencies and release evidence"
+  default_prompt: "Use $ad-deliver to inspect this stack and identify the first unverified head. Do not merge."

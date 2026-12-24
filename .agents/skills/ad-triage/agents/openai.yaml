@@ -1,0 +1,4 @@
+interface:
+  display_name: "Triage"
+  short_description: "Classify reports and compare affected releases"
+  default_prompt: "Use $ad-triage to classify this report and compare the released build to main without sending messages."

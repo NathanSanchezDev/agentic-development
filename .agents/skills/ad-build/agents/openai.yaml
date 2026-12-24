@@ -1,0 +1,4 @@
+interface:
+  display_name: "Build"
+  short_description: "Fix a defect or ship a tested vertical slice"
+  default_prompt: "Use $ad-build to fix a retry bug with a failing test and a valid second-shipment control."

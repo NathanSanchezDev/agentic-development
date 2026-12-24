@@ -1,6 +1,20 @@
 # Agentic development
 
-**How to give a coding agent enough evidence to know when to stop.**
+**Nine Codex skills, 22 engineering playbooks and a hands-on guide to verifying agent work.**
+
+[Get started in Codex](docs/09-codex.md) · [Browse the skills](.agents/skills/agentic-dev/SKILL.md) · [Compare with pstack](docs/10-upstream-map.md) · [Credits](ATTRIBUTION.md)
+
+Adapted from [Lauren Tan’s pstack](https://github.com/cursor/plugins/tree/200f83121db39557df1aaed3bd11738d6b4f2eff/pstack). This independent Codex implementation includes [her original MIT notice](.agents/skills/agentic-dev/LICENSE.pstack).
+
+## Try it in Codex
+
+Open this checkout in Codex and ask the following.
+
+> $agentic-dev Investigate the duplicate shipment in examples/replay. Run the pilot, identify the shortest failing sequence and explain which property is still untested. Leave the code unchanged.
+
+Or run `python3 tools/pilot.py` from the repository root. Python 3.10+ is enough. The pilot compares two consumers across 121 ordered inputs, scores the differences and recommends a triage action. It runs offline.
+
+## The problem
 
 A customer reports that a single shipment reduced inventory twice. An agent adds a check for consecutive duplicate messages. Its new test passes. The patch still loses stock when *another shipment arrives between the two copies*.
 
@@ -20,6 +34,9 @@ That gap is the subject of this guide. It follows one bug from a vague report th
 | 06 · [Delivery, cost and risk](docs/06-delivery.md) | When does greater autonomy pay for itself? |
 | 07 · [Field guide](docs/07-field-guide.md) | What should go in the task, evidence report and rollout plan? |
 | 08 · [Video notes and references](docs/08-sources.md) | What did Tan actually report, and what remains unproven? |
+| 09 · [Codex setup and examples](docs/09-codex.md) | How do I run the skills here or copy them into another repository? |
+| 10 · [Upstream adaptation map](docs/10-upstream-map.md) | Where did each skill, principle and playbook go? |
+| 11 · [Behavior trials](docs/11-behavior-trials.md) | How can I assess an actual Codex session? |
 
 ## Try one experiment
 

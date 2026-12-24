@@ -1,0 +1,4 @@
+interface:
+  display_name: "Evaluate"
+  short_description: "Compare alternatives with controlled trials"
+  default_prompt: "Use $ad-eval to compare last-ID and scoped-ID replay using identical cases."

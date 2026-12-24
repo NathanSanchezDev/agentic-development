@@ -1,0 +1,4 @@
+interface:
+  display_name: "Verify"
+  short_description: "Exercise a real feature and check its invariants"
+  default_prompt: "Use $ad-verify to test the replay contract across retry orderings and report the first counterexample."

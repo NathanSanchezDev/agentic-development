@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agentic Development"
+  short_description: "Route complex engineering tasks to evidence-based playbooks"
+  default_prompt: "Use $agentic-dev to investigate a duplicate shipment, then plan the smallest fix. Stop before editing."

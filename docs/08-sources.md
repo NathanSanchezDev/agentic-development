@@ -37,6 +37,10 @@ The notes use the timestamped YouTube transcript for this upload. Playback was u
 - **Team structure.** The uploader’s description features a specific hierarchy of agents and a percentage of users supposedly using the tool correctly. The talk does not establish those numbers. None of the recommendations here depend on them.
 - **Economics.** The answer at [Tan, 48:21](https://www.youtube.com/watch?v=XALMxKMRFS8&t=2901s) explains why the speaker sees value in the investment. It does not supply a transferable cost model. The dollar figures in [chapter 6](06-delivery.md) are hypothetical.
 
+## Lauren Tan’s published resources
+
+The [official pstack source](https://github.com/cursor/plugins/tree/200f83121db39557df1aaed3bd11738d6b4f2eff/pstack) includes [a ten-part guide](https://github.com/cursor/plugins/blob/200f83121db39557df1aaed3bd11738d6b4f2eff/pstack/docs/guide/README.md), [the evaluation playbook](https://github.com/cursor/plugins/blob/200f83121db39557df1aaed3bd11738d6b4f2eff/pstack/skills/poteto-mode/playbooks/eval.md) and [the Benny automation pack](https://github.com/cursor/plugins/tree/200f83121db39557df1aaed3bd11738d6b4f2eff/pstack/automations/benny). The [Codex adaptation map](10-upstream-map.md) documents the procedures adapted here and links every upstream definition at the reviewed revision.
+
 ## Further technical reading
 
 These references support the implementation discussion. They do not verify the speaker’s productivity claims.

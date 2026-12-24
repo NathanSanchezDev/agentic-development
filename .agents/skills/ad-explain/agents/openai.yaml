@@ -1,0 +1,4 @@
+interface:
+  display_name: "Explain"
+  short_description: "Teach a subsystem, edit docs or brief a reviewer"
+  default_prompt: "Use $ad-explain to teach the shipment example to an engineer new to message queues."
