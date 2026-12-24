@@ -3,6 +3,7 @@ from pathlib import Path
 import json
 import re
 import sys
+import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 PACK = ROOT / "skills"
@@ -44,7 +45,7 @@ def check():
     count = 0
     sections = ["docs", "examples", "skills", ".agents/skills", "agents", "attributions",
                 "evaluations", "harness", "integrations", "mcp", "patterns", "playbooks",
-                "principles", "research"]
+                "principles", "research", "practices"]
     for section in sections:
         if section not in {"docs", "examples", ".agents/skills"}:
             require((ROOT / section / "README.md").is_file(), section)
@@ -99,5 +100,8 @@ def check():
 if __name__ == "__main__":
     try:
         check()
+        if (ROOT / ".git").exists():
+            subprocess.run([sys.executable, "-B", str(ROOT / "tools/handbook.py"),
+                            "build", "--check"], check=True)
     except (KeyError, OSError, ValueError, IndexError) as error:
         sys.exit(f"check failed: {error}")

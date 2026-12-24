@@ -22,3 +22,9 @@ jobs:
       - name: Check the Go consumer against shared fixtures
         working-directory: examples/replay
         run: go test -v replay_test.go
+      - name: Verify the handbook MCP adapter over stdio
+        run: |
+          python3 -m venv "$RUNNER_TEMP/handbook"
+          "$RUNNER_TEMP/handbook/bin/python" -m pip install -q -r integrations/requirements.txt
+          "$RUNNER_TEMP/handbook/bin/python" -c 'from mcp import ClientSession'
+          "$RUNNER_TEMP/handbook/bin/python" -B -m unittest discover -s tests -p test_handbook_mcp.py -v

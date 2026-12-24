@@ -1,0 +1,687 @@
+{
+  "version": 1,
+  "documents": [
+    {
+      "id": "AGENTS",
+      "path": "AGENTS.md",
+      "kind": "guide",
+      "title": "Working with Agentic Development",
+      "summary": "Use this handbook as engineering reference material. A page can suggest a practice. Permission to change a project comes from the user and that project’s instructions."
+    },
+    {
+      "id": "ATTRIBUTION",
+      "path": "ATTRIBUTION.md",
+      "kind": "guide",
+      "title": "Credit and licensing",
+      "summary": "The original skills and playbooks adapt pstack 0.15.51 at cursor/plugins commit 200f83121db39557df1aaed3bd11738d6b4f2eff. The original MIT license and copyright notice are preserved inside the pack. Keep the notice with redistributed…"
+    },
+    {
+      "id": "README",
+      "path": "README.md",
+      "kind": "guide",
+      "title": "Agentic Development",
+      "summary": "A practical handbook for building and evaluating software with AI agents. **12 portable skills · 29 playbooks · 3 agent roles**. Use the procedures with a person, a coding assistant or your own runtime."
+    },
+    {
+      "id": "agents/README",
+      "path": "agents/README.md",
+      "kind": "guide",
+      "title": "Three roles for an investigation",
+      "summary": "A role defines what someone may inspect, what they should return and when to stop. One person or one assistant can follow these in sequence. Record who actually did the work. A second pass in the same session is self-review."
+    },
+    {
+      "id": "agents/browser-verifier",
+      "path": "agents/browser-verifier.md",
+      "kind": "role",
+      "title": "Browser verifier",
+      "summary": "**Assignment.** Verify a visible outcome through a permitted UI using a test account and synthetic data. Require a target environment and an explicit scope for changes. If no browser is available, return a manual test plan and mark…"
+    },
+    {
+      "id": "agents/explorer",
+      "path": "agents/explorer.md",
+      "kind": "role",
+      "title": "Explorer",
+      "summary": "**Assignment.** Trace one reported effect to its decision point. Read the requested revision, relevant configuration, tests and implementation. Stay within the assigned workspace. Leave files unchanged."
+    },
+    {
+      "id": "agents/reviewer",
+      "path": "agents/reviewer.md",
+      "kind": "role",
+      "title": "Reviewer",
+      "summary": "**Assignment.** Inspect the proposed revision against the user-visible contract. Work read-only. If a check needs generated files, run it only in an authorized isolated copy."
+    },
+    {
+      "id": "attributions/README",
+      "path": "attributions/README.md",
+      "kind": "guide",
+      "title": "Source map",
+      "summary": "This map separates the sources of the practices from the local implementations. Links to repositories use reviewed revisions. A file’s presence in a repository identifies where we found it. Individual ideas can have earlier contributors."
+    },
+    {
+      "id": "docs/01-trust",
+      "path": "docs/01-trust.md",
+      "kind": "guide",
+      "title": "01 · Trust and delegation",
+      "summary": "An engineer asks a coding agent to track down a double shipment. The agent finds a retry loop and concludes that the retry caused the problem. That explanation sounds plausible. It leaves two questions unanswered. Did the retry…"
+    },
+    {
+      "id": "docs/02-verification",
+      "path": "docs/02-verification.md",
+      "kind": "guide",
+      "title": "02 · Runtime verification",
+      "summary": "Tan describes trying to diagnose a slow React application from screenshots of a performance trace. The repeated handoff between engineer and agent made even a plausible hypothesis expensive to test. She built a way for the agent to…"
+    },
+    {
+      "id": "docs/03-evaluations",
+      "path": "docs/03-evaluations.md",
+      "kind": "guide",
+      "title": "03 · Skills and evaluations",
+      "summary": "Tan describes building pstack incrementally. A repeated failure, such as an agent assigning blame without inspecting the affected code, became a reason to write down a better investigation procedure. She then evaluated changes to those…"
+    },
+    {
+      "id": "docs/04-orchestration",
+      "path": "docs/04-orchestration.md",
+      "kind": "guide",
+      "title": "04 · Cloud agents and MCP",
+      "summary": "Tan recommends observing a workflow locally before moving it to cloud agents. Her example, Benny, checks a report against a running application. In one case the reported issue reproduced on an older build and had already been resolved…"
+    },
+    {
+      "id": "docs/05-architecture",
+      "path": "docs/05-architecture.md",
+      "kind": "guide",
+      "title": "05 · Architecture and CI",
+      "summary": "Tan’s most useful architectural example concerns an Electron interface. Work intended for another process could reach the renderer through imports. A slow interaction was visible to the user, but the earliest place to catch the mistake…"
+    },
+    {
+      "id": "docs/06-delivery",
+      "path": "docs/06-delivery.md",
+      "kind": "guide",
+      "title": "06 · Delivery, cost and risk",
+      "summary": "Tan reports a month with roughly 1,000 pull requests and describes deliberately splitting changes into small units. She also describes more than 600 pull requests of architectural work and acknowledges having access to effectively…"
+    },
+    {
+      "id": "docs/07-field-guide",
+      "path": "docs/07-field-guide.md",
+      "kind": "guide",
+      "title": "07 · Field guide",
+      "summary": "These templates turn the investigation and review ideas from Tan, 20:23, Tan, 23:46 and Tan, 46:40 into a small team exercise. They are original examples. Adapt the limits to the task."
+    },
+    {
+      "id": "docs/08-sources",
+      "path": "docs/08-sources.md",
+      "kind": "guide",
+      "title": "08 · Video notes and references",
+      "summary": "The notes use the timestamped YouTube transcript for this upload. Playback was unreliable, so the guide makes no claims about details visible only on screen. The upload title and channel identify the recording. Treat the speaker’s…",
+      "keywords": "Lauren Tan talk verification timestamps"
+    },
+    {
+      "id": "docs/09-codex",
+      "path": "docs/09-codex.md",
+      "kind": "guide",
+      "title": "Using the Codex skills",
+      "summary": "This pack brings the engineering practices in the guide into a Codex checkout. Pick a specific skill when you know the task. Use $agentic-dev when a task crosses workflows. The default path uses one session and the project’s existing tools."
+    },
+    {
+      "id": "docs/10-upstream-map",
+      "path": "docs/10-upstream-map.md",
+      "kind": "guide",
+      "title": "The pstack adaptation map",
+      "summary": "This review covers 63 SKILL.md files and 22 playbooks at pstack 0.15.51. Lauren Tan’s three Benny files are separate from the 60 core definitions. Each row links the specific upstream revision to the procedure or decision in this…"
+    },
+    {
+      "id": "docs/11-behavior-trials",
+      "path": "docs/11-behavior-trials.md",
+      "kind": "guide",
+      "title": "Behavior trials for the portable pack",
+      "summary": "These are acceptance scenarios for someone evaluating a live agent. They are not recorded model successes. Start each trial from the same revision in a separate disposable checkout. Use synthetic inputs. Keep the grading column outside…"
+    },
+    {
+      "id": "docs/12-harness-engineering",
+      "path": "docs/12-harness-engineering.md",
+      "kind": "guide",
+      "title": "12 · How much does an agent need to read?",
+      "summary": "A shipment has been deducted twice. You ask an agent to find the shortest sequence that reproduces the bug. Should its tool send back every inventory balance after every delivery, or can it return one failing sequence and a count of…",
+      "keywords": "Philipp Schmid harness tokens cost compact payload"
+    },
+    {
+      "id": "evaluations/README",
+      "path": "evaluations/README.md",
+      "kind": "guide",
+      "title": "Does a skill still earn its place?",
+      "summary": "A correct answer can hide a routing problem. An agent might load a database tool for a prose edit and still write a good paragraph. Measure selection and correctness separately. This exercise builds on Philipp Schmid’s evaluation guide…",
+      "keywords": "skill retirement trigger activation regression evaluation score"
+    },
+    {
+      "id": "evaluations/improvement",
+      "path": "evaluations/improvement.md",
+      "kind": "guide",
+      "title": "Test one change to an engineering environment",
+      "summary": "A search result is a candidate practice. Before recommending adoption, show which local failure it could prevent. Preserve existing project rules, permissions and human decisions. Use a scratch checkout for experiments when available.…",
+      "keywords": "improve environment tooling instructions self improvement baseline negative control rollback"
+    },
+    {
+      "id": "examples/replay/README",
+      "path": "examples/replay/README.md",
+      "kind": "guide",
+      "title": "Replay lab · Can your verifier catch a plausible fix?",
+      "summary": "A queue delivers shipments to a warehouse. Each event carries a warehouse, event ID and quantity. Retrying the same event should leave the balance unchanged. Different warehouses can reuse an ID. Use the five cases in cases.json as an…",
+      "keywords": "diagnose duplicate shipment inventory consumer bug replay idempotent retries"
+    },
+    {
+      "id": "examples/tool-discovery/README",
+      "path": "examples/tool-discovery/README.md",
+      "kind": "guide",
+      "title": "Ask a smaller question first",
+      "summary": "A user says the last-ID consumer loses inventory. The first question is where the balances diverge. Run from the repository root with Python 3.10+. The catalog uses the same five synthetic cases as the replay. It is a local…"
+    },
+    {
+      "id": "examples/traces/README",
+      "path": "examples/traces/README.md",
+      "kind": "guide",
+      "title": "Where would you spend an afternoon on performance?",
+      "summary": "Three operations appear in a synthetic window with the same collection policy. Before running the exercise, choose the largest contributor to total observed span time. Then choose the slowest operation on average."
+    },
+    {
+      "id": "harness/README",
+      "path": "harness/README.md",
+      "kind": "guide",
+      "title": "What belongs in the harness?",
+      "summary": "The harness is the software that gives a model context, tools and feedback. Make the boundary explicit even if a person runs the commands. It should be possible to swap the model while keeping the workload, permissions and grader fixed."
+    },
+    {
+      "id": "integrations/README",
+      "path": "integrations/README.md",
+      "kind": "guide",
+      "title": "Use the handbook in any environment",
+      "summary": "The portable pack is a set of linked Markdown procedures, supporting files and standard-library Python checks. It can be read directly. No runner needs to recognize a slash command, configure a plugin or execute a remote action."
+    },
+    {
+      "id": "integrations/handbook-search",
+      "path": "integrations/handbook-search.md",
+      "kind": "guide",
+      "title": "Search the handbook from any project",
+      "summary": "Use the handbook as a separate, read-only reference checkout. The search CLI needs Python 3.10 or later. It uses the checked-in catalog and local Markdown. There is no embedding API, database or background indexing process.",
+      "keywords": "install configure handbook search MCP server stdio index"
+    },
+    {
+      "id": "mcp/README",
+      "path": "mcp/README.md",
+      "kind": "guide",
+      "title": "Tool discovery and MCP",
+      "summary": "A catalog tells an agent which operations exist. A service decides which resources the caller may use. Preserve that separation as the catalog grows. Philipp Schmid’s MCP CLI demonstrates looking up individual tool contracts on demand."
+    },
+    {
+      "id": "patterns/README",
+      "path": "patterns/README.md",
+      "kind": "guide",
+      "title": "Choosing an agent workflow",
+      "summary": "Start with the cheapest process that can expose the important failure. On the shipment example, a direct replay can answer whether a specific input fails. Deciding which test to add may require investigation. A larger model or another…"
+    },
+    {
+      "id": "playbooks/README",
+      "path": "playbooks/README.md",
+      "kind": "guide",
+      "title": "Engineering playbooks",
+      "summary": "Pick a procedure at the point where you need a decision. Each file travels with its parent skill. The first 22 adapt Lauren Tan’s pstack. Seven more draw on workflows in Philipp Schmid’s ia-agents. Source map"
+    },
+    {
+      "id": "practices/README",
+      "path": "practices/README.md",
+      "kind": "guide",
+      "title": "Engineering practices in the field",
+      "summary": "Each guide starts from an engineer’s published account or working repository. It separates their experience from a local exercise and a decision about what to keep. Follow the links in each guide to the original authors. The exercises…"
+    },
+    {
+      "id": "practices/demonstration",
+      "path": "practices/demonstration.md",
+      "kind": "practice",
+      "title": "Give reviewers a reproducible demonstration",
+      "summary": "Use when tests pass but a reviewer still needs to see the behavior that a user will encounter.",
+      "keywords": "custom tools demonstration reproducible proof demo screenshots browser Rodney Showboat manual testing Simon Willison"
+    },
+    {
+      "id": "practices/discovery",
+      "path": "practices/discovery.md",
+      "kind": "practice",
+      "title": "Make a large tool catalog searchable",
+      "summary": "Use when a model receives many schemas before it knows which capability it needs, or chooses a misleadingly similar operation.",
+      "keywords": "tool discovery MCP schema context budget search large catalog Cloudflare Matt Carey"
+    },
+    {
+      "id": "practices/domain",
+      "path": "practices/domain.md",
+      "kind": "practice",
+      "title": "Establish shared domain terms before implementation",
+      "summary": "Use when two reasonable interpretations of the request would produce different data, interfaces or migration rules.",
+      "keywords": "context domain vocabulary terminology shared language ambiguous requirements glossary user interview ADR instructions Matt Pocock"
+    },
+    {
+      "id": "practices/feedback",
+      "path": "practices/feedback.md",
+      "kind": "practice",
+      "title": "Turn recurring agent mistakes into fast feedback",
+      "summary": "Use when an agent keeps choosing the wrong command, missing a setup step or claiming success after a partial test.",
+      "keywords": "environment setup onboarding prerequisite clean checkout wrong command instructions recurring mistakes agent feedback harness build Mitchell Hashimoto Ghostty"
+    },
+    {
+      "id": "practices/interfaces",
+      "path": "practices/interfaces.md",
+      "kind": "practice",
+      "title": "Give a CLI and an MCP server the same core behavior",
+      "summary": "Use when a team needs both a reproducible terminal command and a discoverable agent tool.",
+      "keywords": "CLI MCP parity client contract SDK shared interface custom tooling Sentry David Cramer"
+    },
+    {
+      "id": "practices/pipeline",
+      "path": "practices/pipeline.md",
+      "kind": "practice",
+      "title": "Separate deterministic checks from agent judgment",
+      "summary": "Use when unattended tasks stall in repeated CI runs, use unnecessary tools or finish without evidence.",
+      "keywords": "environment sandbox CI retries endless deterministic pipeline tools isolation unattended Stripe Alistair Gray"
+    },
+    {
+      "id": "practices/review",
+      "path": "practices/review.md",
+      "kind": "practice",
+      "title": "Separate specification review from code quality review",
+      "summary": "Use when a patch is easy to read but might solve the wrong problem, or when a team is considering adding more agents to every change.",
+      "keywords": "delegation review spec quality inline subagent parallelism Superpowers Jesse Vincent"
+    },
+    {
+      "id": "practices/traces",
+      "path": "practices/traces.md",
+      "kind": "practice",
+      "title": "Find backend performance work from traces",
+      "summary": "Use when slow requests, expensive database calls or high-volume background work lack a clear starting point.",
+      "keywords": "observability MCP slow database queries SQL traces latency performance hot path backend Sentry Scott Cooper"
+    },
+    {
+      "id": "principles/README",
+      "path": "principles/README.md",
+      "kind": "guide",
+      "title": "Engineering principles",
+      "summary": "The 24 decision rules adapt Lauren Tan’s pstack. Use the rule that affects the next action. Here is how those rules interact with Philipp Schmid’s work on tool design and evaluation."
+    },
+    {
+      "id": "research/README",
+      "path": "research/README.md",
+      "kind": "guide",
+      "title": "Research notes",
+      "summary": "Use the source to form a question. Use the local exercise to find out what evidence would answer it. Dates below refer to publication of the videos."
+    },
+    {
+      "id": "skills/README",
+      "path": "skills/README.md",
+      "kind": "guide",
+      "title": "Choose a skill by outcome",
+      "summary": "Open one skill and follow its linked procedure. Give a file-capable agent the path, the requested outcome, the permitted effects and a way to verify success. There is no required invocation syntax. Keep the whole pack together when…"
+    },
+    {
+      "id": "skills/ad-build/SKILL",
+      "path": "skills/ad-build/SKILL.md",
+      "kind": "skill",
+      "title": "Build",
+      "summary": "Implement a reproduced bug fix, a feature, a contract-preserving refactor, an experiment or a plan for a staged change. Includes Go service boundaries and TypeScript contracts."
+    },
+    {
+      "id": "skills/ad-build/references/bug-fix",
+      "path": "skills/ad-build/references/bug-fix.md",
+      "kind": "reference",
+      "title": "Fix a reproduced defect",
+      "summary": "Pin the failing version, small input and expected state from the contract. Reproduce the user-visible symptom. If the baseline cannot run, distinguish missing setup from failure to reproduce and avoid inventing evidence."
+    },
+    {
+      "id": "skills/ad-build/references/feature",
+      "path": "skills/ad-build/references/feature.md",
+      "kind": "reference",
+      "title": "Build a vertical slice",
+      "summary": "Write one example of success, one failure and one explicit exclusion. Trace how a user or caller enters the feature. Identify persisted data, external effects, backward compatibility and permissions."
+    },
+    {
+      "id": "skills/ad-build/references/go",
+      "path": "skills/ad-build/references/go.md",
+      "kind": "reference",
+      "title": "Go service checks",
+      "summary": "Start at the module that owns the change. Read its go.mod, workspace, build tags and documented test entry point. Respect vendoring and approved dependency sources. A missing toolchain is a blocked check."
+    },
+    {
+      "id": "skills/ad-build/references/multi-phase-plan",
+      "path": "skills/ad-build/references/multi-phase-plan.md",
+      "kind": "reference",
+      "title": "Plan a migration",
+      "summary": "Identify the target contract, existing clients, in-flight data, compatibility period and rollback horizon. Sketch the dependency graph. Decide which writes can occur independently and which require a single owner."
+    },
+    {
+      "id": "skills/ad-build/references/prototype",
+      "path": "skills/ad-build/references/prototype.md",
+      "kind": "reference",
+      "title": "Prototype a decision",
+      "summary": "Name the choice, the deciding observation and which assumptions can be mocked. Use a scratch directory and synthetic inputs. Keep the production tree untouched unless the user requested a prototype in it."
+    },
+    {
+      "id": "skills/ad-build/references/refactoring",
+      "path": "skills/ad-build/references/refactoring.md",
+      "kind": "reference",
+      "title": "Preserve a contract",
+      "summary": "Capture a representative corpus and pin observable outputs, errors, ordering and side effects. Normalize only nondeterminism you can justify. Record current owners, mutable state and call depth."
+    },
+    {
+      "id": "skills/ad-build/references/repair-loop",
+      "path": "skills/ad-build/references/repair-loop.md",
+      "kind": "reference",
+      "title": "Repair a failing suite",
+      "summary": "Capture the exact command, revision, environment and first failing assertion. Establish a baseline before changing fixtures or dependencies.",
+      "keywords": "retry retrying failing tests broken suite stuck flaky red feedback fix loop"
+    },
+    {
+      "id": "skills/ad-build/references/simplify",
+      "path": "skills/ad-build/references/simplify.md",
+      "kind": "reference",
+      "title": "Simplify a changed path",
+      "summary": "Start with one concrete obstacle for the next reader, such as duplicated validation hiding which error wins. Pin the behavior first with a table of input, output, error, order and side effects."
+    },
+    {
+      "id": "skills/ad-deliver/SKILL",
+      "path": "skills/ad-deliver/SKILL.md",
+      "kind": "skill",
+      "title": "Deliver",
+      "summary": "Prepare a PR, audit CI or review threads, assess a queue or stack, execute specifically authorized delivery, or audit worktrees for cleanup."
+    },
+    {
+      "id": "skills/ad-deliver/references/autopilot-full",
+      "path": "skills/ad-deliver/references/autopilot-full.md",
+      "kind": "reference",
+      "title": "Coordinate independent pull requests",
+      "summary": "Freeze the authorized queue, base, ownership, allowed operations, review requirements and deadline. Separate independent PRs from dependent stacks. A request to assess the queue leaves every head untouched."
+    },
+    {
+      "id": "skills/ad-deliver/references/autopilot-stack",
+      "path": "skills/ad-deliver/references/autopilot-stack.md",
+      "kind": "reference",
+      "title": "Verify a dependent stack",
+      "summary": "Start at the root. Confirm each child’s declared base equals the intended parent, identify independent siblings and list head and base revisions. Reject a cycle or missing parent."
+    },
+    {
+      "id": "skills/ad-deliver/references/babysit",
+      "path": "skills/ad-deliver/references/babysit.md",
+      "kind": "reference",
+      "title": "Monitor a pull request",
+      "summary": "Identify the requested mode and deadline. For a status request, take one snapshot. For review work, focus on unresolved threads. For monitoring, use an available authorized mechanism with a bounded interval."
+    },
+    {
+      "id": "skills/ad-deliver/references/cleanup-plan",
+      "path": "skills/ad-deliver/references/cleanup-plan.md",
+      "kind": "reference",
+      "title": "Plan branch cleanup",
+      "summary": "A deleted remote branch tells you its old name disappeared. It leaves open who owns the local commits and whether a pull request was squash-merged."
+    },
+    {
+      "id": "skills/ad-deliver/references/commit-change",
+      "path": "skills/ad-deliver/references/commit-change.md",
+      "kind": "reference",
+      "title": "Prepare a focused commit",
+      "summary": "First distinguish a request for a proposed message from a request to create a commit. Keep unrelated staged work intact."
+    },
+    {
+      "id": "skills/ad-deliver/references/opening-a-pr",
+      "path": "skills/ad-deliver/references/opening-a-pr.md",
+      "kind": "reference",
+      "title": "Prepare a pull request",
+      "summary": "Verify the repository, intended base, current branch and author-owned paths. Inspect the three-dot diff, untracked artifacts and staged content. Exclude generated credentials, local traces and unrelated user work."
+    },
+    {
+      "id": "skills/ad-deliver/references/pr-evidence",
+      "path": "skills/ad-deliver/references/pr-evidence.md",
+      "kind": "reference",
+      "title": "Build a review packet",
+      "summary": "Choose the target branch and record the head revision. Read the complete branch delta since the merge base. A final cleanup commit can hide behavioral changes from earlier commits."
+    },
+    {
+      "id": "skills/ad-deliver/references/queue",
+      "path": "skills/ad-deliver/references/queue.md",
+      "kind": "reference",
+      "title": "Inspect readiness offline",
+      "summary": "Use queue_check.py with a snapshot prepared from trusted forge observations. The shorter names below stand for immutable revisions."
+    },
+    {
+      "id": "skills/ad-deliver/references/shipping",
+      "path": "skills/ad-deliver/references/shipping.md",
+      "kind": "reference",
+      "title": "Ship only the verified revision",
+      "summary": "Resolve the explicit targets and authority. Distinguish merging a PR from deploying a release. Require independently reviewed current evidence where policy demands it. Record the head, base and recovery procedure."
+    },
+    {
+      "id": "skills/ad-deliver/references/worktree-cleanup",
+      "path": "skills/ad-deliver/references/worktree-cleanup.md",
+      "kind": "reference",
+      "title": "Audit worktrees safely",
+      "summary": "Inventory worktrees with git worktree list --porcelain. For each candidate check branch, detached commits, upstream, merge status against the intended base, locks, active users and nested repositories."
+    },
+    {
+      "id": "skills/ad-docs/SKILL",
+      "path": "skills/ad-docs/SKILL.md",
+      "kind": "skill",
+      "title": "Write documentation someone can check",
+      "summary": "Create or verify a runnable tutorial, task guide, API reference or troubleshooting page. Use for durable documentation with evidence, skip for a quick explanation."
+    },
+    {
+      "id": "skills/ad-docs/references/pages",
+      "path": "skills/ad-docs/references/pages.md",
+      "kind": "reference",
+      "title": "Pick the right page",
+      "summary": "Select a tutorial, reference or troubleshooting format and a matching acceptance test."
+    },
+    {
+      "id": "skills/ad-eval/SKILL",
+      "path": "skills/ad-eval/SKILL.md",
+      "kind": "skill",
+      "title": "Evaluate",
+      "summary": "Measure performance, run a bounded optimization, compare designs or evaluate two agent procedures using matched cases and independent checks."
+    },
+    {
+      "id": "skills/ad-eval/references/eval",
+      "path": "skills/ad-eval/references/eval.md",
+      "kind": "reference",
+      "title": "Evaluate an agent procedure",
+      "summary": "Define the changed instruction, task distribution, success predicate, exclusion rule, critical regressions and minimum improvement before generating results. Include a task where the instruction should stay inactive and one where…",
+      "keywords": "test skills quality improvement benchmark matched agent trials"
+    },
+    {
+      "id": "skills/ad-eval/references/hillclimb",
+      "path": "skills/ad-eval/references/hillclimb.md",
+      "kind": "reference",
+      "title": "Optimize against a budget",
+      "summary": "Set the objective, units, target, maximum trials, elapsed budget, correctness constraints and permitted worst-case regressions. Verify the harness detects a known slowdown or deliberately missing work on scratch data."
+    },
+    {
+      "id": "skills/ad-eval/references/pairs",
+      "path": "skills/ad-eval/references/pairs.md",
+      "kind": "reference",
+      "title": "Matched evaluation records",
+      "summary": "Give pairs.py a JSON array on stdin. Each key identifies one task, model, environment and repeat. Preserve the original task manifest separately. The helper checks submitted pairs and cannot detect a missing entire row without that…"
+    },
+    {
+      "id": "skills/ad-eval/references/perf-issue",
+      "path": "skills/ad-eval/references/perf-issue.md",
+      "kind": "reference",
+      "title": "Diagnose a performance regression",
+      "summary": "Choose the end-to-end metric, unit, workload, correctness check and decision threshold. Record hardware limits, build flags, input cardinality, concurrency, runtime version and cache state."
+    },
+    {
+      "id": "skills/ad-explain/SKILL",
+      "path": "skills/ad-explain/SKILL.md",
+      "kind": "skill",
+      "title": "Explain",
+      "summary": "Teach a system from evidence, clarify terminology, simplify a previous reply, write technical docs or create a change briefing from a defined window."
+    },
+    {
+      "id": "skills/ad-improve/SKILL",
+      "path": "skills/ad-improve/SKILL.md",
+      "kind": "skill",
+      "title": "Improve workflows",
+      "summary": "Create or revise a repo skill, refine a brief, audit comments or agent guidance, or convert recurring corrections into executable checks."
+    },
+    {
+      "id": "skills/ad-improve/references/authoring-a-skill",
+      "path": "skills/ad-improve/references/authoring-a-skill.md",
+      "kind": "reference",
+      "title": "Author a repository skill",
+      "summary": "Start with a repeated high-cost failure and an example request that should stay outside the skill. Inspect nearby skills for overlap. Prefer a small edit if it changes the right decision."
+    },
+    {
+      "id": "skills/ad-improve/references/session-lesson",
+      "path": "skills/ad-improve/references/session-lesson.md",
+      "kind": "reference",
+      "title": "Preserve a lesson from a run",
+      "summary": "Find a point where missing knowledge changed an engineering decision. Keep the smallest observation that would have prevented it. Exclude raw conversations, credentials and one-time local paths.",
+      "keywords": "retrospective session lessons capture recurring mistakes"
+    },
+    {
+      "id": "skills/ad-investigate/SKILL",
+      "path": "skills/ad-investigate/SKILL.md",
+      "kind": "skill",
+      "title": "Investigate",
+      "summary": "Answer code-path, historical rationale, regression impact, runtime diagnosis or captured trace questions without modifying the product."
+    },
+    {
+      "id": "skills/ad-investigate/references/investigation",
+      "path": "skills/ad-investigate/references/investigation.md",
+      "kind": "reference",
+      "title": "Investigate a behavior",
+      "summary": "Start with a question narrow enough to falsify. For duplicate shipments, ask whether the retry enters the handler twice or a single invocation writes twice. Record the relevant build and the initial condition."
+    },
+    {
+      "id": "skills/ad-investigate/references/runtime-forensics",
+      "path": "skills/ad-investigate/references/runtime-forensics.md",
+      "kind": "reference",
+      "title": "Diagnose a running system",
+      "summary": "Identify the authorized environment, revision, process, workload, privacy constraints and maximum sampling overhead. Avoid changing production profiling settings. If no suitable process is available, describe the missing signal."
+    },
+    {
+      "id": "skills/ad-investigate/references/trace-forensics",
+      "path": "skills/ad-investigate/references/trace-forensics.md",
+      "kind": "reference",
+      "title": "Read an existing trace",
+      "summary": "Keep the capture immutable. Identify format, time units, sampling interval, build, clock domain and missing spans. Use a compatible local parser. Do not upload private traces or start a replacement recording."
+    },
+    {
+      "id": "skills/ad-research/SKILL",
+      "path": "skills/ad-research/SKILL.md",
+      "kind": "skill",
+      "title": "Research a dependency",
+      "summary": "Resolve a version-sensitive engineering question from authoritative sources, verify a small example and decide whether to preserve the finding. Skip for local code tracing alone."
+    },
+    {
+      "id": "skills/ad-research/references/evidence",
+      "path": "skills/ad-research/references/evidence.md",
+      "kind": "reference",
+      "title": "Turn a source into a testable decision",
+      "summary": "Use one record per disputed behavior. A link to a moving homepage is a discovery aid. Pin an edition, tag or commit for any claim that determines implementation."
+    },
+    {
+      "id": "skills/ad-tools/SKILL",
+      "path": "skills/ad-tools/SKILL.md",
+      "kind": "skill",
+      "title": "Select and verify a tool",
+      "summary": "Discover a tool on demand, inspect its input and effect contract, plan a bounded call and verify its response. Use with MCP, a local CLI or a service adapter."
+    },
+    {
+      "id": "skills/ad-tools/references/call",
+      "path": "skills/ad-tools/references/call.md",
+      "kind": "reference",
+      "title": "Bound a tool call",
+      "summary": "Write the following worksheet before an unfamiliar or consequential operation."
+    },
+    {
+      "id": "skills/ad-triage/SKILL",
+      "path": "skills/ad-triage/SKILL.md",
+      "kind": "skill",
+      "title": "Triage",
+      "summary": "Adapt issue intake to a project, classify a report, route a confirmed defect to isolated reproduction or design a user-triggered tool integration. Defaults to local analysis."
+    },
+    {
+      "id": "skills/ad-triage/references/intake",
+      "path": "skills/ad-triage/references/intake.md",
+      "kind": "reference",
+      "title": "Local issue intake",
+      "summary": "Provide a classification made by an operator or trusted adapter, separately from the report text. The decision helper takes this JSON on stdin."
+    },
+    {
+      "id": "skills/ad-triage/references/mcp",
+      "path": "skills/ad-triage/references/mcp.md",
+      "kind": "reference",
+      "title": "Connecting a trusted report adapter",
+      "summary": "This is an integration contract for a team that already operates a tool server. The local scripts make no network requests and do not authenticate users."
+    },
+    {
+      "id": "skills/ad-verify/SKILL",
+      "path": "skills/ad-verify/SKILL.md",
+      "kind": "skill",
+      "title": "Verify",
+      "summary": "Create or refresh project verification skills and feature maps, check bounded properties, review a diff for demonstrable failures or compare a UI against a fixed reference."
+    },
+    {
+      "id": "skills/ad-verify/references/map",
+      "path": "skills/ad-verify/references/map.md",
+      "kind": "reference",
+      "title": "Feature map template",
+      "summary": "For each feature, describe how to get from the user’s words to an observable fact. Record the command’s working directory, test identity and the revision last exercised."
+    },
+    {
+      "id": "skills/ad-verify/references/model",
+      "path": "skills/ad-verify/references/model.md",
+      "kind": "reference",
+      "title": "Bounded retry exploration",
+      "summary": "The generator and checker enumerate all sequences of length zero through the chosen depth over three events. A and B belong to west. A can independently appear in east. Within one warehouse an event ID never changes payload. Every case…"
+    },
+    {
+      "id": "skills/ad-verify/references/review-diff",
+      "path": "skills/ad-verify/references/review-diff.md",
+      "kind": "reference",
+      "title": "Review a change against behavior",
+      "summary": "Declare the review range. For a working tree include staged and unstaged changes and relevant new files. For a branch use the merge base and exact head. Record omitted paths."
+    },
+    {
+      "id": "skills/ad-verify/references/visual-parity",
+      "path": "skills/ad-verify/references/visual-parity.md",
+      "kind": "reference",
+      "title": "Check visual equivalence",
+      "summary": "Pin the baseline revision or supplied image, viewport, scale, fonts, locale, fixtures, animation state and theme. Identify important states, such as empty, loading, populated, error and keyboard focus."
+    },
+    {
+      "id": "skills/agentic-dev/SKILL",
+      "path": "skills/agentic-dev/SKILL.md",
+      "kind": "skill",
+      "title": "Agentic Development",
+      "summary": "Coordinate a multi-step engineering task with an explicit outcome, evidence, handoff or stop rule. Also use for help choosing a workflow in this pack."
+    },
+    {
+      "id": "skills/agentic-dev/references/autonomous-run",
+      "path": "skills/agentic-dev/references/autonomous-run.md",
+      "kind": "reference",
+      "title": "Work to a bounded outcome",
+      "summary": "Translate the goal into a check that can fail. Identify allowed edits, side effects, maximum time or iterations and a stop condition. Preserve the current baseline and pre-existing edits."
+    },
+    {
+      "id": "skills/agentic-dev/references/pause-safely",
+      "path": "skills/agentic-dev/references/pause-safely.md",
+      "kind": "reference",
+      "title": "Pause at a recoverable boundary",
+      "summary": "On a pause request, stop taking new tasks. Safely finish or stop only owned operations. Capture outstanding jobs and uncertain external effects before changing anything else."
+    },
+    {
+      "id": "skills/agentic-dev/references/principles",
+      "path": "skills/agentic-dev/references/principles.md",
+      "kind": "reference",
+      "title": "Engineering decisions",
+      "summary": "Adapted from pstack by Lauren Tan (@poteto). Use a matching rule when it changes an implementation or a check."
+    },
+    {
+      "id": "skills/agentic-dev/references/session-pickup",
+      "path": "skills/agentic-dev/references/session-pickup.md",
+      "kind": "reference",
+      "title": "Resume a checkpoint",
+      "summary": "Read the supplied handoff or task-scoped conversation. Confirm repository, branch, current revision, dirty paths and the original outcome. Treat claims about external changes as unconfirmed until checked."
+    }
+  ]
+}

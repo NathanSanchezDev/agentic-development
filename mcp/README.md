@@ -25,3 +25,7 @@ Test the same request with another project’s ID, a stale revision, a truncated
 ## Composing calls in code
 
 Use a bounded program for repetitive transformations such as grouping allowed results by error class. Limit pages, elapsed time, output bytes and concurrent calls. Preserve per-item errors and require a separate authorized operation for writes. Compare against simpler calls on identical inputs using the [harness exercise](../docs/12-harness-engineering.md).
+
+## Run an actual server
+
+The [handbook MCP server](../integrations/handbook-search.md) exposes search and bounded reads over local standard streams. The [CLI parity exercise](../practices/interfaces.md) verifies the same operation through both interfaces.

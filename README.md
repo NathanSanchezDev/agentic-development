@@ -4,11 +4,26 @@ A practical handbook for building and evaluating software with AI agents. **12 p
 
 [Choose a skill](skills/README.md) · [Browse playbooks](playbooks/README.md) · [Run an evaluation](evaluations/README.md) · [Integrate with a project](integrations/README.md) · [Credits](attributions/README.md)
 
+## Learn from working engineers
+
+[Eight field guides](practices/README.md) trace how engineers changed their workflows and give you a local exercise for each. Start with [Mitchell Hashimoto on repeated mistakes](practices/feedback.md), [Matt Pocock on domain language](practices/domain.md) or [Scott Cooper on investigating slow queries](practices/traces.md). Use the [trial record](evaluations/improvement.md) to decide whether a practice helps your project.
+
+## Give an agent a search tool
+
+Search from this checkout with Python 3.10+. Use the returned document ID for a bounded read.
+
+```sh
+python3 -B tools/handbook.py search "slow database queries" --limit 3
+python3 -B tools/handbook.py read practices/traces
+```
+
+For another project, point its agent at the [read-only MCP server](integrations/handbook-search.md) or the [JSON catalog](index.json). [Agent instructions](AGENTS.md) describe how to investigate local problems, test a single change and record a rollback.
+
 ## Start with a bug
 
 A customer reports a duplicate shipment. A patch ignores consecutive copies of a message. The test passes, but inventory still drops twice when another shipment arrives between the copies. How would you get an agent to find that mistake?
 
-From the repository root, run the following with Python 3.10 or newer. The labs use synthetic data and the standard library. They need no model, account, database or network connection.
+From the repository root, run the following with Python 3.10 or newer. The offline labs use synthetic data and the standard library. They need no model, account, database or network connection.
 
 ```sh
 python3 -B tools/pilot.py
@@ -52,7 +67,7 @@ python3 -B -m unittest discover -s tests -v
 (cd examples/replay && go test -v replay_test.go)
 ```
 
-The last check needs Go. To use the skills in another checkout, see [export and migration](integrations/README.md). The portable files live in `skills/`. Older scripts referencing `.agents/skills/` need a path update.
+The last check needs Go. The optional [MCP round-trip test](integrations/handbook-search.md) needs the Python SDK. In a Git checkout validation checks the search catalog for drift. To use the skills in another checkout, see [export and migration](integrations/README.md). The portable files live in `skills/`. Older scripts referencing `.agents/skills/` need a path update.
 
 ## Where the ideas came from
 

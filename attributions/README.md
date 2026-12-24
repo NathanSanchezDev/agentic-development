@@ -45,3 +45,7 @@ The [packaged skill creator](https://github.com/philschmid/ia-agents/blob/08e3fc
 - [Agentic pattern notebook](https://github.com/philschmid/gemini-samples/blob/8fbb1f64cde91c5fe4a7b6544f829f16e60173c2/guides/agentic-pattern.ipynb), [engineering workshop](https://github.com/philschmid/gemini-2.5-ai-engineering-workshop/tree/e96ba5420d1ad6e8f1e5d43654df913915a560e0), [sandbox example](https://github.com/philschmid/code-sandbox-mcp/tree/6fed15e23a10f866050df83fae8c0dbcf26ed7a6) and [benchmark index](https://github.com/philschmid/ai-agent-benchmark-compendium/tree/2401142c9923735261e5f6ff7c29f1fcfb7d2e81) are further reading. No notebook, container, benchmark dataset or model dependency is bundled.
 
 For an update, compare the pinned file inventory, licensing and acknowledgements. Link new material to a local decision and a check. Keep upstream attribution separate from claims about measured local behavior.
+
+## Further engineering practices
+
+See the [field guide index](../practices/README.md) for the eight additional authors. Each guide distinguishes published practice from the proposed experiment and links upstream work. Stripe’s article describes internal systems. The public goose project is an ancestor of their implementation.

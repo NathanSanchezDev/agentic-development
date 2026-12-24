@@ -24,3 +24,7 @@ Use the source to form a question. Use the local exercise to find out what evide
 ## Contributing a source
 
 Include an author, direct source, publication date or revision, the claim in your own words, assumptions, counterexample and a local check. Cite the original experiment separately from your measurements. [Source inventory](../attributions/README.md)
+
+## Engineering field studies
+
+[Eight engineers and their practices](../practices/README.md) cover setup, vocabulary, reproducible demonstrations, review, trace analysis, tool design, discovery and CI. Test one change with the [trial record](../evaluations/improvement.md).

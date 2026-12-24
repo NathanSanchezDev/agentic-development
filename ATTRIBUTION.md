@@ -26,3 +26,7 @@ The [offline lab](tools/harness_lab.py), its synthetic measurements and the prop
 ## Portable edition
 
 The [Schmid source map](attributions/README.md) records the four skill definitions, seven workflows and three roles reviewed in ia-agents, plus the separate self-learning and MCP CLI projects. Three additional skills bring the total to twelve. The new playbooks, role descriptions, scorer and tool catalog were written for this repository. The older pstack adaptations retain their MIT notice. No affiliation or endorsement is implied.
+
+## Engineering field guides
+
+The [eight guides](practices/README.md) credit Mitchell Hashimoto, Matt Pocock, Simon Willison, Jesse Vincent, Scott Cooper, David Cramer, Matt Carey and Alistair Gray. Each links the original account or repository. The local experiments, trace fixture and handbook search implementation were written for this project. The optional MCP adapter imports the [official Python SDK](https://github.com/modelcontextprotocol/python-sdk).

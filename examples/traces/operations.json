@@ -1,0 +1,5 @@
+[
+  {"operation":"load_receipt","count":12000,"total_ms":36000},
+  {"operation":"render_report","count":12,"total_ms":6000},
+  {"operation":"lookup_warehouse","count":1600,"total_ms":12800}
+]

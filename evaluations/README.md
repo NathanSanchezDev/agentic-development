@@ -38,3 +38,7 @@ Give the runner only the prompt, tools and a clean fixture. Keep the rubric and 
 [score.py](score.py) returns exit 0 for the last two recommendations, 1 for a blocked decision and 2 for malformed inputs. It cannot certify safety, independence or statistical significance. If a runner cannot report activation, use the [outcome-only checker](../skills/ad-eval/references/pairs.md) and explicitly leave selection unassessed.
 
 For longer tasks, repeat the original tests after every new requirement. First implement adjacent retries, then interleaving, then warehouse scoping. Record the first round that breaks a previously passing case. Keep the changed requirement distinct from a regression. See [behavior trials](../docs/11-behavior-trials.md) and [Schmid’s discussion of multi-round evaluation](https://www.philschmid.de/evocode-bench).
+
+## From a report to a trial
+
+Use the [improvement record](improvement.md) to turn a recurring mistake into a scoped experiment with a baseline, counterexample and rollback.

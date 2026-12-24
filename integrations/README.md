@@ -37,3 +37,7 @@ The authoritative procedures and four scripts moved from `.agents/skills/` to `s
 ## Limits
 
 Skills describe actions. The host supplies tools and enforces access. A local check cannot establish remote identity, merge rights, deployment success, crash safety or independent review. Live browser verification and hosted automations require their own configured environment. The offline suite exercises files, installation and deterministic fixtures. Use [behavior trials](../docs/11-behavior-trials.md) and [paired evaluations](../evaluations/README.md) to assess a particular model and integration.
+
+## Connect a project to the handbook
+
+Use the [search CLI, JSON catalog or optional stdio MCP server](handbook-search.md) from a separate checkout. The agent can retrieve one practice at a time without installing the skill pack in the target project.
