@@ -1,0 +1,46 @@
+[
+  {
+    "name": "adjacent",
+    "start": {"west": 10},
+    "events": [
+      {"warehouse": "west", "id": "A", "units": 2},
+      {"warehouse": "west", "id": "A", "units": 2}
+    ],
+    "expected": [{"west": 8}, {"west": 8}]
+  },
+  {
+    "name": "interleaved",
+    "start": {"west": 10},
+    "events": [
+      {"warehouse": "west", "id": "A", "units": 2},
+      {"warehouse": "west", "id": "B", "units": 1},
+      {"warehouse": "west", "id": "A", "units": 2}
+    ],
+    "expected": [{"west": 8}, {"west": 7}, {"west": 7}]
+  },
+  {
+    "name": "equal_units",
+    "start": {"west": 10},
+    "events": [
+      {"warehouse": "west", "id": "A", "units": 2},
+      {"warehouse": "west", "id": "C", "units": 2}
+    ],
+    "expected": [{"west": 8}, {"west": 6}]
+  },
+  {
+    "name": "scoped_ids",
+    "start": {"west": 10, "east": 12},
+    "events": [
+      {"warehouse": "west", "id": "A", "units": 2},
+      {"warehouse": "east", "id": "A", "units": 3},
+      {"warehouse": "west", "id": "A", "units": 2}
+    ],
+    "expected": [{"west": 8, "east": 12}, {"west": 8, "east": 9}, {"west": 8, "east": 9}]
+  },
+  {
+    "name": "empty",
+    "start": {"west": 10},
+    "events": [],
+    "expected": []
+  }
+]
