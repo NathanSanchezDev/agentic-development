@@ -2,7 +2,7 @@
 
 A practical handbook for building and evaluating software with AI agents. **12 portable skills · 29 playbooks · 3 agent roles**. Use the procedures with a person, a coding assistant or your own runtime.
 
-[Choose a skill](skills/README.md) · [Browse playbooks](playbooks/README.md) · [Run an evaluation](evaluations/README.md) · [Integrate with a project](integrations/README.md) · [Credits](attributions/README.md)
+[Topic index](INDEX.md) · [Glossary](GLOSSARY.md) · [Skills](skills/README.md) · [Playbooks](playbooks/README.md) · [Environments](environments/README.md) · [Agent search](integrations/handbook-search.md) · [Credits](attributions/README.md)
 
 ## Learn from working engineers
 
@@ -16,11 +16,12 @@ Choose a [standalone environment module](environments/README.md) for [restricted
 
 ## Give an agent a search tool
 
-Search from this checkout with Python 3.10+. Use the returned document ID for a bounded read.
+Search from this checkout with Python 3.10+. Use the returned `read_id` for the matching section or `id` for the whole document.
 
 ```sh
 python3 -B tools/handbook.py search "slow database queries" --limit 3
-python3 -B tools/handbook.py read practices/traces
+python3 -B tools/handbook.py search "what is MCP" --kind glossary --limit 1
+python3 -B tools/handbook.py read "GLOSSARY#model-context-protocol-mcp"
 ```
 
 For another project, point its agent at the [read-only MCP server](integrations/handbook-search.md) or the [JSON catalog](index.json). [Agent instructions](AGENTS.md) describe how to investigate local problems, test a single change and record a rollback.

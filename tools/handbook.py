@@ -1,5 +1,6 @@
 """Build or query the repository's portable handbook catalog."""
 import argparse
+from functools import lru_cache
 import json
 from pathlib import Path
 import re
@@ -10,7 +11,7 @@ INDEX = ROOT / "index.json"
 SECTIONS = {"agents", "attributions", "docs", "evaluations", "examples", "harness",
             "integrations", "mcp", "patterns", "playbooks", "practices", "principles",
             "research", "skills", "environments"}
-PAGES = {"AGENTS.md", "README.md", "ATTRIBUTION.md"}
+PAGES = {"GLOSSARY.md", "AGENTS.md", "README.md", "ATTRIBUTION.md"}
 PAGE_SIZE = 3600
 # Curated terms bridge the symptom a reader names and the practice that addresses it.
 ALIASES = {
@@ -40,14 +41,14 @@ ALIASES = {
     "practices/pipeline": "environment sandbox CI retries endless deterministic pipeline tools isolation unattended Stripe Alistair Gray",
     "evaluations/improvement": "improve environment tooling instructions self improvement baseline negative control rollback",
     "evaluations/README": "skill retirement trigger activation regression evaluation score",
-    "integrations/handbook-search": "install configure handbook search MCP server stdio index",
+    "integrations/handbook-search": "install installation setup configure handbook search MCP server stdio index",
     "docs/08-sources": "Lauren Tan talk verification timestamps",
     "docs/12-harness-engineering": "Philipp Schmid harness tokens cost compact payload",
 }
 STOP = set("a an the and or of in from it to for on that with how my our should we can do i when is are me keeps get gets".split())
 
 
-def document(path):
+def safe_path(path):
     relative = Path(path)
     if (relative.is_absolute() or ".." in relative.parts or relative.suffix != ".md"
             or (path not in PAGES and relative.parts[0] not in SECTIONS)):
@@ -57,23 +58,105 @@ def document(path):
         target = target / part
         if target.is_symlink():
             raise ValueError("linked documents are outside handbook scope")
-    return target.read_text(encoding="utf-8")
+    return target
+
+
+def document(path):
+    return safe_path(path).read_text(encoding="utf-8")
 
 
 def plain(line):
     return re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", line).replace("`", "").strip()
 
 
+def anchor(title):
+    return re.sub(r"[^\w -]", "", title.lower()).replace(" ", "-")
+
+
+def outline(body):
+    """Read ATX headings used here, skipping examples inside fenced code."""
+    result = []
+    seen = set()
+    fence = None
+    last = 0
+    for line, raw in enumerate(body.splitlines(), 1):
+        stripped = raw.lstrip()
+        if fence:
+            if stripped.startswith(fence) and not stripped[len(fence):].strip():
+                fence = None
+            continue
+        marker = re.match(r"^(`{3,}|~{3,})", stripped)
+        if marker:
+            fence = marker[1]
+            continue
+        match = re.fullmatch(r"(#{1,6})\s+(.+)", raw)
+        if not match:
+            continue
+        level, title = len(match[1]), plain(match[2])
+        slug = anchor(title)
+        if not slug or slug in seen or level > last + 1 or (last and level == 1):
+            raise ValueError(f"ambiguous heading or skipped level at line {line}: {title}")
+        seen.add(slug)
+        result.append(dict(level=level, title=title, anchor=slug, line=line))
+        last = level
+    if not result or fence:
+        raise ValueError("missing title or unclosed code fence")
+    return result
+
+
+def render_directory(records):
+    groups = {
+        "Start here": ["README", "GLOSSARY", "AGENTS", "integrations/handbook-search"],
+        "Handbook chapters": ["docs/"],
+        "Working environments": ["environments/"],
+        "Engineering field guides": ["practices/"],
+        "Skills and roles": ["skills/README", "agents/"],
+        "Labs and evaluations": ["examples/", "evaluations/"],
+        "Patterns and tools": ["principles/", "patterns/", "harness/", "mcp/", "integrations/"],
+        "Playbooks": ["playbooks/"],
+        "Supporting references": [],
+        "Research and credit": ["research/", "attributions/", "ATTRIBUTION"],
+    }
+    sections = {label: [] for label in groups}
+    for record in records:
+        kind, key = record["kind"], record["id"]
+        if kind in {"skill", "playbook", "reference"}:
+            label = {"skill": "Skills and roles", "playbook": "Playbooks",
+                     "reference": "Supporting references"}[kind]
+        else:
+            label = next((name for name, prefixes in groups.items()
+                          if any(key.startswith(p) if p.endswith("/") else key == p
+                                 for p in prefixes)), None)
+        if label is None:
+            raise ValueError(f"choose a topic index group for {key}")
+        sections[label].append(record)
+    lines = ["# Handbook index", "",
+             f"{len(records)} indexed pages. Choose a topic below or search by a symptom from the repository root.",
+             "", '```sh', 'python3 -B tools/handbook.py search "duplicate callbacks" --limit 3', '```', "",
+             " · ".join(f"[{name}](#{anchor(name)})" for name in groups), "",
+             "Generated from the [machine catalog](index.json). Edit the source pages and rebuild both indexes together.", ""]
+    for name, items in sections.items():
+        lines.extend(["## " + name, ""])
+        for item in items:
+            label = item["title"]
+            if item["kind"] == "skill":
+                label += " · " + item["id"].split("/")[1]
+            lines.append(f'- [{label}]({item["path"]})')
+        lines.append("")
+    return "\n".join(lines)
+
+
 def build():
     paths = subprocess.check_output(["git", "ls-files", "-z", "--", "*.md"], cwd=ROOT)
+    playbooks = set(re.findall(r"^\| \[[^\]]+\]\(\.\./(skills/[^)]+\.md)\)",
+                               document("playbooks/README.md"), re.M))
     records = []
     for path in sorted(paths.decode().split("\0")):
         if path not in PAGES and path.partition("/")[0] not in SECTIONS:
             continue
         body = document(path)
-        title = re.search(r"^# (.+)$", body, re.M)
-        if not title:
-            raise ValueError(f"missing title in {path}")
+        headers = outline(body)
+        title = headers[0]["title"]
         key = path[:-3]
         part = path.split("/")[0]
         if part == "skills" and path.endswith("/SKILL.md"):
@@ -86,14 +169,19 @@ def build():
             elif part in ("practices", "agents") and not path.endswith("README.md"):
                 kind = {"practices": "practice", "agents": "role"}[part]
             summary = next((plain(l) for l in body.splitlines()
-                            if len(l) > 36 and (l[0].isalpha() or l.startswith("**Assignment."))), title[1])
+                            if len(l) > 36 and (l[0].isalpha() or l.startswith("**Assignment."))), title)
+        if path == "GLOSSARY.md":
+            kind = "glossary"
+        if path in playbooks:
+            kind = "playbook"
         if part == "environments":
             kind = "environment"
         if key == "skills/ad-docs/references/pages":
             summary = "Select a tutorial, reference or troubleshooting format and a matching acceptance test."
         if len(summary) > 240:
             summary = summary[:236].rsplit(" ", 1)[0] + "…"
-        item = dict(id=key, path=path, kind=kind, title=plain(title[1]), summary=summary[:240])
+        item = dict(id=key, path=path, kind=kind, title=plain(title), summary=summary[:240],
+                    headings=headers[1:])
         if key in ALIASES:
             item["keywords"] = ALIASES[key]
         records.append(item)
@@ -117,41 +205,102 @@ def words(value):
             for w in raw if len(w) > 1}
 
 
-def search(query, limit=5):
+@lru_cache(maxsize=256)
+def _passages(path, modified, size):
+    """Cache tokenized passages between queries in a long-lived MCP process."""
+    body = document(path)
+    lines = body.splitlines()
+    headers = outline(body)
+    parts = []
+    for i, header in enumerate(headers):
+        stop = headers[i + 1]["line"] - 1 if i + 1 < len(headers) else len(lines)
+        part = "\n".join(lines[header["line"]:stop])
+        parts.append((header, words(header["title"]), words(plain(part))))
+    return parts
+
+
+def search(query, limit=5, kind=None):
     if not isinstance(query, str) or len(query) > 240 or not (terms := words(query)):
         raise ValueError("enter search terms of up to 240 characters")
     if type(limit) is not int or not 1 <= limit <= 10:
         raise ValueError("limit must be 1 through 10")
-    # For a name alone, lead with the original research before its adaptations.
+    records = catalog()
+    if kind is not None and kind not in {r["kind"] for r in records.values()}:
+        raise ValueError("unknown document kind")
     primary = {frozenset(words(name)): key for name, key in [
         ("Lauren Tan", "docs/08-sources"), ("Philipp Schmid", "docs/12-harness-engineering")
     ]}
+    definition = bool(re.search(r"\b(what is|what does|defin\w*|meaning|stands? for)\b", query.lower()))
+    focus = terms - {"what", "does", "mean", "stand", "define", "definition", "meaning"}
+    if definition and focus:
+        terms = focus
     ranked = []
-    for item in catalog().values():
+    for item in records.values():
+        if kind and item["kind"] != kind:
+            continue
+        info = safe_path(item["path"]).stat()
+        parts = _passages(item["path"], info.st_mtime_ns, info.st_size)
         title = words(item["title"] + " " + item["id"])
         tags = words(item.get("keywords", ""))
         summary = words(item["summary"])
-        body = words(plain(document(item["path"])))
+        body = set()
+        best, selected = 0, parts[0][0]
+        for header, heading, text in parts:
+            body.update(heading, text)
+            # Rank the local heading and its direct content, not the entire parent chapter.
+            quality = 4 * len(terms & heading) + 2 * len(terms & (text - heading))
+            if focus and focus <= heading:
+                quality += 6
+            if header["level"] == 1 and len(parts) > 1 and not (focus and focus <= heading):
+                quality = min(quality, 1)
+            if quality > best or (quality == best and best > 0 and selected["level"] == 1):
+                best, selected = quality, header
         score = sum(10 if t in title else 8 if t in tags else 4 if t in summary
                     else 1 if t in body else 0 for t in terms)
+        if not score:
+            continue
         if item["id"] == primary.get(frozenset(terms)):
             score += 5
-        if score:
-            result = {k: item[k] for k in ("id", "title", "path", "kind", "summary")}
-            ranked.append((-score, item["id"], result))
+        if item["kind"] == "glossary":
+            # Only promote term lookups. Ordinary task queries should prefer procedures.
+            if (definition or kind == "glossary") and focus and focus <= words(selected["title"]):
+                score += 50
+            elif "glossary" not in terms and not kind:
+                continue
+        else:
+            score += min(4, best / 4)
+        read_id = item["id"]
+        if selected["level"] > 1:
+            read_id += "#" + selected["anchor"]
+        result = {k: item[k] for k in ("id", "title", "path", "kind", "summary")}
+        result.update(read_id=read_id, heading=selected["title"], line=selected["line"])
+        ranked.append((-score, item["id"], result))
     return {"matches": len(ranked), "results": [r for _, _, r in sorted(ranked)[:limit]]}
 
 
 def read_page(doc_id, offset=0):
-    item = catalog().get(doc_id)
+    if not isinstance(doc_id, str):
+        raise ValueError("expected a document ID")
+    key, sep, fragment = doc_id.partition("#")
+    item = catalog().get(key)
     if item is None:
         raise ValueError("unknown document ID")
     body = document(item["path"])
+    first_line = 1
+    if sep:
+        headers = outline(body)
+        selected = next((h for h in headers if h["anchor"] == fragment), None)
+        if not selected:
+            raise ValueError("unknown section")
+        first_line = selected["line"]
+        end_line = next((h["line"] - 1 for h in headers if h["line"] > first_line
+                         and h["level"] <= selected["level"]), None)
+        body = "".join(body.splitlines(keepends=True)[first_line - 1:end_line])
     if type(offset) is not int or not 0 <= offset < len(body):
         raise ValueError("invalid character offset")
     end = offset + PAGE_SIZE
-    return dict(id=doc_id, path=item["path"], offset=offset, text=body[offset:end],
-                next_offset=end if end < len(body) else None)
+    return dict(id=doc_id, path=item["path"], start_line=first_line, offset=offset,
+                text=body[offset:end], next_offset=end if end < len(body) else None)
 
 
 def main():
@@ -160,6 +309,7 @@ def main():
     lookup = commands.add_parser("search")
     lookup.add_argument("query")
     lookup.add_argument("--limit", type=int, default=5)
+    lookup.add_argument("--kind", help="guide, skill, playbook, reference, environment, practice, role or glossary")
     page = commands.add_parser("read")
     page.add_argument("doc_id")
     page.add_argument("--offset", type=int, default=0)
@@ -168,14 +318,17 @@ def main():
     try:
         if args.action == "build":
             rendered = build()
-            if args.check:
-                if INDEX.read_text(encoding="utf-8") != rendered:
-                    parser.error("stale index.json, run python3 tools/handbook.py build")
-            else:
-                INDEX.write_text(rendered, encoding="utf-8")
+            directory = ROOT / "INDEX.md"
+            outputs = {INDEX: rendered, directory: render_directory(json.loads(rendered)["documents"])}
+            for path, content in outputs.items():
+                if args.check:
+                    if path.read_text(encoding="utf-8") != content:
+                        parser.error(f"stale {path.name}, run python3 tools/handbook.py build")
+                else:
+                    path.write_text(content, encoding="utf-8")
             print(f"{len(catalog())} handbook documents")
             return
-        result = (search(args.query, args.limit) if args.action == "search"
+        result = (search(args.query, args.limit, args.kind) if args.action == "search"
                   else read_page(args.doc_id, args.offset))
         print(json.dumps(result, ensure_ascii=False, indent=2))
     except (OSError, ValueError) as exc:

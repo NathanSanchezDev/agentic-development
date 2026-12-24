@@ -1,8 +1,8 @@
-# C# APIs: preserve the contract of an existing client
+# Preserve an existing client’s C# API contract
 
 Use when a legacy client depends on a C# HTTP service. A local code improvement can break a client through routing, serialization or an error response even if the business calculation is unchanged.
 
-## Identify the hosting model
+## Identify the C# API hosting model
 
 | Evidence in the application | Likely starting point | Appropriate next check |
 | --- | --- | --- |
@@ -12,7 +12,7 @@ Use when a legacy client depends on a C# HTTP service. A local code improvement 
 
 These are clues. Check the startup code, package references and deployed host. A .NET Framework target alone does not identify the server framework.
 
-## Characterize one request
+## Test a legacy client against the HTTP contract
 
 Start from the oldest supported consumer. Read how it constructs the request and handles replies. Use a synthetic record and approved test identities. Establish the expected contract with an owner. Capture behavior that exists today separately from behavior that should be preserved.
 

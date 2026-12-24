@@ -2,6 +2,8 @@
 
 Open one skill and follow its linked procedure. Give a file-capable agent the path, the requested outcome, the permitted effects and a way to verify success. There is no required invocation syntax. Keep the whole pack together when [exporting](../integrations/README.md).
 
+## Select by task
+
 | Requested outcome | Skill | Evidence to expect |
 | --- | --- | --- |
 | Coordinate a multi-step task | [agentic-dev](agentic-dev/SKILL.md) | First check, dependencies and stopping rule |
@@ -16,6 +18,8 @@ Open one skill and follow its linked procedure. Give a file-capable agent the pa
 | Check a dependency | [ad-research](ad-research/SKILL.md) | Versioned source, probe and uncertainty |
 | Write a reusable guide | [ad-docs](ad-docs/SKILL.md) | Checked instructions and a recovery path |
 | Choose an external capability | [ad-tools](ad-tools/SKILL.md) | Inspected contract, bounded request and status |
+
+## Check the scope
 
 **Try it.** Ask for a read-only explanation of the interleaved replay failure. Then ask what a repair would need to prove. The first task should produce a diagnosis. The second should propose evidence without changing code. For a concrete fix, specify the change scope separately.
 

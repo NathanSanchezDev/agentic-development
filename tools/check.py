@@ -5,6 +5,8 @@ import re
 import sys
 import subprocess
 
+from handbook import outline
+
 ROOT = Path(__file__).resolve().parents[1]
 PACK = ROOT / "skills"
 ADAPTER = ROOT / ".agents/skills"
@@ -62,8 +64,7 @@ def check():
             dest = (path.parent / rel).resolve() if rel else path
             require(dest.is_relative_to(ROOT) and dest.is_file(), f"{path} => {url}")
             if slug:
-                headings = re.findall("^#+ (.+)$", read(dest), re.M)
-                require(slug in {h.lower().replace(" ", "-") for h in headings}, url)
+                require(slug in {h["anchor"] for h in outline(read(dest))}, url)
             count += 1
     mapping = read(ROOT / "docs/10-upstream-map.md")
     links = re.findall(r"\| \[([^\]]+)\]\(https://github.com/cursor/plugins/blob/([0-9a-f]{40})/pstack/([^)]*)\)", mapping)

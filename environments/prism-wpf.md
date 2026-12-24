@@ -1,4 +1,4 @@
-# Prism for WPF: trace navigation and event ownership
+# Trace navigation and event ownership in Prism for WPF
 
 Use when a WPF screen receives the same notification twice, stops refreshing after a tab switch or displays an old selection. This module assumes Prism for WPF. Confirm the package version, container and project conventions before borrowing a namespace or lifecycle hook from a sample.
 
@@ -17,7 +17,7 @@ A search result opens an order in a detail region. The first visit works. After 
 
 Trace the actual binding, command and data context. Some projects use direct services or a custom event bus. Do not assume the presence of `IEventAggregator` guarantees that it carried this action.
 
-## Diagnose before editing
+## Diagnose duplicate Prism event callbacks
 
 1. Exercise A, switch to B, return to A and publish once. Repeat with a new record. Record active and inactive instances without logging customer content.
 2. One publish and two callbacks on the same instance suggests repeated registration. Two receiving instances suggest an ownership or lifetime problem. Two publishes and one callback per publish point upstream. One callback with two service attempts points downstream.

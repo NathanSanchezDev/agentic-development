@@ -1,8 +1,8 @@
-# Windows Forms: verify behavior and designer compatibility
+# Verify Windows Forms behavior and designer compatibility
 
 Use when a form, user control or data grid behaves differently after a reopen, a binding refresh or an asynchronous callback. Start with the existing framework and designer. Keep a bug fix independent of any modernization decision.
 
-## Read a form as one component
+## Inspect the Windows Forms designer and event bindings
 
 Inspect the main partial class, generated designer partial, resources, inherited forms, custom controls and any binding source. Find who constructs the form and whether the caller hides, reuses, closes or disposes it. Trace the event wiring in `InitializeComponent`, constructors, load callbacks and data-binding helpers. A repeated action may enter through both a button and a shortcut.
 
@@ -19,7 +19,7 @@ Run the [package-free Windows lab](../examples/winforms-events/README.md) on a p
 | One callback, one service result, two displayed rows | Binding notifications, row addition and refresh logic |
 | A completion updates a different record | Record identity and ordering of in-flight operations |
 
-### A second failure mode
+### Check stale responses and UI thread access
 
 An asynchronous lookup starts on record A. The user selects B before A completes. Use controlled test completions to return B first, then A. Verify the current selection remains B. Also close the form while a request is pending. Check both cancellation and whether the callback touches a disposed control.
 

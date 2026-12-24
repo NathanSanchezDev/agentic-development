@@ -1,4 +1,4 @@
-# WinForms lab: one action, two callbacks
+# One action and two callbacks in WinForms
 
 A panel changes selection from order A to B. After that, a single lookup action calls the service twice. This offline exercise uses a real Windows Forms button, two registration strategies and a recording delegate in place of the service. It includes no production integration.
 

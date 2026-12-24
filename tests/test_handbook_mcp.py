@@ -39,6 +39,10 @@ class HandbookMCP(unittest.TestCase):
                     for tool, payload, args in [
                         ("search_handbook", {"query": term, "limit": 3}, ["search", term, "--limit", "3"]),
                         ("read_handbook", {"doc_id": "practices/traces"}, ["read", "practices/traces"]),
+                        ("search_handbook", {"query": "MCP", "kind": "glossary"},
+                         ["search", "MCP", "--kind", "glossary"]),
+                        ("read_handbook", {"doc_id": "GLOSSARY#model-context-protocol-mcp"},
+                         ["read", "GLOSSARY#model-context-protocol-mcp"]),
                     ]:
                         result = await client.call_tool(tool, payload)
                         self.assertFalse(result.isError)
@@ -46,5 +50,7 @@ class HandbookMCP(unittest.TestCase):
                             [sys.executable, "-B", str(ROOT / "tools/handbook.py"), *args], cwd=cwd))
                         self.assertEqual(json.loads(result.content[0].text), expected)
                     for tool, payload in [("read_handbook", {"doc_id": "../README"}),
+                                          ("read_handbook", {"doc_id": "README#bogus"}),
+                                          ("search_handbook", {"query": "tests", "kind": "bogus"}),
                                           ("search_handbook", {"query": "tests", "limit": 99})]:
                         self.assertTrue((await client.call_tool(tool, payload)).isError)

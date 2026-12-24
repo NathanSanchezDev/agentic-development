@@ -64,6 +64,64 @@ class Handbook(unittest.TestCase):
         lab = book.search("winforms callbacks rebinding", 1)["results"][0]
         self.assertEqual(lab["id"], "examples/winforms-events/README")
 
+    def test_every_definition_has_a_direct_read(self):
+        terms = [h for h in book.catalog()["GLOSSARY"]["headings"] if h["level"] == 3]
+        self.assertGreaterEqual(len(terms), 60)
+        for h in terms:
+            hit = book.search(h["title"], 1, "glossary")["results"][0]
+            self.assertEqual(hit["read_id"], "GLOSSARY#" + h["anchor"])
+            page = book.read_page(hit["read_id"])
+            self.assertEqual(page["start_line"], h["line"])
+            self.assertTrue(page["text"].startswith("### " + h["title"] + "\n"))
+            self.assertNotIn("\n### ", page["text"])
+            self.assertIsNone(page["next_offset"])
+
+    def test_search_intent(self):
+        for phrase, target in [
+            ("what does CI stand for", "GLOSSARY#continuous-integration-ci"),
+            ("what is RAG", "GLOSSARY#retrieval-augmented-generation-rag"),
+            ("what is MCP", "GLOSSARY#model-context-protocol-mcp"),
+            ("what is a baseline", "GLOSSARY#baseline"),
+            ("MSB3644", "environments/framework-build#diagnose-msb3644-before-changing-the-target"),
+            ("Prism duplicate callbacks", "environments/prism-wpf#diagnose-duplicate-prism-event-callbacks"),
+            ("Windows Forms designer", "environments/winforms#inspect-the-windows-forms-designer-and-event-bindings"),
+            ("slow database queries", "practices/traces#investigate-slow-database-queries-using-traces"),
+        ]:
+            with self.subTest(phrase=phrase):
+                self.assertEqual(book.search(phrase, 1)["results"][0]["read_id"], target)
+        for kind in ("playbook", "skill", "practice", "role", "reference", "environment", "guide"):
+            hits = book.search("review", 3, kind)["results"]
+            self.assertTrue(hits and all(item["kind"] == kind for item in hits))
+        with self.assertRaises(ValueError):
+            book.search("review", kind="unknown")
+        with self.assertRaises(ValueError):
+            book.read_page("GLOSSARY#not-a-term")
+
+    def test_subsections_and_offsets(self):
+        doc = "docs/10-upstream-map#workflows"
+        page = book.read_page(doc)
+        self.assertIsNotNone(page["next_offset"])
+        chunks = [page["text"]]
+        while page["next_offset"] is not None:
+            page = book.read_page(doc, page["next_offset"])
+            chunks.append(page["text"])
+        body = book.document("docs/10-upstream-map.md")
+        self.assertEqual("".join(chunks), body[body.index("## Workflows"):body.index("## Benny automations")])
+
+    def test_heading_validation(self):
+        valid = "# Example\n\n```sh\n# ignore comment\n```\n\n## First\n"
+        self.assertEqual([h["anchor"] for h in book.outline(valid)], ["example", "first"])
+        for content in ["# A\n### B", "# A\n# B", "# A\n## B\n## B!", "# A\n```", "## Start"]:
+            with self.assertRaises(ValueError):
+                book.outline(content)
+
+    def test_directory_covers_each_page_once(self):
+        import re
+        directory = (ROOT / "INDEX.md").read_text()
+        paths = re.findall(r"^- \[.+?\]\((.+?\.md)\)", directory, re.M)
+        self.assertCountEqual(paths, [item["path"] for item in book.catalog().values()])
+        self.assertEqual(sum(item["kind"] == "playbook" for item in book.catalog().values()), 29)
+
     def test_limits(self):
         for phrase, limit in [("", 1), ("x" * 241, 1), ("CI", 11), ("CI", 0), ("CI", True)]:
             with self.assertRaises(ValueError):

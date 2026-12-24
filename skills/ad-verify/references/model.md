@@ -4,6 +4,8 @@ The [generator and checker](../scripts/explore.py) enumerate all sequences of le
 
 For each prefix the oracle recomputes the total using distinct delivery facts. The implementation under test updates a mutable balance incrementally. Their different representations help detect a fault in the update logic. Both still depend on the agreed identity contract.
 
+## Generate and check the corpus
+
 Run from this repository root in Bash. Change `scoped` to `last` to expose a counterexample. Adapt the middle command to a real implementation in another project.
 
 ```bash
@@ -13,6 +15,8 @@ python3 "$model" generate --depth 4 |
   python3 examples/replay/stream.py scoped |
   python3 "$model" check --depth 4
 ```
+
+## Interpret the result
 
 The adapter reads one JSON object per line with name, start and events. It returns name and history in input order. History contains a complete stock object after every event. Depth 4 gives 121 ordered cases. The checker reports the shortest failing prefix by length. Exit 0 means all histories match, 1 means a mismatch, 2 means malformed or incomplete observations. Depth is limited to 1 through 7.
 

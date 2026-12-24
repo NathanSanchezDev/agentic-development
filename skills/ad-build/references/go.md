@@ -2,6 +2,8 @@
 
 Start at the module that owns the change. Read its go.mod, workspace, build tags and documented test entry point. Respect vendoring and approved dependency sources. A missing toolchain is a blocked check.
 
+## Choose a failure to reproduce
+
 | Failure | Experiment | What a pass leaves open |
 | --- | --- | --- |
 | Deadline leak | Cancel a request while an adapter blocks. Wait for its completion signal with a bounded timeout. | A different adapter may drop the context. |
@@ -10,7 +12,11 @@ Start at the module that owns the change. Read its go.mod, workspace, build tags
 | Rebalance | Stop the consumer after commit and before acknowledgement. Replay at the same key. | A partition reassignment may also reorder different keys. |
 | Load spike | Bound queue depth and worker count. Record accepted, completed and rejected work. | A better median may hide a worse tail. |
 
+## Run focused Go checks
+
 For a Go module, adapt the package and test selector before running. Use `go test -count=1 ./...` on a suitably scoped module, `go test -race -count=1 ./...` where supported and `go vet ./...` for static checks. Inspect what each command actually selected. A race-enabled runtime distorts benchmark results.
+
+## Measure resource use
 
 For a benchmark run in an owning package, consider `go test -run '^$' -bench '^BenchmarkApply$' -benchmem -count=10` at both revisions. Check allocations, actual work per operation, data reset and the benchmark name. Capture CPU, heap or blocking profiles separately from timing. Protect identifiers in artifacts.
 

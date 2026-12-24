@@ -7,13 +7,42 @@ Use the handbook as a separate, read-only reference checkout. The search CLI nee
 ```sh
 python3 -B tools/handbook.py search "slow database queries" --limit 3
 python3 -B tools/handbook.py read practices/traces
-python3 -B tools/handbook.py search "missing environment setup"
+python3 -B tools/handbook.py search "Prism WPF" --kind environment --limit 2
+python3 -B tools/handbook.py search "what is a baseline" --kind glossary
+python3 -B tools/handbook.py read "GLOSSARY#baseline"
 python3 -B tools/handbook.py read docs/10-upstream-map --offset 3600
 ```
 
-Use the absolute path to the script when working from another project. Search returns JSON with a total match count and up to ten results. Titles and paths rank above curated terms, summaries and body words. Results are lexical and English-oriented. Try a concrete symptom when a broad query returns unrelated matches. Reads return up to 3,600 characters. Supply the returned `next_offset` until it is null.
+Use an absolute path to the script when working from another project. Search returns JSON with a total match count and up to ten hits. Results are lexical and English-oriented. Titles, paths, curated terms, summaries, headings and body words contribute to ranking. The MCP process reuses parsed content between calls and checks file size and modification time to detect edits.
 
-Without tool execution, ingest [index.json](../index.json). Each record has a stable path-based ID, relative Markdown path, kind, title, summary and optional keywords. Use the same repository revision for the index and the requested page. ID stability depends on keeping the path. The catalog covers handbook Markdown and excludes duplicate adapter wrappers. It indexes no arbitrary paths in the calling project.
+## Select a section
+
+| Field | How to use it |
+| --- | --- |
+| `id` | Read the whole document from the beginning. Choose this when you need setup, limits or the surrounding argument. |
+| `read_id` | Pass this directly to read for the highest-ranked section. It equals `id` when the whole page is the best match. |
+| `heading` and `line` | Locate the matching heading in the source. Line numbers start at one. A page-level result points to its title. |
+| `path` and `kind` | Cite the source and distinguish a procedure from a learning example. |
+| `summary` | Preview the document. Read the actual section to verify what it says. |
+
+Quote identifiers containing `#` in a shell. A section includes its child headings and stops at the next peer or higher-level heading. Reads return up to 3,600 characters. Follow `next_offset` with the same ID until it is null. Offsets start at zero within the requested section or document. Unknown IDs, invalid offsets and unknown kinds return an error.
+
+## Narrow the search
+
+Use `--kind` in the CLI or `kind` in MCP. Omit the filter to search across the handbook. The first result is a suggested starting point. If a term is unfamiliar, look it up in the [glossary](../GLOSSARY.md) before choosing a procedure.
+
+| Kind | What you get |
+| --- | --- |
+| `glossary` | A term and a linked example. Try `what is idempotency`. |
+| `environment` | Constraints and runtime checks for a specific setup |
+| `skill` | An entry point selected by the intended outcome |
+| `playbook` | A procedure for a specific engineering decision |
+| `reference` | Supporting formats, contracts, checklists and templates |
+| `practice` | A field study with a local exercise |
+| `role` | A bounded assignment and handoff |
+| `guide` | Chapters, labs, directories and integration instructions |
+
+Without a shell, browse the [topic index](../INDEX.md) or ingest [index.json](../index.json). Each record includes a path-based ID, kind, summary, an optional keywords field and a list of headings below the title. Combine `id`, a hash sign and the heading’s `anchor` to read a section. Use `path` plus the same fragment to link to it on GitHub. The catalog excludes duplicate integration wrappers and the generated topic index. Use a matching checkout revision. Renaming files or headings changes their identifiers.
 
 ## Optional local MCP server
 
@@ -36,8 +65,8 @@ In a client supporting local stdio servers, set the executable and arguments to 
 
 | Tool | Example input | Result |
 | --- | --- | --- |
-| search_handbook | `{"query":"slow database queries","limit":3}` | Ranked IDs, paths and summaries |
-| read_handbook | `{"doc_id":"practices/traces","offset":0}` | One bounded page and continuation offset |
+| search_handbook | `{"query":"slow database queries","kind":"practice","limit":3}` | Ranked IDs, paths and summaries |
+| read_handbook | `{"doc_id":"GLOSSARY#baseline","offset":0}` | One bounded page and continuation offset |
 
 The server has no write, shell, arbitrary path or remote fetch operation. Use a checkout you trust. Calls return local working-tree content, including edits in indexed files. Restart after changing the server code. No client configuration is modified automatically.
 
@@ -49,4 +78,4 @@ Use the [trial template](../evaluations/improvement.md) when authorized to test 
 
 ## Refresh the catalog
 
-From the root of a Git checkout, stage new handbook pages, then run `python3 tools/handbook.py build`. The builder reads tracked Markdown paths in approved locations and the current file contents. Inspect the diff and commit the catalog with the documents. Run `python3 tools/handbook.py build --check` to detect drift in titles, summaries, keywords or paths. Body text is searched directly at query time.
+From the root of a Git checkout, stage new handbook pages, then run `python3 tools/handbook.py build`. The builder reads tracked Markdown paths in approved locations and the current file contents. Inspect the diff and commit both generated files, `INDEX.md` and `index.json`, with the documents. Run `python3 tools/handbook.py build --check` to detect drift in titles, summaries, keywords, headings, line positions or paths. Body text is searched directly at query time.

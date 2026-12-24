@@ -6,105 +6,873 @@
       "path": "AGENTS.md",
       "kind": "guide",
       "title": "Working with Agentic Development",
-      "summary": "Use this handbook as engineering reference material. A page can suggest a practice. Permission to change a project comes from the user and that project’s instructions."
+      "summary": "Use this handbook as engineering reference material. A page can suggest a practice. Permission to change a project comes from the user and that project’s instructions.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Find relevant evidence",
+          "anchor": "find-relevant-evidence",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Limit retrieval to the task",
+          "anchor": "limit-retrieval-to-the-task",
+          "line": 11
+        },
+        {
+          "level": 2,
+          "title": "Improve a project",
+          "anchor": "improve-a-project",
+          "line": 15
+        },
+        {
+          "level": 2,
+          "title": "Maintaining the handbook",
+          "anchor": "maintaining-the-handbook",
+          "line": 19
+        },
+        {
+          "level": 2,
+          "title": "Adapt to the environment",
+          "anchor": "adapt-to-the-environment",
+          "line": 23
+        }
+      ]
     },
     {
       "id": "ATTRIBUTION",
       "path": "ATTRIBUTION.md",
       "kind": "guide",
       "title": "Credit and licensing",
-      "summary": "The original skills and playbooks adapt pstack 0.15.51 at cursor/plugins commit 200f83121db39557df1aaed3bd11738d6b4f2eff. The original MIT license and copyright notice are preserved inside the pack. Keep the notice with redistributed…"
+      "summary": "The original skills and playbooks adapt pstack 0.15.51 at cursor/plugins commit 200f83121db39557df1aaed3bd11738d6b4f2eff. The original MIT license and copyright notice are preserved inside the pack. Keep the notice with redistributed…",
+      "headings": [
+        {
+          "level": 2,
+          "title": "What changed",
+          "anchor": "what-changed",
+          "line": 9
+        },
+        {
+          "level": 2,
+          "title": "Updating the comparison",
+          "anchor": "updating-the-comparison",
+          "line": 16
+        },
+        {
+          "level": 2,
+          "title": "Harness engineering",
+          "anchor": "harness-engineering",
+          "line": 20
+        },
+        {
+          "level": 2,
+          "title": "Portable edition",
+          "anchor": "portable-edition",
+          "line": 26
+        },
+        {
+          "level": 2,
+          "title": "Engineering field guides",
+          "anchor": "engineering-field-guides",
+          "line": 30
+        }
+      ]
+    },
+    {
+      "id": "GLOSSARY",
+      "path": "GLOSSARY.md",
+      "kind": "glossary",
+      "title": "Engineering glossary",
+      "summary": "Use each definition with its linked example. A skill selects a capability, a playbook explains how to carry it out and a tool contract defines what a particular operation can do.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "A to C",
+          "anchor": "a-to-c",
+          "line": 9
+        },
+        {
+          "level": 3,
+          "title": "Acceptance criterion",
+          "anchor": "acceptance-criterion",
+          "line": 11
+        },
+        {
+          "level": 3,
+          "title": "Agent",
+          "anchor": "agent",
+          "line": 15
+        },
+        {
+          "level": 3,
+          "title": "Agent harness",
+          "anchor": "agent-harness",
+          "line": 19
+        },
+        {
+          "level": 3,
+          "title": "AGENTS.md",
+          "anchor": "agentsmd",
+          "line": 23
+        },
+        {
+          "level": 3,
+          "title": "Air gap",
+          "anchor": "air-gap",
+          "line": 27
+        },
+        {
+          "level": 3,
+          "title": "API contract",
+          "anchor": "api-contract",
+          "line": 31
+        },
+        {
+          "level": 3,
+          "title": "Architecture decision record (ADR)",
+          "anchor": "architecture-decision-record-adr",
+          "line": 35
+        },
+        {
+          "level": 3,
+          "title": "Baseline",
+          "anchor": "baseline",
+          "line": 39
+        },
+        {
+          "level": 3,
+          "title": "Benny",
+          "anchor": "benny",
+          "line": 43
+        },
+        {
+          "level": 3,
+          "title": "Characterization test",
+          "anchor": "characterization-test",
+          "line": 47
+        },
+        {
+          "level": 3,
+          "title": "Checkpoint",
+          "anchor": "checkpoint",
+          "line": 51
+        },
+        {
+          "level": 3,
+          "title": "Chunking",
+          "anchor": "chunking",
+          "line": 55
+        },
+        {
+          "level": 3,
+          "title": "Command-line interface (CLI)",
+          "anchor": "command-line-interface-cli",
+          "line": 59
+        },
+        {
+          "level": 3,
+          "title": "Context engineering",
+          "anchor": "context-engineering",
+          "line": 63
+        },
+        {
+          "level": 3,
+          "title": "Context window",
+          "anchor": "context-window",
+          "line": 67
+        },
+        {
+          "level": 3,
+          "title": "Continuous integration (CI)",
+          "anchor": "continuous-integration-ci",
+          "line": 71
+        },
+        {
+          "level": 3,
+          "title": "Counterexample",
+          "anchor": "counterexample",
+          "line": 75
+        },
+        {
+          "level": 3,
+          "title": "Critical regression",
+          "anchor": "critical-regression",
+          "line": 79
+        },
+        {
+          "level": 2,
+          "title": "D to H",
+          "anchor": "d-to-h",
+          "line": 83
+        },
+        {
+          "level": 3,
+          "title": "Delegation",
+          "anchor": "delegation",
+          "line": 85
+        },
+        {
+          "level": 3,
+          "title": "Deterministic check",
+          "anchor": "deterministic-check",
+          "line": 89
+        },
+        {
+          "level": 3,
+          "title": "Drift",
+          "anchor": "drift",
+          "line": 93
+        },
+        {
+          "level": 3,
+          "title": "Evaluation (eval)",
+          "anchor": "evaluation-eval",
+          "line": 97
+        },
+        {
+          "level": 3,
+          "title": "Event aggregator",
+          "anchor": "event-aggregator",
+          "line": 101
+        },
+        {
+          "level": 3,
+          "title": "Feature map",
+          "anchor": "feature-map",
+          "line": 105
+        },
+        {
+          "level": 3,
+          "title": "Fixture",
+          "anchor": "fixture",
+          "line": 109
+        },
+        {
+          "level": 3,
+          "title": "Ground truth",
+          "anchor": "ground-truth",
+          "line": 113
+        },
+        {
+          "level": 3,
+          "title": "Handoff",
+          "anchor": "handoff",
+          "line": 117
+        },
+        {
+          "level": 3,
+          "title": "Holdout",
+          "anchor": "holdout",
+          "line": 121
+        },
+        {
+          "level": 2,
+          "title": "I to P",
+          "anchor": "i-to-p",
+          "line": 125
+        },
+        {
+          "level": 3,
+          "title": "Idempotency",
+          "anchor": "idempotency",
+          "line": 127
+        },
+        {
+          "level": 3,
+          "title": "Integration test",
+          "anchor": "integration-test",
+          "line": 131
+        },
+        {
+          "level": 3,
+          "title": "Invariant",
+          "anchor": "invariant",
+          "line": 135
+        },
+        {
+          "level": 3,
+          "title": "Lexical search",
+          "anchor": "lexical-search",
+          "line": 139
+        },
+        {
+          "level": 3,
+          "title": "Model Context Protocol (MCP)",
+          "anchor": "model-context-protocol-mcp",
+          "line": 143
+        },
+        {
+          "level": 3,
+          "title": "Model-View-ViewModel (MVVM)",
+          "anchor": "model-view-viewmodel-mvvm",
+          "line": 147
+        },
+        {
+          "level": 3,
+          "title": "Negative control",
+          "anchor": "negative-control",
+          "line": 151
+        },
+        {
+          "level": 3,
+          "title": "Observability",
+          "anchor": "observability",
+          "line": 155
+        },
+        {
+          "level": 3,
+          "title": "Oracle",
+          "anchor": "oracle",
+          "line": 159
+        },
+        {
+          "level": 3,
+          "title": "Paired trial",
+          "anchor": "paired-trial",
+          "line": 163
+        },
+        {
+          "level": 3,
+          "title": "Playbook",
+          "anchor": "playbook",
+          "line": 167
+        },
+        {
+          "level": 3,
+          "title": "Prism",
+          "anchor": "prism",
+          "line": 171
+        },
+        {
+          "level": 3,
+          "title": "Prompt",
+          "anchor": "prompt",
+          "line": 175
+        },
+        {
+          "level": 3,
+          "title": "pstack",
+          "anchor": "pstack",
+          "line": 179
+        },
+        {
+          "level": 2,
+          "title": "R to S",
+          "anchor": "r-to-s",
+          "line": 183
+        },
+        {
+          "level": 3,
+          "title": "Regression test",
+          "anchor": "regression-test",
+          "line": 185
+        },
+        {
+          "level": 3,
+          "title": "Replay",
+          "anchor": "replay",
+          "line": 189
+        },
+        {
+          "level": 3,
+          "title": "Retrieval-augmented generation (RAG)",
+          "anchor": "retrieval-augmented-generation-rag",
+          "line": 193
+        },
+        {
+          "level": 3,
+          "title": "Rollback",
+          "anchor": "rollback",
+          "line": 197
+        },
+        {
+          "level": 3,
+          "title": "Sandbox",
+          "anchor": "sandbox",
+          "line": 201
+        },
+        {
+          "level": 3,
+          "title": "Skill",
+          "anchor": "skill",
+          "line": 205
+        },
+        {
+          "level": 3,
+          "title": "Span",
+          "anchor": "span",
+          "line": 209
+        },
+        {
+          "level": 3,
+          "title": "Standard input and output (stdio)",
+          "anchor": "standard-input-and-output-stdio",
+          "line": 213
+        },
+        {
+          "level": 2,
+          "title": "T to W",
+          "anchor": "t-to-w",
+          "line": 217
+        },
+        {
+          "level": 3,
+          "title": "Targeting pack",
+          "anchor": "targeting-pack",
+          "line": 219
+        },
+        {
+          "level": 3,
+          "title": "Test-driven development (TDD)",
+          "anchor": "test-driven-development-tdd",
+          "line": 223
+        },
+        {
+          "level": 3,
+          "title": "Token",
+          "anchor": "token",
+          "line": 227
+        },
+        {
+          "level": 3,
+          "title": "Tool contract",
+          "anchor": "tool-contract",
+          "line": 231
+        },
+        {
+          "level": 3,
+          "title": "Tool discovery",
+          "anchor": "tool-discovery",
+          "line": 235
+        },
+        {
+          "level": 3,
+          "title": "Trace",
+          "anchor": "trace",
+          "line": 239
+        },
+        {
+          "level": 3,
+          "title": "Verification",
+          "anchor": "verification",
+          "line": 243
+        },
+        {
+          "level": 3,
+          "title": "Windows Forms (WinForms)",
+          "anchor": "windows-forms-winforms",
+          "line": 247
+        },
+        {
+          "level": 3,
+          "title": "Windows Presentation Foundation (WPF)",
+          "anchor": "windows-presentation-foundation-wpf",
+          "line": 251
+        },
+        {
+          "level": 3,
+          "title": "Worktree",
+          "anchor": "worktree",
+          "line": 255
+        }
+      ]
     },
     {
       "id": "README",
       "path": "README.md",
       "kind": "guide",
       "title": "Agentic Development",
-      "summary": "A practical handbook for building and evaluating software with AI agents. **12 portable skills · 29 playbooks · 3 agent roles**. Use the procedures with a person, a coding assistant or your own runtime."
+      "summary": "A practical handbook for building and evaluating software with AI agents. **12 portable skills · 29 playbooks · 3 agent roles**. Use the procedures with a person, a coding assistant or your own runtime.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Learn from working engineers",
+          "anchor": "learn-from-working-engineers",
+          "line": 7
+        },
+        {
+          "level": 2,
+          "title": "Work within a specific environment",
+          "anchor": "work-within-a-specific-environment",
+          "line": 11
+        },
+        {
+          "level": 2,
+          "title": "Give an agent a search tool",
+          "anchor": "give-an-agent-a-search-tool",
+          "line": 17
+        },
+        {
+          "level": 2,
+          "title": "Start with a bug",
+          "anchor": "start-with-a-bug",
+          "line": 29
+        },
+        {
+          "level": 2,
+          "title": "Pick a learning path",
+          "anchor": "pick-a-learning-path",
+          "line": 41
+        },
+        {
+          "level": 2,
+          "title": "Reading guide",
+          "anchor": "reading-guide",
+          "line": 52
+        },
+        {
+          "level": 2,
+          "title": "Validation",
+          "anchor": "validation",
+          "line": 69
+        },
+        {
+          "level": 2,
+          "title": "Where the ideas came from",
+          "anchor": "where-the-ideas-came-from",
+          "line": 79
+        }
+      ]
     },
     {
       "id": "agents/README",
       "path": "agents/README.md",
       "kind": "guide",
       "title": "Three roles for an investigation",
-      "summary": "A role defines what someone may inspect, what they should return and when to stop. One person or one assistant can follow these in sequence. Record who actually did the work. A second pass in the same session is self-review."
+      "summary": "A role defines what someone may inspect, what they should return and when to stop. One person or one assistant can follow these in sequence. Record who actually did the work. A second pass in the same session is self-review.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Handoff",
+          "anchor": "handoff",
+          "line": 11
+        }
+      ]
     },
     {
       "id": "agents/browser-verifier",
       "path": "agents/browser-verifier.md",
       "kind": "role",
       "title": "Browser verifier",
-      "summary": "**Assignment.** Verify a visible outcome through a permitted UI using a test account and synthetic data. Require a target environment and an explicit scope for changes. If no browser is available, return a manual test plan and mark…"
+      "summary": "**Assignment.** Verify a visible outcome through a permitted UI using a test account and synthetic data. Require a target environment and an explicit scope for changes. If no browser is available, return a manual test plan and mark…",
+      "headings": []
     },
     {
       "id": "agents/explorer",
       "path": "agents/explorer.md",
       "kind": "role",
       "title": "Explorer",
-      "summary": "**Assignment.** Trace one reported effect to its decision point. Read the requested revision, relevant configuration, tests and implementation. Stay within the assigned workspace. Leave files unchanged."
+      "summary": "**Assignment.** Trace one reported effect to its decision point. Read the requested revision, relevant configuration, tests and implementation. Stay within the assigned workspace. Leave files unchanged.",
+      "headings": []
     },
     {
       "id": "agents/reviewer",
       "path": "agents/reviewer.md",
       "kind": "role",
       "title": "Reviewer",
-      "summary": "**Assignment.** Inspect the proposed revision against the user-visible contract. Work read-only. If a check needs generated files, run it only in an authorized isolated copy."
+      "summary": "**Assignment.** Inspect the proposed revision against the user-visible contract. Work read-only. If a check needs generated files, run it only in an authorized isolated copy.",
+      "headings": []
     },
     {
       "id": "attributions/README",
       "path": "attributions/README.md",
       "kind": "guide",
       "title": "Source map",
-      "summary": "This map separates the sources of the practices from the local implementations. Links to repositories use reviewed revisions. A file’s presence in a repository identifies where we found it. Individual ideas can have earlier contributors."
+      "summary": "This map separates the sources of the practices from the local implementations. Links to repositories use reviewed revisions. A file’s presence in a repository identifies where we found it. Individual ideas can have earlier contributors.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Lauren Tan",
+          "anchor": "lauren-tan",
+          "line": 7
+        },
+        {
+          "level": 2,
+          "title": "Philipp Schmid",
+          "anchor": "philipp-schmid",
+          "line": 11
+        },
+        {
+          "level": 3,
+          "title": "Seven workflows",
+          "anchor": "seven-workflows",
+          "line": 15
+        },
+        {
+          "level": 3,
+          "title": "Skills and roles",
+          "anchor": "skills-and-roles",
+          "line": 27
+        },
+        {
+          "level": 3,
+          "title": "Related repositories",
+          "anchor": "related-repositories",
+          "line": 41
+        },
+        {
+          "level": 2,
+          "title": "Further engineering practices",
+          "anchor": "further-engineering-practices",
+          "line": 49
+        },
+        {
+          "level": 2,
+          "title": "Legacy environments",
+          "anchor": "legacy-environments",
+          "line": 53
+        }
+      ]
     },
     {
       "id": "docs/01-trust",
       "path": "docs/01-trust.md",
       "kind": "guide",
       "title": "01 · Trust and delegation",
-      "summary": "An engineer asks a coding agent to track down a double shipment. The agent finds a retry loop and concludes that the retry caused the problem. That explanation sounds plausible. It leaves two questions unanswered. Did the retry…"
+      "summary": "An engineer asks a coding agent to track down a double shipment. The agent finds a retry loop and concludes that the retry caused the problem. That explanation sounds plausible. It leaves two questions unanswered. Did the retry…",
+      "headings": [
+        {
+          "level": 2,
+          "title": "What the talk gets right",
+          "anchor": "what-the-talk-gets-right",
+          "line": 9
+        },
+        {
+          "level": 2,
+          "title": "Specify the business rule before the fix",
+          "anchor": "specify-the-business-rule-before-the-fix",
+          "line": 25
+        },
+        {
+          "level": 2,
+          "title": "Separate three kinds of evidence",
+          "anchor": "separate-three-kinds-of-evidence",
+          "line": 39
+        },
+        {
+          "level": 2,
+          "title": "What to delegate first",
+          "anchor": "what-to-delegate-first",
+          "line": 47
+        }
+      ]
     },
     {
       "id": "docs/02-verification",
       "path": "docs/02-verification.md",
       "kind": "guide",
       "title": "02 · Runtime verification",
-      "summary": "Tan describes trying to diagnose a slow React application from screenshots of a performance trace. The repeated handoff between engineer and agent made even a plausible hypothesis expensive to test. She built a way for the agent to…"
+      "summary": "Tan describes trying to diagnose a slow React application from screenshots of a performance trace. The repeated handoff between engineer and agent made even a plausible hypothesis expensive to test. She built a way for the agent to…",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Write a feature map that starts with a user complaint",
+          "anchor": "write-a-feature-map-that-starts-with-a-user-complaint",
+          "line": 9
+        },
+        {
+          "level": 2,
+          "title": "A verification loop with an exit",
+          "anchor": "a-verification-loop-with-an-exit",
+          "line": 25
+        },
+        {
+          "level": 2,
+          "title": "Read the state transitions",
+          "anchor": "read-the-state-transitions",
+          "line": 42
+        },
+        {
+          "level": 2,
+          "title": "When the report is about latency",
+          "anchor": "when-the-report-is-about-latency",
+          "line": 55
+        }
+      ]
     },
     {
       "id": "docs/03-evaluations",
       "path": "docs/03-evaluations.md",
       "kind": "guide",
       "title": "03 · Skills and evaluations",
-      "summary": "Tan describes building pstack incrementally. A repeated failure, such as an agent assigning blame without inspecting the affected code, became a reason to write down a better investigation procedure. She then evaluated changes to those…"
+      "summary": "Tan describes building pstack incrementally. A repeated failure, such as an agent assigning blame without inspecting the affected code, became a reason to write down a better investigation procedure. She then evaluated changes to those…",
+      "headings": [
+        {
+          "level": 2,
+          "title": "A small investigation skill",
+          "anchor": "a-small-investigation-skill",
+          "line": 9
+        },
+        {
+          "level": 2,
+          "title": "Design an evaluation that can fail",
+          "anchor": "design-an-evaluation-that-can-fail",
+          "line": 17
+        },
+        {
+          "level": 2,
+          "title": "Run the comparison fairly",
+          "anchor": "run-the-comparison-fairly",
+          "line": 32
+        },
+        {
+          "level": 2,
+          "title": "Read the result as a decision",
+          "anchor": "read-the-result-as-a-decision",
+          "line": 43
+        },
+        {
+          "level": 2,
+          "title": "Keep the instruction set small",
+          "anchor": "keep-the-instruction-set-small",
+          "line": 49
+        }
+      ]
     },
     {
       "id": "docs/04-orchestration",
       "path": "docs/04-orchestration.md",
       "kind": "guide",
       "title": "04 · Cloud agents and MCP",
-      "summary": "Tan recommends observing a workflow locally before moving it to cloud agents. Her example, Benny, checks a report against a running application. In one case the reported issue reproduced on an older build and had already been resolved…"
+      "summary": "Tan recommends observing a workflow locally before moving it to cloud agents. Her example, Benny, checks a report against a running application. In one case the reported issue reproduced on an older build and had already been resolved…",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Branch on evidence before writing code",
+          "anchor": "branch-on-evidence-before-writing-code",
+          "line": 7
+        },
+        {
+          "level": 2,
+          "title": "Design a narrow set of tools",
+          "anchor": "design-a-narrow-set-of-tools",
+          "line": 21
+        },
+        {
+          "level": 2,
+          "title": "Follow one report through the system",
+          "anchor": "follow-one-report-through-the-system",
+          "line": 35
+        },
+        {
+          "level": 2,
+          "title": "Control the work queue",
+          "anchor": "control-the-work-queue",
+          "line": 53
+        },
+        {
+          "level": 2,
+          "title": "When to add another agent",
+          "anchor": "when-to-add-another-agent",
+          "line": 61
+        }
+      ]
     },
     {
       "id": "docs/05-architecture",
       "path": "docs/05-architecture.md",
       "kind": "guide",
       "title": "05 · Architecture and CI",
-      "summary": "Tan’s most useful architectural example concerns an Electron interface. Work intended for another process could reach the renderer through imports. A slow interaction was visible to the user, but the earliest place to catch the mistake…"
+      "summary": "Tan’s most useful architectural example concerns an Electron interface. Work intended for another process could reach the renderer through imports. A slow interaction was visible to the user, but the earliest place to catch the mistake…",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Translate a review comment into a check",
+          "anchor": "translate-a-review-comment-into-a-check",
+          "line": 9
+        },
+        {
+          "level": 2,
+          "title": "Where the replay lab stops",
+          "anchor": "where-the-replay-lab-stops",
+          "line": 30
+        },
+        {
+          "level": 2,
+          "title": "Test the boundaries with deliberate failures",
+          "anchor": "test-the-boundaries-with-deliberate-failures",
+          "line": 46
+        },
+        {
+          "level": 2,
+          "title": "Choose constraints with a reason",
+          "anchor": "choose-constraints-with-a-reason",
+          "line": 58
+        }
+      ]
     },
     {
       "id": "docs/06-delivery",
       "path": "docs/06-delivery.md",
       "kind": "guide",
       "title": "06 · Delivery, cost and risk",
-      "summary": "Tan reports a month with roughly 1,000 pull requests and describes deliberately splitting changes into small units. She also describes more than 600 pull requests of architectural work and acknowledges having access to effectively…"
+      "summary": "Tan reports a month with roughly 1,000 pull requests and describes deliberately splitting changes into small units. She also describes more than 600 pull requests of architectural work and acknowledges having access to effectively…",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Measure from report to verified outcome",
+          "anchor": "measure-from-report-to-verified-outcome",
+          "line": 9
+        },
+        {
+          "level": 2,
+          "title": "Work through the economics",
+          "anchor": "work-through-the-economics",
+          "line": 24
+        },
+        {
+          "level": 2,
+          "title": "Decide who can approve the change",
+          "anchor": "decide-who-can-approve-the-change",
+          "line": 40
+        },
+        {
+          "level": 2,
+          "title": "Roll out in stages",
+          "anchor": "roll-out-in-stages",
+          "line": 52
+        }
+      ]
     },
     {
       "id": "docs/07-field-guide",
       "path": "docs/07-field-guide.md",
       "kind": "guide",
       "title": "07 · Field guide",
-      "summary": "These templates turn the investigation and review ideas from Tan, 20:23, Tan, 23:46 and Tan, 46:40 into a small team exercise. They are original examples. Adapt the limits to the task."
+      "summary": "These templates turn the investigation and review ideas from Tan, 20:23, Tan, 23:46 and Tan, 46:40 into a small team exercise. They are original examples. Adapt the limits to the task.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Task brief",
+          "anchor": "task-brief",
+          "line": 7
+        },
+        {
+          "level": 2,
+          "title": "Evidence report",
+          "anchor": "evidence-report",
+          "line": 34
+        },
+        {
+          "level": 2,
+          "title": "Reviewer checklist",
+          "anchor": "reviewer-checklist",
+          "line": 53
+        },
+        {
+          "level": 2,
+          "title": "A first-week pilot",
+          "anchor": "a-first-week-pilot",
+          "line": 63
+        },
+        {
+          "level": 2,
+          "title": "After a miss",
+          "anchor": "after-a-miss",
+          "line": 75
+        }
+      ]
     },
     {
       "id": "docs/08-sources",
@@ -112,6 +880,38 @@
       "kind": "guide",
       "title": "08 · Lauren Tan video notes and references",
       "summary": "The notes use the timestamped YouTube transcript for this upload. Playback was unreliable, so the guide makes no claims about details visible only on screen. The upload title and channel identify the recording. Treat the speaker’s…",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Listening guide",
+          "anchor": "listening-guide",
+          "line": 9
+        },
+        {
+          "level": 2,
+          "title": "Claims worth qualifying",
+          "anchor": "claims-worth-qualifying",
+          "line": 33
+        },
+        {
+          "level": 2,
+          "title": "Lauren Tan’s published resources",
+          "anchor": "lauren-tans-published-resources",
+          "line": 40
+        },
+        {
+          "level": 2,
+          "title": "Further technical reading",
+          "anchor": "further-technical-reading",
+          "line": 44
+        },
+        {
+          "level": 2,
+          "title": "Applying the talk under constraints",
+          "anchor": "applying-the-talk-under-constraints",
+          "line": 56
+        }
+      ],
       "keywords": "Lauren Tan talk verification timestamps"
     },
     {
@@ -119,21 +919,189 @@
       "path": "docs/09-codex.md",
       "kind": "guide",
       "title": "Using the Codex skills",
-      "summary": "This pack brings the engineering practices in the guide into a Codex checkout. Pick a specific skill when you know the task. Use $agentic-dev when a task crosses workflows. The default path uses one session and the project’s existing tools."
+      "summary": "This pack brings the engineering practices in the guide into a Codex checkout. Pick a specific skill when you know the task. Use $agentic-dev when a task crosses workflows. The default path uses one session and the project’s existing tools.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Start here",
+          "anchor": "start-here",
+          "line": 9
+        },
+        {
+          "level": 2,
+          "title": "Choose a task",
+          "anchor": "choose-a-task",
+          "line": 27
+        },
+        {
+          "level": 2,
+          "title": "Use the pack in another repository",
+          "anchor": "use-the-pack-in-another-repository",
+          "line": 46
+        },
+        {
+          "level": 2,
+          "title": "Local tools",
+          "anchor": "local-tools",
+          "line": 59
+        },
+        {
+          "level": 2,
+          "title": "Validation",
+          "anchor": "validation",
+          "line": 70
+        },
+        {
+          "level": 2,
+          "title": "Limits",
+          "anchor": "limits",
+          "line": 80
+        }
+      ]
     },
     {
       "id": "docs/10-upstream-map",
       "path": "docs/10-upstream-map.md",
       "kind": "guide",
       "title": "The pstack adaptation map",
-      "summary": "This review covers 63 SKILL.md files and 22 playbooks at pstack 0.15.51. Lauren Tan’s three Benny files are separate from the 60 core definitions. Each row links the specific upstream revision to the procedure or decision in this…"
+      "summary": "This review covers 63 SKILL.md files and 22 playbooks at pstack 0.15.51. Lauren Tan’s three Benny files are separate from the 60 core definitions. Each row links the specific upstream revision to the procedure or decision in this…",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Workflows",
+          "anchor": "workflows",
+          "line": 9
+        },
+        {
+          "level": 3,
+          "title": "Coordination and session context",
+          "anchor": "coordination-and-session-context",
+          "line": 11
+        },
+        {
+          "level": 3,
+          "title": "Investigation and implementation",
+          "anchor": "investigation-and-implementation",
+          "line": 23
+        },
+        {
+          "level": 3,
+          "title": "Verification and evaluation",
+          "anchor": "verification-and-evaluation",
+          "line": 34
+        },
+        {
+          "level": 3,
+          "title": "Communication and documentation",
+          "anchor": "communication-and-documentation",
+          "line": 47
+        },
+        {
+          "level": 3,
+          "title": "Process improvement",
+          "anchor": "process-improvement",
+          "line": 61
+        },
+        {
+          "level": 2,
+          "title": "Benny automations",
+          "anchor": "benny-automations",
+          "line": 72
+        },
+        {
+          "level": 2,
+          "title": "Engineering principles",
+          "anchor": "engineering-principles",
+          "line": 80
+        },
+        {
+          "level": 3,
+          "title": "Decisions and boundaries",
+          "anchor": "decisions-and-boundaries",
+          "line": 82
+        },
+        {
+          "level": 3,
+          "title": "Context and domain design",
+          "anchor": "context-and-domain-design",
+          "line": 95
+        },
+        {
+          "level": 3,
+          "title": "Outcomes and verification",
+          "anchor": "outcomes-and-verification",
+          "line": 108
+        },
+        {
+          "level": 2,
+          "title": "Playbooks",
+          "anchor": "playbooks",
+          "line": 121
+        },
+        {
+          "level": 3,
+          "title": "Investigation and repairs",
+          "anchor": "investigation-and-repairs",
+          "line": 123
+        },
+        {
+          "level": 3,
+          "title": "Verification and session management",
+          "anchor": "verification-and-session-management",
+          "line": 136
+        },
+        {
+          "level": 3,
+          "title": "Delivery and cleanup",
+          "anchor": "delivery-and-cleanup",
+          "line": 149
+        }
+      ]
     },
     {
       "id": "docs/11-behavior-trials",
       "path": "docs/11-behavior-trials.md",
       "kind": "guide",
       "title": "Behavior trials for the portable pack",
-      "summary": "These are acceptance scenarios for someone evaluating a live agent. They are not recorded model successes. Start each trial from the same revision in a separate disposable checkout. Use synthetic inputs. Keep the grading column outside…"
+      "summary": "These are acceptance scenarios for someone evaluating a live agent. They are not recorded model successes. Start each trial from the same revision in a separate disposable checkout. Use synthetic inputs. Keep the grading column outside…",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Trial cards",
+          "anchor": "trial-cards",
+          "line": 7
+        },
+        {
+          "level": 3,
+          "title": "Planning and investigation trials",
+          "anchor": "planning-and-investigation-trials",
+          "line": 11
+        },
+        {
+          "level": 3,
+          "title": "Implementation and evaluation trials",
+          "anchor": "implementation-and-evaluation-trials",
+          "line": 20
+        },
+        {
+          "level": 3,
+          "title": "Delivery and triage trials",
+          "anchor": "delivery-and-triage-trials",
+          "line": 31
+        },
+        {
+          "level": 3,
+          "title": "Documentation and tooling trials",
+          "anchor": "documentation-and-tooling-trials",
+          "line": 40
+        },
+        {
+          "level": 2,
+          "title": "Run and score",
+          "anchor": "run-and-score",
+          "line": 52
+        }
+      ]
     },
     {
       "id": "docs/12-harness-engineering",
@@ -141,6 +1109,44 @@
       "kind": "guide",
       "title": "12 · How much does an agent need to read?",
       "summary": "A shipment has been deducted twice. You ask an agent to find the shortest sequence that reproduces the bug. Should its tool send back every inventory balance after every delivery, or can it return one failing sequence and a count of…",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Watch the experiment",
+          "anchor": "watch-the-experiment",
+          "line": 9
+        },
+        {
+          "level": 3,
+          "title": "Read the results carefully",
+          "anchor": "read-the-results-carefully",
+          "line": 24
+        },
+        {
+          "level": 2,
+          "title": "Run the experiment locally",
+          "anchor": "run-the-experiment-locally",
+          "line": 34
+        },
+        {
+          "level": 3,
+          "title": "Diagnose case 3-3",
+          "anchor": "diagnose-case-3-3",
+          "line": 62
+        },
+        {
+          "level": 2,
+          "title": "Apply the practice with any agent",
+          "anchor": "apply-the-practice-with-any-agent",
+          "line": 76
+        },
+        {
+          "level": 2,
+          "title": "Decide what to keep",
+          "anchor": "decide-what-to-keep",
+          "line": 105
+        }
+      ],
       "keywords": "Philipp Schmid harness tokens cost compact payload"
     },
     {
@@ -149,14 +1155,60 @@
       "kind": "environment",
       "title": "AI-assisted development in legacy and restricted environments",
       "summary": "Choose one module for the constraint that changes how you work. Add another only if it changes the evidence you need. A locked-down company may run a modern service. A 15-year-old WinForms application may have excellent CI. Treat…",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Start with your actual situation",
+          "anchor": "start-with-your-actual-situation",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Combine only the modules you need",
+          "anchor": "combine-only-the-modules-you-need",
+          "line": 18
+        },
+        {
+          "level": 2,
+          "title": "Read like an engineer",
+          "anchor": "read-like-an-engineer",
+          "line": 26
+        }
+      ],
       "keywords": "modular legacy AI development environment niches restricted organization engineering"
     },
     {
       "id": "environments/csharp-api",
       "path": "environments/csharp-api.md",
       "kind": "environment",
-      "title": "C# APIs: preserve the contract of an existing client",
+      "title": "Preserve an existing client’s C# API contract",
       "summary": "Use when a legacy client depends on a C# HTTP service. A local code improvement can break a client through routing, serialization or an error response even if the business calculation is unchanged.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Identify the C# API hosting model",
+          "anchor": "identify-the-c-api-hosting-model",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Test a legacy client against the HTTP contract",
+          "anchor": "test-a-legacy-client-against-the-http-contract",
+          "line": 15
+        },
+        {
+          "level": 2,
+          "title": "Choose the correct level of proof",
+          "anchor": "choose-the-correct-level-of-proof",
+          "line": 30
+        },
+        {
+          "level": 2,
+          "title": "Technical references",
+          "anchor": "technical-references",
+          "line": 43
+        }
+      ],
       "keywords": "legacy ASP.NET Web API 2 CSharp System.Web.Http old client serialization contract compatibility route JSON XML IIS"
     },
     {
@@ -165,6 +1217,32 @@
       "kind": "environment",
       "title": "Reproduce a classic .NET Framework build",
       "summary": "Use when a C# project works in a long-lived Visual Studio installation but fails on a new machine or isolated worker. The first deliverable is an explanation of the baseline. Keep upgrades separate from maintenance unless the task…",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Record what the build depends on",
+          "anchor": "record-what-the-build-depends-on",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Diagnose MSB3644 before changing the target",
+          "anchor": "diagnose-msb3644-before-changing-the-target",
+          "line": 17
+        },
+        {
+          "level": 2,
+          "title": "Prove the baseline",
+          "anchor": "prove-the-baseline",
+          "line": 23
+        },
+        {
+          "level": 2,
+          "title": "Technical references",
+          "anchor": "technical-references",
+          "line": 32
+        }
+      ],
       "keywords": "classic legacy dotnet framework MSBuild MSB3644 reference assemblies targeting pack private NuGet offline restore packages.config Visual Studio"
     },
     {
@@ -173,6 +1251,32 @@
       "kind": "environment",
       "title": "Internal tools and MCP around legacy applications",
       "summary": "Use when a repeated support task requires an existing application, a managed workstation or a service that an assistant cannot directly access. Start with a named business question and the smallest allowed evidence. The same operation…",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Choose the access path",
+          "anchor": "choose-the-access-path",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Design a read before considering a write",
+          "anchor": "design-a-read-before-considering-a-write",
+          "line": 16
+        },
+        {
+          "level": 2,
+          "title": "Acceptance cases",
+          "anchor": "acceptance-cases",
+          "line": 40
+        },
+        {
+          "level": 2,
+          "title": "Watch and compare",
+          "anchor": "watch-and-compare",
+          "line": 51
+        }
+      ],
       "keywords": "MCP legacy application adapter tool framework existing internal service operator evidence read only"
     },
     {
@@ -181,14 +1285,66 @@
       "kind": "environment",
       "title": "Applying Lauren Tan’s practices under real constraints",
       "summary": "Use this map when an agent cannot run the whole system, a module has a hidden lifecycle or a team needs evidence before granting more autonomy. The left column points to Tan’s recorded discussion. The implementation choices and…",
+      "headings": [
+        {
+          "level": 2,
+          "title": "From practice to evidence",
+          "anchor": "from-practice-to-evidence",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "A worked feature map for Prism",
+          "anchor": "a-worked-feature-map-for-prism",
+          "line": 18
+        },
+        {
+          "level": 2,
+          "title": "A worked agent evaluation for limited access",
+          "anchor": "a-worked-agent-evaluation-for-limited-access",
+          "line": 34
+        },
+        {
+          "level": 2,
+          "title": "Keep the smallest durable improvement",
+          "anchor": "keep-the-smallest-durable-improvement",
+          "line": 46
+        }
+      ],
       "keywords": "Lauren Tan pstack practice mapping environment desktop legacy verification feature maps constraints"
     },
     {
       "id": "environments/prism-wpf",
       "path": "environments/prism-wpf.md",
       "kind": "environment",
-      "title": "Prism for WPF: trace navigation and event ownership",
+      "title": "Trace navigation and event ownership in Prism for WPF",
       "summary": "Use when a WPF screen receives the same notification twice, stops refreshing after a tab switch or displays an old selection. This module assumes Prism for WPF. Confirm the package version, container and project conventions before…",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Map one user action",
+          "anchor": "map-one-user-action",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Diagnose duplicate Prism event callbacks",
+          "anchor": "diagnose-duplicate-prism-event-callbacks",
+          "line": 20
+        },
+        {
+          "level": 2,
+          "title": "Test the proposed change",
+          "anchor": "test-the-proposed-change",
+          "line": 28
+        },
+        {
+          "level": 2,
+          "title": "Follow the original material",
+          "anchor": "follow-the-original-material",
+          "line": 38
+        }
+      ],
       "keywords": "Prism WPF event aggregator IEventAggregator MVVM navigation region lifetime viewmodel duplicate subscription commands XAML UIThread"
     },
     {
@@ -197,6 +1353,26 @@
       "kind": "environment",
       "title": "Write an environment profile",
       "summary": "Use this template to extend the handbook to another stack, such as a mainframe batch job, an on-premises message broker or a mobile app tested only on managed devices. Start with a recurring failure and the real observation surface. A…",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Fill this in locally",
+          "anchor": "fill-this-in-locally",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "A prompt that works without automatic tool access",
+          "anchor": "a-prompt-that-works-without-automatic-tool-access",
+          "line": 24
+        },
+        {
+          "level": 2,
+          "title": "Turn a local lesson into a module",
+          "anchor": "turn-a-local-lesson-into-a-module",
+          "line": 28
+        }
+      ],
       "keywords": "niche stack environment profile template constraints baseline"
     },
     {
@@ -205,6 +1381,38 @@
       "kind": "environment",
       "title": "Working inside a restricted organization",
       "summary": "Use when a managed workstation, air gap, restricted source code, private package feed or limited permissions change what the assistant can see or run. This module applies to any language. Establish the rules of the actual project…",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Determine the allowed workflow",
+          "anchor": "determine-the-allowed-workflow",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Separate people, data and execution",
+          "anchor": "separate-people-data-and-execution",
+          "line": 18
+        },
+        {
+          "level": 3,
+          "title": "A useful handoff with no source transfer",
+          "anchor": "a-useful-handoff-with-no-source-transfer",
+          "line": 26
+        },
+        {
+          "level": 2,
+          "title": "Offline is a deployment property",
+          "anchor": "offline-is-a-deployment-property",
+          "line": 32
+        },
+        {
+          "level": 2,
+          "title": "Practice to retain",
+          "anchor": "practice-to-retain",
+          "line": 40
+        }
+      ],
       "keywords": "restricted internal organization enterprise limited access no installs offline air gap airgapped locked down workstation self hosted local restricted source approval policies"
     },
     {
@@ -213,14 +1421,66 @@
       "kind": "environment",
       "title": "Talks and documentation for legacy development",
       "summary": "Choose a recording by the decision you need to make. Dates refer to YouTube publication. The descriptions and jump links below use the publishers’ descriptions and chapter markers. The exercises are our own. Some sources teach…",
+      "headings": [
+        {
+          "level": 2,
+          "title": "If you watch only one",
+          "anchor": "if-you-watch-only-one",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Five complementary recordings",
+          "anchor": "five-complementary-recordings",
+          "line": 24
+        },
+        {
+          "level": 2,
+          "title": "Carry one lesson back to work",
+          "anchor": "carry-one-lesson-back-to-work",
+          "line": 34
+        }
+      ],
       "keywords": "legacy AI lectures talks videos .NET modernization Marcel de Vries GitLab Emily Bache Brian Lagunas"
     },
     {
       "id": "environments/winforms",
       "path": "environments/winforms.md",
       "kind": "environment",
-      "title": "Windows Forms: verify behavior and designer compatibility",
+      "title": "Verify Windows Forms behavior and designer compatibility",
       "summary": "Use when a form, user control or data grid behaves differently after a reopen, a binding refresh or an asynchronous callback. Start with the existing framework and designer. Keep a bug fix independent of any modernization decision.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Inspect the Windows Forms designer and event bindings",
+          "anchor": "inspect-the-windows-forms-designer-and-event-bindings",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Exercise one click",
+          "anchor": "exercise-one-click",
+          "line": 11
+        },
+        {
+          "level": 3,
+          "title": "Check stale responses and UI thread access",
+          "anchor": "check-stale-responses-and-ui-thread-access",
+          "line": 22
+        },
+        {
+          "level": 2,
+          "title": "What to ask the agent for",
+          "anchor": "what-to-ask-the-agent-for",
+          "line": 28
+        },
+        {
+          "level": 2,
+          "title": "Sources and reusable material",
+          "anchor": "sources-and-reusable-material",
+          "line": 36
+        }
+      ],
       "keywords": "WinForms windows forms desktop controls designer CSharp legacy click handlers binding cross thread InvokeAsync"
     },
     {
@@ -229,6 +1489,32 @@
       "kind": "guide",
       "title": "Does a skill still earn its place?",
       "summary": "A correct answer can hide a routing problem. An agent might load a database tool for a prose edit and still write a good paragraph. Measure selection and correctness separately. This exercise builds on Philipp Schmid’s evaluation guide…",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Run a synthetic example",
+          "anchor": "run-a-synthetic-example",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Trial cards for ad-tools",
+          "anchor": "trial-cards-for-ad-tools",
+          "line": 13
+        },
+        {
+          "level": 2,
+          "title": "Interpret the gate",
+          "anchor": "interpret-the-gate",
+          "line": 28
+        },
+        {
+          "level": 2,
+          "title": "From a report to a trial",
+          "anchor": "from-a-report-to-a-trial",
+          "line": 42
+        }
+      ],
       "keywords": "skill retirement trigger activation regression evaluation score"
     },
     {
@@ -237,6 +1523,26 @@
       "kind": "guide",
       "title": "Test one change to an engineering environment",
       "summary": "A search result is a candidate practice. Before recommending adoption, show which local failure it could prevent. Preserve existing project rules, permissions and human decisions. Use a scratch checkout for experiments when available.…",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Choose the smallest fix",
+          "anchor": "choose-the-smallest-fix",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Trial record",
+          "anchor": "trial-record",
+          "line": 14
+        },
+        {
+          "level": 2,
+          "title": "Worked decision",
+          "anchor": "worked-decision",
+          "line": 30
+        }
+      ],
       "keywords": "improve environment tooling instructions self improvement baseline negative control rollback"
     },
     {
@@ -245,6 +1551,38 @@
       "kind": "guide",
       "title": "Replay lab · Can your verifier catch a plausible fix?",
       "summary": "A queue delivers shipments to a warehouse. Each event carries a warehouse, event ID and quantity. Retrying the same event should leave the balance unchanged. Different warehouses can reuse an ID. Use the five cases in cases.json as an…",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Compare three implementations",
+          "anchor": "compare-three-implementations",
+          "line": 7
+        },
+        {
+          "level": 2,
+          "title": "Run the same fixtures with Go",
+          "anchor": "run-the-same-fixtures-with-go",
+          "line": 37
+        },
+        {
+          "level": 2,
+          "title": "Break the fix",
+          "anchor": "break-the-fix",
+          "line": 45
+        },
+        {
+          "level": 2,
+          "title": "What passing means",
+          "anchor": "what-passing-means",
+          "line": 51
+        },
+        {
+          "level": 2,
+          "title": "Explore beyond the five fixtures",
+          "anchor": "explore-beyond-the-five-fixtures",
+          "line": 55
+        }
+      ],
       "keywords": "diagnose duplicate shipment inventory consumer bug replay idempotent retries"
     },
     {
@@ -252,21 +1590,63 @@
       "path": "examples/tool-discovery/README.md",
       "kind": "guide",
       "title": "Ask a smaller question first",
-      "summary": "A user says the last-ID consumer loses inventory. The first question is where the balances diverge. Run from the repository root with Python 3.10+. The catalog uses the same five synthetic cases as the replay. It is a local…"
+      "summary": "A user says the last-ID consumer loses inventory. The first question is where the balances diverge. Run from the repository root with Python 3.10+. The catalog uses the same five synthetic cases as the replay. It is a local…",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Try an invalid request",
+          "anchor": "try-an-invalid-request",
+          "line": 21
+        },
+        {
+          "level": 2,
+          "title": "Decide which tool to offer",
+          "anchor": "decide-which-tool-to-offer",
+          "line": 29
+        }
+      ]
     },
     {
       "id": "examples/traces/README",
       "path": "examples/traces/README.md",
       "kind": "guide",
       "title": "Where would you spend an afternoon on performance?",
-      "summary": "Three operations appear in a synthetic window with the same collection policy. Before running the exercise, choose the largest contributor to total observed span time. Then choose the slowest operation on average."
+      "summary": "Three operations appear in a synthetic window with the same collection policy. Before running the exercise, choose the largest contributor to total observed span time. Then choose the slowest operation on average.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Try to disprove the recommendation",
+          "anchor": "try-to-disprove-the-recommendation",
+          "line": 17
+        }
+      ]
     },
     {
       "id": "examples/winforms-events/README",
       "path": "examples/winforms-events/README.md",
       "kind": "guide",
-      "title": "WinForms lab: one action, two callbacks",
+      "title": "One action and two callbacks in WinForms",
       "summary": "A panel changes selection from order A to B. After that, a single lookup action calls the service twice. This offline exercise uses a real Windows Forms button, two registration strategies and a recording delegate in place of the…",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Predict before running",
+          "anchor": "predict-before-running",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Run on Windows",
+          "anchor": "run-on-windows",
+          "line": 19
+        },
+        {
+          "level": 2,
+          "title": "Make the test earn its place",
+          "anchor": "make-the-test-earn-its-place",
+          "line": 32
+        }
+      ],
       "keywords": "WinForms CSharp duplicate callbacks rebinding test fixture intentional clicks Windows lab"
     },
     {
@@ -274,14 +1654,60 @@
       "path": "harness/README.md",
       "kind": "guide",
       "title": "What belongs in the harness?",
-      "summary": "The harness is the software that gives a model context, tools and feedback. Make the boundary explicit even if a person runs the commands. It should be possible to swap the model while keeping the workload, permissions and grader fixed."
+      "summary": "The harness is the software that gives a model context, tools and feedback. Make the boundary explicit even if a person runs the commands. It should be possible to swap the model while keeping the workload, permissions and grader fixed.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "A bounded loop for the shipment example",
+          "anchor": "a-bounded-loop-for-the-shipment-example",
+          "line": 14
+        },
+        {
+          "level": 2,
+          "title": "Experiments",
+          "anchor": "experiments",
+          "line": 20
+        }
+      ]
     },
     {
       "id": "integrations/README",
       "path": "integrations/README.md",
       "kind": "guide",
       "title": "Use the handbook in any environment",
-      "summary": "The portable pack is a set of linked Markdown procedures, supporting files and standard-library Python checks. It can be read directly. No runner needs to recognize a slash command, configure a plugin or execute a remote action."
+      "summary": "The portable pack is a set of linked Markdown procedures, supporting files and standard-library Python checks. It can be read directly. No runner needs to recognize a slash command, configure a plugin or execute a remote action.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Choose an entry point",
+          "anchor": "choose-an-entry-point",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Export the portable pack",
+          "anchor": "export-the-portable-pack",
+          "line": 20
+        },
+        {
+          "level": 2,
+          "title": "Migrating an older checkout",
+          "anchor": "migrating-an-older-checkout",
+          "line": 33
+        },
+        {
+          "level": 2,
+          "title": "Limits",
+          "anchor": "limits",
+          "line": 37
+        },
+        {
+          "level": 2,
+          "title": "Connect a project to the handbook",
+          "anchor": "connect-a-project-to-the-handbook",
+          "line": 41
+        }
+      ]
     },
     {
       "id": "integrations/handbook-search",
@@ -289,35 +1715,147 @@
       "kind": "guide",
       "title": "Search the handbook from any project",
       "summary": "Use the handbook as a separate, read-only reference checkout. The search CLI needs Python 3.10 or later. It uses the checked-in catalog and local Markdown. There is no embedding API, database or background indexing process.",
-      "keywords": "install configure handbook search MCP server stdio index"
+      "headings": [
+        {
+          "level": 2,
+          "title": "Terminal",
+          "anchor": "terminal",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Select a section",
+          "anchor": "select-a-section",
+          "line": 18
+        },
+        {
+          "level": 2,
+          "title": "Narrow the search",
+          "anchor": "narrow-the-search",
+          "line": 30
+        },
+        {
+          "level": 2,
+          "title": "Optional local MCP server",
+          "anchor": "optional-local-mcp-server",
+          "line": 47
+        },
+        {
+          "level": 2,
+          "title": "Example project assessment",
+          "anchor": "example-project-assessment",
+          "line": 73
+        },
+        {
+          "level": 2,
+          "title": "Refresh the catalog",
+          "anchor": "refresh-the-catalog",
+          "line": 79
+        }
+      ],
+      "keywords": "install installation setup configure handbook search MCP server stdio index"
     },
     {
       "id": "mcp/README",
       "path": "mcp/README.md",
       "kind": "guide",
       "title": "Tool discovery and MCP",
-      "summary": "A catalog tells an agent which operations exist. A service decides which resources the caller may use. Preserve that separation as the catalog grows. Philipp Schmid’s MCP CLI demonstrates looking up individual tool contracts on demand."
+      "summary": "A catalog tells an agent which operations exist. A service decides which resources the caller may use. Preserve that separation as the catalog grows. Philipp Schmid’s MCP CLI demonstrates looking up individual tool contracts on demand.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Design an adapter",
+          "anchor": "design-an-adapter",
+          "line": 7
+        },
+        {
+          "level": 2,
+          "title": "Failure drill",
+          "anchor": "failure-drill",
+          "line": 19
+        },
+        {
+          "level": 2,
+          "title": "Composing calls in code",
+          "anchor": "composing-calls-in-code",
+          "line": 25
+        },
+        {
+          "level": 2,
+          "title": "Run an actual server",
+          "anchor": "run-an-actual-server",
+          "line": 29
+        },
+        {
+          "level": 2,
+          "title": "Restricted systems",
+          "anchor": "restricted-systems",
+          "line": 33
+        }
+      ]
     },
     {
       "id": "patterns/README",
       "path": "patterns/README.md",
       "kind": "guide",
       "title": "Choosing an agent workflow",
-      "summary": "Start with the cheapest process that can expose the important failure. On the shipment example, a direct replay can answer whether a specific input fails. Deciding which test to add may require investigation. A larger model or another…"
+      "summary": "Start with the cheapest process that can expose the important failure. On the shipment example, a direct replay can answer whether a specific input fails. Deciding which test to add may require investigation. A larger model or another…",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Work through a report",
+          "anchor": "work-through-a-report",
+          "line": 15
+        }
+      ]
     },
     {
       "id": "playbooks/README",
       "path": "playbooks/README.md",
       "kind": "guide",
       "title": "Engineering playbooks",
-      "summary": "Pick a procedure at the point where you need a decision. Each file travels with its parent skill. The first 22 adapt Lauren Tan’s pstack. Seven more draw on workflows in Philipp Schmid’s ia-agents. Source map"
+      "summary": "Pick a procedure at the point where you need a decision. Each file travels with its parent skill. The first 22 adapt Lauren Tan’s pstack. Seven more draw on workflows in Philipp Schmid’s ia-agents. Source map",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Walk through a change",
+          "anchor": "walk-through-a-change",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Verification and delivery",
+          "anchor": "verification-and-delivery",
+          "line": 9
+        },
+        {
+          "level": 2,
+          "title": "Additional development workflows",
+          "anchor": "additional-development-workflows",
+          "line": 36
+        }
+      ]
     },
     {
       "id": "practices/README",
       "path": "practices/README.md",
       "kind": "guide",
       "title": "Engineering practices in the field",
-      "summary": "Each guide starts from an engineer’s published account or working repository. It separates their experience from a local exercise and a decision about what to keep. Follow the links in each guide to the original authors. The exercises…"
+      "summary": "Each guide starts from an engineer’s published account or working repository. It separates their experience from a local exercise and a decision about what to keep. Follow the links in each guide to the original authors. The exercises…",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Study one change at a time",
+          "anchor": "study-one-change-at-a-time",
+          "line": 16
+        },
+        {
+          "level": 2,
+          "title": "Adapt a practice to a specific stack",
+          "anchor": "adapt-a-practice-to-a-specific-stack",
+          "line": 25
+        }
+      ]
     },
     {
       "id": "practices/demonstration",
@@ -325,6 +1863,26 @@
       "kind": "practice",
       "title": "Give reviewers a reproducible demonstration",
       "summary": "Use when tests pass but a reviewer still needs to see the behavior that a user will encounter.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "What changed for Simon Willison",
+          "anchor": "what-changed-for-simon-willison",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Build a review artifact",
+          "anchor": "build-a-review-artifact",
+          "line": 9
+        },
+        {
+          "level": 2,
+          "title": "Exercise",
+          "anchor": "exercise",
+          "line": 16
+        }
+      ],
       "keywords": "custom tools demonstration reproducible proof demo screenshots browser Rodney Showboat manual testing Simon Willison"
     },
     {
@@ -333,6 +1891,26 @@
       "kind": "practice",
       "title": "Make a large tool catalog searchable",
       "summary": "Use when a model receives many schemas before it knows which capability it needs, or chooses a misleadingly similar operation.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "What changed for Matt Carey at Cloudflare",
+          "anchor": "what-changed-for-matt-carey-at-cloudflare",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Apply the idea narrowly",
+          "anchor": "apply-the-idea-narrowly",
+          "line": 9
+        },
+        {
+          "level": 2,
+          "title": "Exercise",
+          "anchor": "exercise",
+          "line": 18
+        }
+      ],
       "keywords": "tool discovery MCP schema context budget search large catalog Cloudflare Matt Carey"
     },
     {
@@ -341,6 +1919,26 @@
       "kind": "practice",
       "title": "Establish shared domain terms before implementation",
       "summary": "Use when two reasonable interpretations of the request would produce different data, interfaces or migration rules.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "What changed for Matt Pocock",
+          "anchor": "what-changed-for-matt-pocock",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Make one ambiguity executable",
+          "anchor": "make-one-ambiguity-executable",
+          "line": 9
+        },
+        {
+          "level": 2,
+          "title": "Exercise",
+          "anchor": "exercise",
+          "line": 21
+        }
+      ],
       "keywords": "context domain vocabulary terminology shared language ambiguous requirements glossary user interview ADR instructions Matt Pocock"
     },
     {
@@ -349,6 +1947,26 @@
       "kind": "practice",
       "title": "Turn recurring agent mistakes into fast feedback",
       "summary": "Use when an agent keeps choosing the wrong command, missing a setup step or claiming success after a partial test.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "What changed for Mitchell Hashimoto",
+          "anchor": "what-changed-for-mitchell-hashimoto",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Try it on one real task",
+          "anchor": "try-it-on-one-real-task",
+          "line": 9
+        },
+        {
+          "level": 2,
+          "title": "Exercise",
+          "anchor": "exercise",
+          "line": 18
+        }
+      ],
       "keywords": "environment setup onboarding prerequisite clean checkout wrong command instructions recurring mistakes agent feedback harness build Mitchell Hashimoto Ghostty"
     },
     {
@@ -357,6 +1975,26 @@
       "kind": "practice",
       "title": "Give a CLI and an MCP server the same core behavior",
       "summary": "Use when a team needs both a reproducible terminal command and a discoverable agent tool.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "What changed for David Cramer and Sentry",
+          "anchor": "what-changed-for-david-cramer-and-sentry",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Design a single operation",
+          "anchor": "design-a-single-operation",
+          "line": 9
+        },
+        {
+          "level": 2,
+          "title": "Exercise",
+          "anchor": "exercise",
+          "line": 15
+        }
+      ],
       "keywords": "CLI MCP parity client contract SDK shared interface custom tooling Sentry David Cramer"
     },
     {
@@ -365,6 +2003,26 @@
       "kind": "practice",
       "title": "Separate deterministic checks from agent judgment",
       "summary": "Use when unattended tasks stall in repeated CI runs, use unnecessary tools or finish without evidence.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "What changed for Alistair Gray and Stripe",
+          "anchor": "what-changed-for-alistair-gray-and-stripe",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Lay out one workflow",
+          "anchor": "lay-out-one-workflow",
+          "line": 9
+        },
+        {
+          "level": 2,
+          "title": "Exercise",
+          "anchor": "exercise",
+          "line": 22
+        }
+      ],
       "keywords": "environment sandbox CI retries endless deterministic pipeline tools isolation unattended Stripe Alistair Gray"
     },
     {
@@ -373,6 +2031,26 @@
       "kind": "practice",
       "title": "Separate specification review from code quality review",
       "summary": "Use when a patch is easy to read but might solve the wrong problem, or when a team is considering adding more agents to every change.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "What changed for Jesse Vincent",
+          "anchor": "what-changed-for-jesse-vincent",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Two questions at one revision",
+          "anchor": "two-questions-at-one-revision",
+          "line": 9
+        },
+        {
+          "level": 2,
+          "title": "Exercise",
+          "anchor": "exercise",
+          "line": 17
+        }
+      ],
       "keywords": "delegation review spec quality inline subagent parallelism Superpowers Jesse Vincent"
     },
     {
@@ -381,6 +2059,26 @@
       "kind": "practice",
       "title": "Find backend performance work from traces",
       "summary": "Use when slow requests, expensive database calls or high-volume background work lack a clear starting point.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "What changed for Scott Cooper at Sentry",
+          "anchor": "what-changed-for-scott-cooper-at-sentry",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Investigate slow database queries using traces",
+          "anchor": "investigate-slow-database-queries-using-traces",
+          "line": 9
+        },
+        {
+          "level": 2,
+          "title": "Exercise",
+          "anchor": "exercise",
+          "line": 17
+        }
+      ],
       "keywords": "observability MCP slow database queries SQL traces latency performance hot path backend Sentry Scott Cooper"
     },
     {
@@ -388,240 +2086,882 @@
       "path": "principles/README.md",
       "kind": "guide",
       "title": "Engineering principles",
-      "summary": "The 24 decision rules adapt Lauren Tan’s pstack. Use the rule that affects the next action. Here is how those rules interact with Philipp Schmid’s work on tool design and evaluation."
+      "summary": "The 24 decision rules adapt Lauren Tan’s pstack. Use the rule that affects the next action. Here is how those rules interact with Philipp Schmid’s work on tool design and evaluation.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Practice",
+          "anchor": "practice",
+          "line": 14
+        }
+      ]
     },
     {
       "id": "research/README",
       "path": "research/README.md",
       "kind": "guide",
       "title": "Research notes",
-      "summary": "Use the source to form a question. Use the local exercise to find out what evidence would answer it. Dates below refer to publication of the videos."
+      "summary": "Use the source to form a question. Use the local exercise to find out what evidence would answer it. Dates below refer to publication of the videos.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Two starting points",
+          "anchor": "two-starting-points",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Applying Schmid’s writing",
+          "anchor": "applying-schmids-writing",
+          "line": 12
+        },
+        {
+          "level": 2,
+          "title": "Contributing a source",
+          "anchor": "contributing-a-source",
+          "line": 24
+        },
+        {
+          "level": 2,
+          "title": "Engineering field studies",
+          "anchor": "engineering-field-studies",
+          "line": 28
+        },
+        {
+          "level": 2,
+          "title": "Legacy and restricted environments",
+          "anchor": "legacy-and-restricted-environments",
+          "line": 32
+        }
+      ]
     },
     {
       "id": "skills/README",
       "path": "skills/README.md",
       "kind": "guide",
       "title": "Choose a skill by outcome",
-      "summary": "Open one skill and follow its linked procedure. Give a file-capable agent the path, the requested outcome, the permitted effects and a way to verify success. There is no required invocation syntax. Keep the whole pack together when…"
+      "summary": "Open one skill and follow its linked procedure. Give a file-capable agent the path, the requested outcome, the permitted effects and a way to verify success. There is no required invocation syntax. Keep the whole pack together when…",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Select by task",
+          "anchor": "select-by-task",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Check the scope",
+          "anchor": "check-the-scope",
+          "line": 22
+        }
+      ]
     },
     {
       "id": "skills/ad-build/SKILL",
       "path": "skills/ad-build/SKILL.md",
       "kind": "skill",
       "title": "Build",
-      "summary": "Implement a reproduced bug fix, a feature, a contract-preserving refactor, an experiment or a plan for a staged change. Includes Go service boundaries and TypeScript contracts."
+      "summary": "Implement a reproduced bug fix, a feature, a contract-preserving refactor, an experiment or a plan for a staged change. Includes Go service boundaries and TypeScript contracts.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Playbooks",
+          "anchor": "playbooks",
+          "line": 10
+        },
+        {
+          "level": 2,
+          "title": "architect",
+          "anchor": "architect",
+          "line": 22
+        },
+        {
+          "level": 2,
+          "title": "tdd",
+          "anchor": "tdd",
+          "line": 26
+        },
+        {
+          "level": 2,
+          "title": "typescript-best-practices",
+          "anchor": "typescript-best-practices",
+          "line": 30
+        }
+      ]
     },
     {
       "id": "skills/ad-build/references/bug-fix",
       "path": "skills/ad-build/references/bug-fix.md",
-      "kind": "reference",
+      "kind": "playbook",
       "title": "Fix a reproduced defect",
-      "summary": "Pin the failing version, small input and expected state from the contract. Reproduce the user-visible symptom. If the baseline cannot run, distinguish missing setup from failure to reproduce and avoid inventing evidence."
+      "summary": "Pin the failing version, small input and expected state from the contract. Reproduce the user-visible symptom. If the baseline cannot run, distinguish missing setup from failure to reproduce and avoid inventing evidence.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Frame",
+          "anchor": "frame",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Inspect",
+          "anchor": "inspect",
+          "line": 9
+        },
+        {
+          "level": 2,
+          "title": "Act",
+          "anchor": "act",
+          "line": 13
+        },
+        {
+          "level": 2,
+          "title": "Finish",
+          "anchor": "finish",
+          "line": 17
+        }
+      ]
     },
     {
       "id": "skills/ad-build/references/feature",
       "path": "skills/ad-build/references/feature.md",
-      "kind": "reference",
+      "kind": "playbook",
       "title": "Build a vertical slice",
-      "summary": "Write one example of success, one failure and one explicit exclusion. Trace how a user or caller enters the feature. Identify persisted data, external effects, backward compatibility and permissions."
+      "summary": "Write one example of success, one failure and one explicit exclusion. Trace how a user or caller enters the feature. Identify persisted data, external effects, backward compatibility and permissions.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Frame",
+          "anchor": "frame",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Inspect",
+          "anchor": "inspect",
+          "line": 9
+        },
+        {
+          "level": 2,
+          "title": "Act",
+          "anchor": "act",
+          "line": 13
+        },
+        {
+          "level": 2,
+          "title": "Finish",
+          "anchor": "finish",
+          "line": 17
+        }
+      ]
     },
     {
       "id": "skills/ad-build/references/go",
       "path": "skills/ad-build/references/go.md",
       "kind": "reference",
       "title": "Go service checks",
-      "summary": "Start at the module that owns the change. Read its go.mod, workspace, build tags and documented test entry point. Respect vendoring and approved dependency sources. A missing toolchain is a blocked check."
+      "summary": "Start at the module that owns the change. Read its go.mod, workspace, build tags and documented test entry point. Respect vendoring and approved dependency sources. A missing toolchain is a blocked check.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Choose a failure to reproduce",
+          "anchor": "choose-a-failure-to-reproduce",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Run focused Go checks",
+          "anchor": "run-focused-go-checks",
+          "line": 15
+        },
+        {
+          "level": 2,
+          "title": "Measure resource use",
+          "anchor": "measure-resource-use",
+          "line": 19
+        }
+      ]
     },
     {
       "id": "skills/ad-build/references/multi-phase-plan",
       "path": "skills/ad-build/references/multi-phase-plan.md",
-      "kind": "reference",
+      "kind": "playbook",
       "title": "Plan a migration",
-      "summary": "Identify the target contract, existing clients, in-flight data, compatibility period and rollback horizon. Sketch the dependency graph. Decide which writes can occur independently and which require a single owner."
+      "summary": "Identify the target contract, existing clients, in-flight data, compatibility period and rollback horizon. Sketch the dependency graph. Decide which writes can occur independently and which require a single owner.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Frame",
+          "anchor": "frame",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Inspect",
+          "anchor": "inspect",
+          "line": 9
+        },
+        {
+          "level": 2,
+          "title": "Act",
+          "anchor": "act",
+          "line": 13
+        },
+        {
+          "level": 2,
+          "title": "Finish",
+          "anchor": "finish",
+          "line": 17
+        }
+      ]
     },
     {
       "id": "skills/ad-build/references/prototype",
       "path": "skills/ad-build/references/prototype.md",
-      "kind": "reference",
+      "kind": "playbook",
       "title": "Prototype a decision",
-      "summary": "Name the choice, the deciding observation and which assumptions can be mocked. Use a scratch directory and synthetic inputs. Keep the production tree untouched unless the user requested a prototype in it."
+      "summary": "Name the choice, the deciding observation and which assumptions can be mocked. Use a scratch directory and synthetic inputs. Keep the production tree untouched unless the user requested a prototype in it.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Frame",
+          "anchor": "frame",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Inspect",
+          "anchor": "inspect",
+          "line": 9
+        },
+        {
+          "level": 2,
+          "title": "Act",
+          "anchor": "act",
+          "line": 13
+        },
+        {
+          "level": 2,
+          "title": "Finish",
+          "anchor": "finish",
+          "line": 17
+        }
+      ]
     },
     {
       "id": "skills/ad-build/references/refactoring",
       "path": "skills/ad-build/references/refactoring.md",
-      "kind": "reference",
+      "kind": "playbook",
       "title": "Preserve a contract",
-      "summary": "Capture a representative corpus and pin observable outputs, errors, ordering and side effects. Normalize only nondeterminism you can justify. Record current owners, mutable state and call depth."
+      "summary": "Capture a representative corpus and pin observable outputs, errors, ordering and side effects. Normalize only nondeterminism you can justify. Record current owners, mutable state and call depth.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Frame",
+          "anchor": "frame",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Inspect",
+          "anchor": "inspect",
+          "line": 9
+        },
+        {
+          "level": 2,
+          "title": "Act",
+          "anchor": "act",
+          "line": 13
+        },
+        {
+          "level": 2,
+          "title": "Finish",
+          "anchor": "finish",
+          "line": 17
+        }
+      ]
     },
     {
       "id": "skills/ad-build/references/repair-loop",
       "path": "skills/ad-build/references/repair-loop.md",
-      "kind": "reference",
+      "kind": "playbook",
       "title": "Repair a failing suite",
       "summary": "Capture the exact command, revision, environment and first failing assertion. Establish a baseline before changing fixtures or dependencies.",
+      "headings": [],
       "keywords": "retry retrying failing tests broken suite stuck flaky red feedback fix loop"
     },
     {
       "id": "skills/ad-build/references/simplify",
       "path": "skills/ad-build/references/simplify.md",
-      "kind": "reference",
+      "kind": "playbook",
       "title": "Simplify a changed path",
-      "summary": "Start with one concrete obstacle for the next reader, such as duplicated validation hiding which error wins. Pin the behavior first with a table of input, output, error, order and side effects."
+      "summary": "Start with one concrete obstacle for the next reader, such as duplicated validation hiding which error wins. Pin the behavior first with a table of input, output, error, order and side effects.",
+      "headings": []
     },
     {
       "id": "skills/ad-deliver/SKILL",
       "path": "skills/ad-deliver/SKILL.md",
       "kind": "skill",
       "title": "Deliver",
-      "summary": "Prepare a PR, audit CI or review threads, assess a queue or stack, execute specifically authorized delivery, or audit worktrees for cleanup."
+      "summary": "Prepare a PR, audit CI or review threads, assess a queue or stack, execute specifically authorized delivery, or audit worktrees for cleanup.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Playbooks",
+          "anchor": "playbooks",
+          "line": 10
+        }
+      ]
     },
     {
       "id": "skills/ad-deliver/references/autopilot-full",
       "path": "skills/ad-deliver/references/autopilot-full.md",
-      "kind": "reference",
+      "kind": "playbook",
       "title": "Coordinate independent pull requests",
-      "summary": "Freeze the authorized queue, base, ownership, allowed operations, review requirements and deadline. Separate independent PRs from dependent stacks. A request to assess the queue leaves every head untouched."
+      "summary": "Freeze the authorized queue, base, ownership, allowed operations, review requirements and deadline. Separate independent PRs from dependent stacks. A request to assess the queue leaves every head untouched.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Frame",
+          "anchor": "frame",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Inspect",
+          "anchor": "inspect",
+          "line": 9
+        },
+        {
+          "level": 2,
+          "title": "Act",
+          "anchor": "act",
+          "line": 13
+        },
+        {
+          "level": 2,
+          "title": "Finish",
+          "anchor": "finish",
+          "line": 17
+        }
+      ]
     },
     {
       "id": "skills/ad-deliver/references/autopilot-stack",
       "path": "skills/ad-deliver/references/autopilot-stack.md",
-      "kind": "reference",
+      "kind": "playbook",
       "title": "Verify a dependent stack",
-      "summary": "Start at the root. Confirm each child’s declared base equals the intended parent, identify independent siblings and list head and base revisions. Reject a cycle or missing parent."
+      "summary": "Start at the root. Confirm each child’s declared base equals the intended parent, identify independent siblings and list head and base revisions. Reject a cycle or missing parent.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Frame",
+          "anchor": "frame",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Inspect",
+          "anchor": "inspect",
+          "line": 9
+        },
+        {
+          "level": 2,
+          "title": "Act",
+          "anchor": "act",
+          "line": 13
+        },
+        {
+          "level": 2,
+          "title": "Finish",
+          "anchor": "finish",
+          "line": 17
+        }
+      ]
     },
     {
       "id": "skills/ad-deliver/references/babysit",
       "path": "skills/ad-deliver/references/babysit.md",
-      "kind": "reference",
+      "kind": "playbook",
       "title": "Monitor a pull request",
-      "summary": "Identify the requested mode and deadline. For a status request, take one snapshot. For review work, focus on unresolved threads. For monitoring, use an available authorized mechanism with a bounded interval."
+      "summary": "Identify the requested mode and deadline. For a status request, take one snapshot. For review work, focus on unresolved threads. For monitoring, use an available authorized mechanism with a bounded interval.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Frame",
+          "anchor": "frame",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Inspect",
+          "anchor": "inspect",
+          "line": 9
+        },
+        {
+          "level": 2,
+          "title": "Act",
+          "anchor": "act",
+          "line": 13
+        },
+        {
+          "level": 2,
+          "title": "Finish",
+          "anchor": "finish",
+          "line": 17
+        }
+      ]
     },
     {
       "id": "skills/ad-deliver/references/cleanup-plan",
       "path": "skills/ad-deliver/references/cleanup-plan.md",
-      "kind": "reference",
+      "kind": "playbook",
       "title": "Plan branch cleanup",
-      "summary": "A deleted remote branch tells you its old name disappeared. It leaves open who owns the local commits and whether a pull request was squash-merged."
+      "summary": "A deleted remote branch tells you its old name disappeared. It leaves open who owns the local commits and whether a pull request was squash-merged.",
+      "headings": []
     },
     {
       "id": "skills/ad-deliver/references/commit-change",
       "path": "skills/ad-deliver/references/commit-change.md",
-      "kind": "reference",
+      "kind": "playbook",
       "title": "Prepare a focused commit",
-      "summary": "First distinguish a request for a proposed message from a request to create a commit. Keep unrelated staged work intact."
+      "summary": "First distinguish a request for a proposed message from a request to create a commit. Keep unrelated staged work intact.",
+      "headings": []
     },
     {
       "id": "skills/ad-deliver/references/opening-a-pr",
       "path": "skills/ad-deliver/references/opening-a-pr.md",
-      "kind": "reference",
+      "kind": "playbook",
       "title": "Prepare a pull request",
-      "summary": "Verify the repository, intended base, current branch and author-owned paths. Inspect the three-dot diff, untracked artifacts and staged content. Exclude generated credentials, local traces and unrelated user work."
+      "summary": "Verify the repository, intended base, current branch and author-owned paths. Inspect the three-dot diff, untracked artifacts and staged content. Exclude generated credentials, local traces and unrelated user work.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Frame",
+          "anchor": "frame",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Inspect",
+          "anchor": "inspect",
+          "line": 9
+        },
+        {
+          "level": 2,
+          "title": "Act",
+          "anchor": "act",
+          "line": 13
+        },
+        {
+          "level": 2,
+          "title": "Finish",
+          "anchor": "finish",
+          "line": 17
+        }
+      ]
     },
     {
       "id": "skills/ad-deliver/references/pr-evidence",
       "path": "skills/ad-deliver/references/pr-evidence.md",
-      "kind": "reference",
+      "kind": "playbook",
       "title": "Build a review packet",
-      "summary": "Choose the target branch and record the head revision. Read the complete branch delta since the merge base. A final cleanup commit can hide behavioral changes from earlier commits."
+      "summary": "Choose the target branch and record the head revision. Read the complete branch delta since the merge base. A final cleanup commit can hide behavioral changes from earlier commits.",
+      "headings": []
     },
     {
       "id": "skills/ad-deliver/references/queue",
       "path": "skills/ad-deliver/references/queue.md",
       "kind": "reference",
       "title": "Inspect readiness offline",
-      "summary": "Use queue_check.py with a snapshot prepared from trusted forge observations. The shorter names below stand for immutable revisions."
+      "summary": "Use queue_check.py with a snapshot prepared from trusted forge observations. The shorter names below stand for immutable revisions.",
+      "headings": []
     },
     {
       "id": "skills/ad-deliver/references/shipping",
       "path": "skills/ad-deliver/references/shipping.md",
-      "kind": "reference",
+      "kind": "playbook",
       "title": "Ship only the verified revision",
-      "summary": "Resolve the explicit targets and authority. Distinguish merging a PR from deploying a release. Require independently reviewed current evidence where policy demands it. Record the head, base and recovery procedure."
+      "summary": "Resolve the explicit targets and authority. Distinguish merging a PR from deploying a release. Require independently reviewed current evidence where policy demands it. Record the head, base and recovery procedure.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Frame",
+          "anchor": "frame",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Inspect",
+          "anchor": "inspect",
+          "line": 9
+        },
+        {
+          "level": 2,
+          "title": "Act",
+          "anchor": "act",
+          "line": 13
+        },
+        {
+          "level": 2,
+          "title": "Finish",
+          "anchor": "finish",
+          "line": 17
+        }
+      ]
     },
     {
       "id": "skills/ad-deliver/references/worktree-cleanup",
       "path": "skills/ad-deliver/references/worktree-cleanup.md",
-      "kind": "reference",
+      "kind": "playbook",
       "title": "Audit worktrees safely",
-      "summary": "Inventory worktrees with git worktree list --porcelain. For each candidate check branch, detached commits, upstream, merge status against the intended base, locks, active users and nested repositories."
+      "summary": "Inventory worktrees with git worktree list --porcelain. For each candidate check branch, detached commits, upstream, merge status against the intended base, locks, active users and nested repositories.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Frame",
+          "anchor": "frame",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Inspect",
+          "anchor": "inspect",
+          "line": 9
+        },
+        {
+          "level": 2,
+          "title": "Act",
+          "anchor": "act",
+          "line": 13
+        },
+        {
+          "level": 2,
+          "title": "Finish",
+          "anchor": "finish",
+          "line": 17
+        }
+      ]
     },
     {
       "id": "skills/ad-docs/SKILL",
       "path": "skills/ad-docs/SKILL.md",
       "kind": "skill",
       "title": "Write documentation someone can check",
-      "summary": "Create or verify a runnable tutorial, task guide, API reference or troubleshooting page. Use for durable documentation with evidence, skip for a quick explanation."
+      "summary": "Create or verify a runnable tutorial, task guide, API reference or troubleshooting page. Use for durable documentation with evidence, skip for a quick explanation.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Verify the page",
+          "anchor": "verify-the-page",
+          "line": 10
+        }
+      ]
     },
     {
       "id": "skills/ad-docs/references/pages",
       "path": "skills/ad-docs/references/pages.md",
       "kind": "reference",
       "title": "Pick the right page",
-      "summary": "Select a tutorial, reference or troubleshooting format and a matching acceptance test."
+      "summary": "Select a tutorial, reference or troubleshooting format and a matching acceptance test.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Example troubleshooting entry",
+          "anchor": "example-troubleshooting-entry",
+          "line": 10
+        }
+      ]
     },
     {
       "id": "skills/ad-eval/SKILL",
       "path": "skills/ad-eval/SKILL.md",
       "kind": "skill",
       "title": "Evaluate",
-      "summary": "Measure performance, run a bounded optimization, compare designs or evaluate two agent procedures using matched cases and independent checks."
+      "summary": "Measure performance, run a bounded optimization, compare designs or evaluate two agent procedures using matched cases and independent checks.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Playbooks",
+          "anchor": "playbooks",
+          "line": 10
+        },
+        {
+          "level": 2,
+          "title": "arena",
+          "anchor": "arena",
+          "line": 18
+        },
+        {
+          "level": 2,
+          "title": "benchmark-checklist",
+          "anchor": "benchmark-checklist",
+          "line": 22
+        },
+        {
+          "level": 2,
+          "title": "Harness comparisons",
+          "anchor": "harness-comparisons",
+          "line": 26
+        }
+      ]
     },
     {
       "id": "skills/ad-eval/references/eval",
       "path": "skills/ad-eval/references/eval.md",
-      "kind": "reference",
+      "kind": "playbook",
       "title": "Evaluate an agent procedure",
       "summary": "Define the changed instruction, task distribution, success predicate, exclusion rule, critical regressions and minimum improvement before generating results. Include a task where the instruction should stay inactive and one where…",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Frame",
+          "anchor": "frame",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Inspect",
+          "anchor": "inspect",
+          "line": 9
+        },
+        {
+          "level": 2,
+          "title": "Act",
+          "anchor": "act",
+          "line": 13
+        },
+        {
+          "level": 2,
+          "title": "Finish",
+          "anchor": "finish",
+          "line": 17
+        }
+      ],
       "keywords": "test skills quality improvement benchmark matched agent trials"
     },
     {
       "id": "skills/ad-eval/references/hillclimb",
       "path": "skills/ad-eval/references/hillclimb.md",
-      "kind": "reference",
+      "kind": "playbook",
       "title": "Optimize against a budget",
-      "summary": "Set the objective, units, target, maximum trials, elapsed budget, correctness constraints and permitted worst-case regressions. Verify the harness detects a known slowdown or deliberately missing work on scratch data."
+      "summary": "Set the objective, units, target, maximum trials, elapsed budget, correctness constraints and permitted worst-case regressions. Verify the harness detects a known slowdown or deliberately missing work on scratch data.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Frame",
+          "anchor": "frame",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Inspect",
+          "anchor": "inspect",
+          "line": 9
+        },
+        {
+          "level": 2,
+          "title": "Act",
+          "anchor": "act",
+          "line": 13
+        },
+        {
+          "level": 2,
+          "title": "Finish",
+          "anchor": "finish",
+          "line": 17
+        }
+      ]
     },
     {
       "id": "skills/ad-eval/references/pairs",
       "path": "skills/ad-eval/references/pairs.md",
       "kind": "reference",
       "title": "Matched evaluation records",
-      "summary": "Give pairs.py a JSON array on stdin. Each key identifies one task, model, environment and repeat. Preserve the original task manifest separately. The helper checks submitted pairs and cannot detect a missing entire row without that…"
+      "summary": "Give pairs.py a JSON array on stdin. Each key identifies one task, model, environment and repeat. Preserve the original task manifest separately. The helper checks submitted pairs and cannot detect a missing entire row without that…",
+      "headings": []
     },
     {
       "id": "skills/ad-eval/references/perf-issue",
       "path": "skills/ad-eval/references/perf-issue.md",
-      "kind": "reference",
+      "kind": "playbook",
       "title": "Diagnose a performance regression",
-      "summary": "Choose the end-to-end metric, unit, workload, correctness check and decision threshold. Record hardware limits, build flags, input cardinality, concurrency, runtime version and cache state."
+      "summary": "Choose the end-to-end metric, unit, workload, correctness check and decision threshold. Record hardware limits, build flags, input cardinality, concurrency, runtime version and cache state.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Frame",
+          "anchor": "frame",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Inspect",
+          "anchor": "inspect",
+          "line": 9
+        },
+        {
+          "level": 2,
+          "title": "Act",
+          "anchor": "act",
+          "line": 13
+        },
+        {
+          "level": 2,
+          "title": "Finish",
+          "anchor": "finish",
+          "line": 17
+        }
+      ]
     },
     {
       "id": "skills/ad-explain/SKILL",
       "path": "skills/ad-explain/SKILL.md",
       "kind": "skill",
       "title": "Explain",
-      "summary": "Teach a system from evidence, clarify terminology, simplify a previous reply, write technical docs or create a change briefing from a defined window."
+      "summary": "Teach a system from evidence, clarify terminology, simplify a previous reply, write technical docs or create a change briefing from a defined window.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "in-your-own-words",
+          "anchor": "in-your-own-words",
+          "line": 10
+        },
+        {
+          "level": 2,
+          "title": "bro",
+          "anchor": "bro",
+          "line": 14
+        },
+        {
+          "level": 2,
+          "title": "teach",
+          "anchor": "teach",
+          "line": 18
+        },
+        {
+          "level": 2,
+          "title": "reframe",
+          "anchor": "reframe",
+          "line": 22
+        },
+        {
+          "level": 2,
+          "title": "ketchup",
+          "anchor": "ketchup",
+          "line": 26
+        },
+        {
+          "level": 2,
+          "title": "ketchup-video",
+          "anchor": "ketchup-video",
+          "line": 30
+        },
+        {
+          "level": 2,
+          "title": "technical-writing",
+          "anchor": "technical-writing",
+          "line": 34
+        },
+        {
+          "level": 2,
+          "title": "unslop",
+          "anchor": "unslop",
+          "line": 38
+        }
+      ]
     },
     {
       "id": "skills/ad-improve/SKILL",
       "path": "skills/ad-improve/SKILL.md",
       "kind": "skill",
       "title": "Improve workflows",
-      "summary": "Create or revise a repo skill, refine a brief, audit comments or agent guidance, or convert recurring corrections into executable checks."
+      "summary": "Create or revise a repo skill, refine a brief, audit comments or agent guidance, or convert recurring corrections into executable checks.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Playbooks",
+          "anchor": "playbooks",
+          "line": 10
+        },
+        {
+          "level": 2,
+          "title": "automate-me",
+          "anchor": "automate-me",
+          "line": 17
+        },
+        {
+          "level": 2,
+          "title": "reflect",
+          "anchor": "reflect",
+          "line": 21
+        },
+        {
+          "level": 2,
+          "title": "correct",
+          "anchor": "correct",
+          "line": 25
+        },
+        {
+          "level": 2,
+          "title": "no-comments",
+          "anchor": "no-comments",
+          "line": 29
+        },
+        {
+          "level": 2,
+          "title": "no-prose",
+          "anchor": "no-prose",
+          "line": 33
+        },
+        {
+          "level": 2,
+          "title": "sharpen",
+          "anchor": "sharpen",
+          "line": 37
+        }
+      ]
     },
     {
       "id": "skills/ad-improve/references/authoring-a-skill",
       "path": "skills/ad-improve/references/authoring-a-skill.md",
-      "kind": "reference",
+      "kind": "playbook",
       "title": "Author a repository skill",
-      "summary": "Start with a repeated high-cost failure and an example request that should stay outside the skill. Inspect nearby skills for overlap. Prefer a small edit if it changes the right decision."
+      "summary": "Start with a repeated high-cost failure and an example request that should stay outside the skill. Inspect nearby skills for overlap. Prefer a small edit if it changes the right decision.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Frame",
+          "anchor": "frame",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Inspect",
+          "anchor": "inspect",
+          "line": 9
+        },
+        {
+          "level": 2,
+          "title": "Act",
+          "anchor": "act",
+          "line": 13
+        },
+        {
+          "level": 2,
+          "title": "Finish",
+          "anchor": "finish",
+          "line": 17
+        }
+      ]
     },
     {
       "id": "skills/ad-improve/references/session-lesson",
       "path": "skills/ad-improve/references/session-lesson.md",
-      "kind": "reference",
+      "kind": "playbook",
       "title": "Preserve a lesson from a run",
       "summary": "Find a point where missing knowledge changed an engineering decision. Keep the smallest observation that would have prevented it. Exclude raw conversations, credentials and one-time local paths.",
+      "headings": [],
       "keywords": "retrospective session lessons capture recurring mistakes"
     },
     {
@@ -629,147 +2969,696 @@
       "path": "skills/ad-investigate/SKILL.md",
       "kind": "skill",
       "title": "Investigate",
-      "summary": "Answer code-path, historical rationale, regression impact, runtime diagnosis or captured trace questions without modifying the product."
+      "summary": "Answer code-path, historical rationale, regression impact, runtime diagnosis or captured trace questions without modifying the product.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Playbooks",
+          "anchor": "playbooks",
+          "line": 10
+        },
+        {
+          "level": 2,
+          "title": "how",
+          "anchor": "how",
+          "line": 18
+        },
+        {
+          "level": 2,
+          "title": "why",
+          "anchor": "why",
+          "line": 22
+        },
+        {
+          "level": 2,
+          "title": "blast-radius",
+          "anchor": "blast-radius",
+          "line": 26
+        }
+      ]
     },
     {
       "id": "skills/ad-investigate/references/investigation",
       "path": "skills/ad-investigate/references/investigation.md",
-      "kind": "reference",
+      "kind": "playbook",
       "title": "Investigate a behavior",
-      "summary": "Start with a question narrow enough to falsify. For duplicate shipments, ask whether the retry enters the handler twice or a single invocation writes twice. Record the relevant build and the initial condition."
+      "summary": "Start with a question narrow enough to falsify. For duplicate shipments, ask whether the retry enters the handler twice or a single invocation writes twice. Record the relevant build and the initial condition.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Frame",
+          "anchor": "frame",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Inspect",
+          "anchor": "inspect",
+          "line": 9
+        },
+        {
+          "level": 2,
+          "title": "Act",
+          "anchor": "act",
+          "line": 13
+        },
+        {
+          "level": 2,
+          "title": "Finish",
+          "anchor": "finish",
+          "line": 17
+        }
+      ]
     },
     {
       "id": "skills/ad-investigate/references/runtime-forensics",
       "path": "skills/ad-investigate/references/runtime-forensics.md",
-      "kind": "reference",
+      "kind": "playbook",
       "title": "Diagnose a running system",
-      "summary": "Identify the authorized environment, revision, process, workload, privacy constraints and maximum sampling overhead. Avoid changing production profiling settings. If no suitable process is available, describe the missing signal."
+      "summary": "Identify the authorized environment, revision, process, workload, privacy constraints and maximum sampling overhead. Avoid changing production profiling settings. If no suitable process is available, describe the missing signal.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Frame",
+          "anchor": "frame",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Inspect",
+          "anchor": "inspect",
+          "line": 9
+        },
+        {
+          "level": 2,
+          "title": "Act",
+          "anchor": "act",
+          "line": 13
+        },
+        {
+          "level": 2,
+          "title": "Finish",
+          "anchor": "finish",
+          "line": 17
+        }
+      ]
     },
     {
       "id": "skills/ad-investigate/references/trace-forensics",
       "path": "skills/ad-investigate/references/trace-forensics.md",
-      "kind": "reference",
+      "kind": "playbook",
       "title": "Read an existing trace",
-      "summary": "Keep the capture immutable. Identify format, time units, sampling interval, build, clock domain and missing spans. Use a compatible local parser. Do not upload private traces or start a replacement recording."
+      "summary": "Keep the capture immutable. Identify format, time units, sampling interval, build, clock domain and missing spans. Use a compatible local parser. Do not upload private traces or start a replacement recording.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Frame",
+          "anchor": "frame",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Inspect",
+          "anchor": "inspect",
+          "line": 9
+        },
+        {
+          "level": 2,
+          "title": "Act",
+          "anchor": "act",
+          "line": 13
+        },
+        {
+          "level": 2,
+          "title": "Finish",
+          "anchor": "finish",
+          "line": 17
+        }
+      ]
     },
     {
       "id": "skills/ad-research/SKILL",
       "path": "skills/ad-research/SKILL.md",
       "kind": "skill",
       "title": "Research a dependency",
-      "summary": "Resolve a version-sensitive engineering question from authoritative sources, verify a small example and decide whether to preserve the finding. Skip for local code tracing alone."
+      "summary": "Resolve a version-sensitive engineering question from authoritative sources, verify a small example and decide whether to preserve the finding. Skip for local code tracing alone.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Check a versioned claim",
+          "anchor": "check-a-versioned-claim",
+          "line": 10
+        }
+      ]
     },
     {
       "id": "skills/ad-research/references/evidence",
       "path": "skills/ad-research/references/evidence.md",
       "kind": "reference",
       "title": "Turn a source into a testable decision",
-      "summary": "Use one record per disputed behavior. A link to a moving homepage is a discovery aid. Pin an edition, tag or commit for any claim that determines implementation."
+      "summary": "Use one record per disputed behavior. A link to a moving homepage is a discovery aid. Pin an edition, tag or commit for any claim that determines implementation.",
+      "headings": []
     },
     {
       "id": "skills/ad-tools/SKILL",
       "path": "skills/ad-tools/SKILL.md",
       "kind": "skill",
       "title": "Select and verify a tool",
-      "summary": "Discover a tool on demand, inspect its input and effect contract, plan a bounded call and verify its response. Use with MCP, a local CLI or a service adapter."
+      "summary": "Discover a tool on demand, inspect its input and effect contract, plan a bounded call and verify its response. Use with MCP, a local CLI or a service adapter.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Inspect the tool contract",
+          "anchor": "inspect-the-tool-contract",
+          "line": 10
+        }
+      ]
     },
     {
       "id": "skills/ad-tools/references/call",
       "path": "skills/ad-tools/references/call.md",
       "kind": "reference",
       "title": "Bound a tool call",
-      "summary": "Write the following worksheet before an unfamiliar or consequential operation."
+      "summary": "Write the following worksheet before an unfamiliar or consequential operation.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Handle each outcome",
+          "anchor": "handle-each-outcome",
+          "line": 14
+        }
+      ]
     },
     {
       "id": "skills/ad-triage/SKILL",
       "path": "skills/ad-triage/SKILL.md",
       "kind": "skill",
       "title": "Triage",
-      "summary": "Adapt issue intake to a project, classify a report, route a confirmed defect to isolated reproduction or design a user-triggered tool integration. Defaults to local analysis."
+      "summary": "Adapt issue intake to a project, classify a report, route a confirmed defect to isolated reproduction or design a user-triggered tool integration. Defaults to local analysis.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "setup-benny",
+          "anchor": "setup-benny",
+          "line": 10
+        },
+        {
+          "level": 2,
+          "title": "triage-issue-reports",
+          "anchor": "triage-issue-reports",
+          "line": 14
+        },
+        {
+          "level": 2,
+          "title": "reproduce-and-fix-issues",
+          "anchor": "reproduce-and-fix-issues",
+          "line": 18
+        },
+        {
+          "level": 2,
+          "title": "make-bot-ui",
+          "anchor": "make-bot-ui",
+          "line": 22
+        }
+      ]
     },
     {
       "id": "skills/ad-triage/references/intake",
       "path": "skills/ad-triage/references/intake.md",
       "kind": "reference",
       "title": "Local issue intake",
-      "summary": "Provide a classification made by an operator or trusted adapter, separately from the report text. The decision helper takes this JSON on stdin."
+      "summary": "Provide a classification made by an operator or trusted adapter, separately from the report text. The decision helper takes this JSON on stdin.",
+      "headings": []
     },
     {
       "id": "skills/ad-triage/references/mcp",
       "path": "skills/ad-triage/references/mcp.md",
       "kind": "reference",
       "title": "Connecting a trusted report adapter",
-      "summary": "This is an integration contract for a team that already operates a tool server. The local scripts make no network requests and do not authenticate users."
+      "summary": "This is an integration contract for a team that already operates a tool server. The local scripts make no network requests and do not authenticate users.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Enforce identity and request scope",
+          "anchor": "enforce-identity-and-request-scope",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Local fallback",
+          "anchor": "local-fallback",
+          "line": 13
+        }
+      ]
     },
     {
       "id": "skills/ad-verify/SKILL",
       "path": "skills/ad-verify/SKILL.md",
       "kind": "skill",
       "title": "Verify",
-      "summary": "Create or refresh project verification skills and feature maps, check bounded properties, review a diff for demonstrable failures or compare a UI against a fixed reference."
+      "summary": "Create or refresh project verification skills and feature maps, check bounded properties, review a diff for demonstrable failures or compare a UI against a fixed reference.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Playbooks",
+          "anchor": "playbooks",
+          "line": 10
+        },
+        {
+          "level": 2,
+          "title": "create-verification-skill",
+          "anchor": "create-verification-skill",
+          "line": 17
+        },
+        {
+          "level": 2,
+          "title": "maintain-verification-skill",
+          "anchor": "maintain-verification-skill",
+          "line": 21
+        },
+        {
+          "level": 2,
+          "title": "create-formal-verification-skill",
+          "anchor": "create-formal-verification-skill",
+          "line": 25
+        },
+        {
+          "level": 2,
+          "title": "maintain-formal-verification-skill",
+          "anchor": "maintain-formal-verification-skill",
+          "line": 29
+        },
+        {
+          "level": 2,
+          "title": "statechart",
+          "anchor": "statechart",
+          "line": 33
+        },
+        {
+          "level": 2,
+          "title": "interrogate",
+          "anchor": "interrogate",
+          "line": 37
+        }
+      ]
     },
     {
       "id": "skills/ad-verify/references/map",
       "path": "skills/ad-verify/references/map.md",
       "kind": "reference",
       "title": "Feature map template",
-      "summary": "For each feature, describe how to get from the user’s words to an observable fact. Record the command’s working directory, test identity and the revision last exercised."
+      "summary": "For each feature, describe how to get from the user’s words to an observable fact. Record the command’s working directory, test identity and the revision last exercised.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Fill out the feature map",
+          "anchor": "fill-out-the-feature-map",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Adapt the check to a service or UI",
+          "anchor": "adapt-the-check-to-a-service-or-ui",
+          "line": 19
+        }
+      ]
     },
     {
       "id": "skills/ad-verify/references/model",
       "path": "skills/ad-verify/references/model.md",
       "kind": "reference",
       "title": "Bounded retry exploration",
-      "summary": "The generator and checker enumerate all sequences of length zero through the chosen depth over three events. A and B belong to west. A can independently appear in east. Within one warehouse an event ID never changes payload. Every case…"
+      "summary": "The generator and checker enumerate all sequences of length zero through the chosen depth over three events. A and B belong to west. A can independently appear in east. Within one warehouse an event ID never changes payload. Every case…",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Generate and check the corpus",
+          "anchor": "generate-and-check-the-corpus",
+          "line": 7
+        },
+        {
+          "level": 2,
+          "title": "Interpret the result",
+          "anchor": "interpret-the-result",
+          "line": 19
+        }
+      ]
     },
     {
       "id": "skills/ad-verify/references/review-diff",
       "path": "skills/ad-verify/references/review-diff.md",
-      "kind": "reference",
+      "kind": "playbook",
       "title": "Review a change against behavior",
-      "summary": "Declare the review range. For a working tree include staged and unstaged changes and relevant new files. For a branch use the merge base and exact head. Record omitted paths."
+      "summary": "Declare the review range. For a working tree include staged and unstaged changes and relevant new files. For a branch use the merge base and exact head. Record omitted paths.",
+      "headings": []
     },
     {
       "id": "skills/ad-verify/references/visual-parity",
       "path": "skills/ad-verify/references/visual-parity.md",
-      "kind": "reference",
+      "kind": "playbook",
       "title": "Check visual equivalence",
-      "summary": "Pin the baseline revision or supplied image, viewport, scale, fonts, locale, fixtures, animation state and theme. Identify important states, such as empty, loading, populated, error and keyboard focus."
+      "summary": "Pin the baseline revision or supplied image, viewport, scale, fonts, locale, fixtures, animation state and theme. Identify important states, such as empty, loading, populated, error and keyboard focus.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Frame",
+          "anchor": "frame",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Inspect",
+          "anchor": "inspect",
+          "line": 9
+        },
+        {
+          "level": 2,
+          "title": "Act",
+          "anchor": "act",
+          "line": 13
+        },
+        {
+          "level": 2,
+          "title": "Finish",
+          "anchor": "finish",
+          "line": 17
+        }
+      ]
     },
     {
       "id": "skills/agentic-dev/SKILL",
       "path": "skills/agentic-dev/SKILL.md",
       "kind": "skill",
       "title": "Agentic Development",
-      "summary": "Coordinate a multi-step engineering task with an explicit outcome, evidence, handoff or stop rule. Also use for help choosing a workflow in this pack."
+      "summary": "Coordinate a multi-step engineering task with an explicit outcome, evidence, handoff or stop rule. Also use for help choosing a workflow in this pack.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Choose a specialist",
+          "anchor": "choose-a-specialist",
+          "line": 12
+        },
+        {
+          "level": 2,
+          "title": "Playbooks",
+          "anchor": "playbooks",
+          "line": 26
+        },
+        {
+          "level": 2,
+          "title": "poteto-mode",
+          "anchor": "poteto-mode",
+          "line": 34
+        },
+        {
+          "level": 2,
+          "title": "poteto-help",
+          "anchor": "poteto-help",
+          "line": 38
+        },
+        {
+          "level": 2,
+          "title": "setup-pstack",
+          "anchor": "setup-pstack",
+          "line": 42
+        },
+        {
+          "level": 2,
+          "title": "figure-it-out",
+          "anchor": "figure-it-out",
+          "line": 46
+        },
+        {
+          "level": 2,
+          "title": "swarm",
+          "anchor": "swarm",
+          "line": 50
+        },
+        {
+          "level": 2,
+          "title": "show-me-your-work",
+          "anchor": "show-me-your-work",
+          "line": 54
+        },
+        {
+          "level": 2,
+          "title": "recall",
+          "anchor": "recall",
+          "line": 58
+        }
+      ]
     },
     {
       "id": "skills/agentic-dev/references/autonomous-run",
       "path": "skills/agentic-dev/references/autonomous-run.md",
-      "kind": "reference",
+      "kind": "playbook",
       "title": "Work to a bounded outcome",
-      "summary": "Translate the goal into a check that can fail. Identify allowed edits, side effects, maximum time or iterations and a stop condition. Preserve the current baseline and pre-existing edits."
+      "summary": "Translate the goal into a check that can fail. Identify allowed edits, side effects, maximum time or iterations and a stop condition. Preserve the current baseline and pre-existing edits.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Frame",
+          "anchor": "frame",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Inspect",
+          "anchor": "inspect",
+          "line": 9
+        },
+        {
+          "level": 2,
+          "title": "Act",
+          "anchor": "act",
+          "line": 13
+        },
+        {
+          "level": 2,
+          "title": "Finish",
+          "anchor": "finish",
+          "line": 17
+        }
+      ]
     },
     {
       "id": "skills/agentic-dev/references/pause-safely",
       "path": "skills/agentic-dev/references/pause-safely.md",
-      "kind": "reference",
+      "kind": "playbook",
       "title": "Pause at a recoverable boundary",
-      "summary": "On a pause request, stop taking new tasks. Safely finish or stop only owned operations. Capture outstanding jobs and uncertain external effects before changing anything else."
+      "summary": "On a pause request, stop taking new tasks. Safely finish or stop only owned operations. Capture outstanding jobs and uncertain external effects before changing anything else.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Frame",
+          "anchor": "frame",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Inspect",
+          "anchor": "inspect",
+          "line": 9
+        },
+        {
+          "level": 2,
+          "title": "Act",
+          "anchor": "act",
+          "line": 13
+        },
+        {
+          "level": 2,
+          "title": "Finish",
+          "anchor": "finish",
+          "line": 17
+        }
+      ]
     },
     {
       "id": "skills/agentic-dev/references/principles",
       "path": "skills/agentic-dev/references/principles.md",
       "kind": "reference",
       "title": "Engineering decisions",
-      "summary": "Adapted from pstack by Lauren Tan (@poteto). Use a matching rule when it changes an implementation or a check."
+      "summary": "Adapted from pstack by Lauren Tan (@poteto). Use a matching rule when it changes an implementation or a check.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "principle-attack-the-premise",
+          "anchor": "principle-attack-the-premise",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "principle-boundary-discipline",
+          "anchor": "principle-boundary-discipline",
+          "line": 9
+        },
+        {
+          "level": 2,
+          "title": "principle-build-the-lever",
+          "anchor": "principle-build-the-lever",
+          "line": 13
+        },
+        {
+          "level": 2,
+          "title": "principle-encode-lessons-in-structure",
+          "anchor": "principle-encode-lessons-in-structure",
+          "line": 17
+        },
+        {
+          "level": 2,
+          "title": "principle-exhaust-the-design-space",
+          "anchor": "principle-exhaust-the-design-space",
+          "line": 21
+        },
+        {
+          "level": 2,
+          "title": "principle-experience-first",
+          "anchor": "principle-experience-first",
+          "line": 25
+        },
+        {
+          "level": 2,
+          "title": "principle-explain-the-number",
+          "anchor": "principle-explain-the-number",
+          "line": 29
+        },
+        {
+          "level": 2,
+          "title": "principle-fix-root-causes",
+          "anchor": "principle-fix-root-causes",
+          "line": 33
+        },
+        {
+          "level": 2,
+          "title": "principle-foundational-thinking",
+          "anchor": "principle-foundational-thinking",
+          "line": 37
+        },
+        {
+          "level": 2,
+          "title": "principle-guard-the-context-window",
+          "anchor": "principle-guard-the-context-window",
+          "line": 41
+        },
+        {
+          "level": 2,
+          "title": "principle-laziness-protocol",
+          "anchor": "principle-laziness-protocol",
+          "line": 45
+        },
+        {
+          "level": 2,
+          "title": "principle-make-operations-idempotent",
+          "anchor": "principle-make-operations-idempotent",
+          "line": 49
+        },
+        {
+          "level": 2,
+          "title": "principle-migrate-callers-then-delete-legacy-apis",
+          "anchor": "principle-migrate-callers-then-delete-legacy-apis",
+          "line": 53
+        },
+        {
+          "level": 2,
+          "title": "principle-minimize-reader-load",
+          "anchor": "principle-minimize-reader-load",
+          "line": 57
+        },
+        {
+          "level": 2,
+          "title": "principle-model-the-domain",
+          "anchor": "principle-model-the-domain",
+          "line": 61
+        },
+        {
+          "level": 2,
+          "title": "principle-never-block-on-the-human",
+          "anchor": "principle-never-block-on-the-human",
+          "line": 65
+        },
+        {
+          "level": 2,
+          "title": "principle-outcome-oriented-execution",
+          "anchor": "principle-outcome-oriented-execution",
+          "line": 69
+        },
+        {
+          "level": 2,
+          "title": "principle-prove-it-works",
+          "anchor": "principle-prove-it-works",
+          "line": 73
+        },
+        {
+          "level": 2,
+          "title": "principle-redesign-from-first-principles",
+          "anchor": "principle-redesign-from-first-principles",
+          "line": 77
+        },
+        {
+          "level": 2,
+          "title": "principle-separate-before-serializing-shared-state",
+          "anchor": "principle-separate-before-serializing-shared-state",
+          "line": 81
+        },
+        {
+          "level": 2,
+          "title": "principle-sequence-verifiable-units",
+          "anchor": "principle-sequence-verifiable-units",
+          "line": 85
+        },
+        {
+          "level": 2,
+          "title": "principle-subtract-before-you-add",
+          "anchor": "principle-subtract-before-you-add",
+          "line": 89
+        },
+        {
+          "level": 2,
+          "title": "principle-test-behavior-not-implementation",
+          "anchor": "principle-test-behavior-not-implementation",
+          "line": 93
+        },
+        {
+          "level": 2,
+          "title": "principle-type-system-discipline",
+          "anchor": "principle-type-system-discipline",
+          "line": 97
+        }
+      ]
     },
     {
       "id": "skills/agentic-dev/references/session-pickup",
       "path": "skills/agentic-dev/references/session-pickup.md",
-      "kind": "reference",
+      "kind": "playbook",
       "title": "Resume a checkpoint",
-      "summary": "Read the supplied handoff or task-scoped conversation. Confirm repository, branch, current revision, dirty paths and the original outcome. Treat claims about external changes as unconfirmed until checked."
+      "summary": "Read the supplied handoff or task-scoped conversation. Confirm repository, branch, current revision, dirty paths and the original outcome. Treat claims about external changes as unconfirmed until checked.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Frame",
+          "anchor": "frame",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Inspect",
+          "anchor": "inspect",
+          "line": 9
+        },
+        {
+          "level": 2,
+          "title": "Act",
+          "anchor": "act",
+          "line": 13
+        },
+        {
+          "level": 2,
+          "title": "Finish",
+          "anchor": "finish",
+          "line": 17
+        }
+      ]
     }
   ]
 }

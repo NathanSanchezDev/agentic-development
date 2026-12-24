@@ -14,7 +14,7 @@ Use when a C# project works in a long-lived Visual Studio installation but fails
 
 Check repository scripts and the last successful build configuration before suggesting a command. Do not print feed credentials, license files or connection strings. Project builds can execute custom targets. Run trusted projects only in the authorized environment.
 
-## A concrete failure
+## Diagnose MSB3644 before changing the target
 
 An agent proposes changing `TargetFrameworkVersion` after MSB3644. First compare the requested version and installed reference assemblies. Check for a mistyped target and ask the build owner whether the approved targeting pack is present. An installed runtime alone cannot establish that its reference assemblies are available. Retargeting may change behavior and deployment requirements.
 

@@ -2,6 +2,8 @@
 
 For each feature, describe how to get from the user’s words to an observable fact. Record the command’s working directory, test identity and the revision last exercised.
 
+## Fill out the feature map
+
 | Field | Example from this repository |
 | --- | --- |
 | Complaint | A shipment consumes inventory twice |
@@ -13,6 +15,8 @@ For each feature, describe how to get from the user’s words to an observable f
 | Candidate | `python3 examples/replay/replay.py scoped` exits 0 |
 | Reset | Each command initializes a new store |
 | Gaps | Persistence, concurrent workers and remote effects |
+
+## Adapt the check to a service or UI
 
 For a real service include a version readback and ownership check before driving it. Use a disposable tenant and sanitized fixture. For a UI record the route and stable accessible control. For a stream record the input partition, sequence and observation deadline. A timeout is a separate observation.
 

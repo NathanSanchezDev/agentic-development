@@ -6,7 +6,7 @@ Use when slow requests, expensive database calls or high-volume background work 
 
 In [his November 2026 engineering write-up](https://blog.sentry.io/performance-wins-traces-coding-agent/), Cooper used an existing performance change to guide an MCP-assisted search for similar hot paths. He describes moving from manually supplying individual spans toward asking broader questions against trace data. Candidates included a source location and example trace. Query changes got separate checks against a read-only mirror. See the [change that skipped unnecessary updates](https://github.com/getsentry/sentry/pull/127329) and Sentry’s [Django performance review skill](https://github.com/getsentry/skills/blob/6bc9c0e69772c3511c424a063e78f396566927dd/skills/django-perf-review/SKILL.md).
 
-## Run a read-only investigation
+## Investigate slow database queries using traces
 
 1. Define the service, release, region, time window and authorized dataset. Record sampling policy and missing spans. Limit results to redacted aggregates plus references the reviewer can open.
 2. Group by normalized operation. Record counts, total observed duration, distribution and error rate. Separate aggregate work from time on the critical path. Overlapping spans cannot simply be added to predict request latency.

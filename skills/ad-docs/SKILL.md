@@ -7,6 +7,8 @@ description: "Create or verify a runnable tutorial, task guide, API reference or
 
 Choose a reader and the action they need to finish. If the user only needs a brief explanation, use [ad-explain](../ad-explain/SKILL.md). For conflicting upstream claims, use [ad-research](../ad-research/SKILL.md).
 
+## Verify the page
+
 1. Identify the starting directory, tested revision, prerequisites, permissions and starting state. Separate setup from the operation that changes data.
 2. Choose one [page shape](references/pages.md). Lead with the observable result. Include runnable inputs, expected output and a likely failure.
 3. Follow the page literally in a fresh scratch area. Record skipped steps. Check paths, sample data, links and the first recovery step. Use synthetic values. Never publish private logs.
