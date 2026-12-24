@@ -42,6 +42,29 @@ class Handbook(unittest.TestCase):
                 self.assertEqual(book.search(phrase, 1)["results"][0]["id"], expected)
         self.assertEqual(book.search("qwertyMissing9999")["results"], [])
 
+    def test_all_pstack_routes(self):
+        audit = load(ROOT / "tools/pstack.py")
+        cases = audit.cases()
+        self.assertEqual(len(cases), 85)
+        self.assertEqual(len(set(c["prompt"] for c in cases.values())), 85)
+        for name, case in cases.items():
+            with self.subTest(name=name):
+                target = case["target"].replace(".md", "")
+                first = book.search("/" + name, 1)["results"][0]
+                self.assertEqual(first["read_id"], target)
+                self.assertTrue(book.read_page(target)["text"].strip())
+        for term, expected in [
+            ("/pstack:swarm", "skills/agentic-dev/SKILL#swarm"),
+            ("pstack workflow audit", "docs/13-pstack-audit"),
+            ("trial contamination", "skills/ad-eval/references/trial-audit"),
+            ("existing fix candidate", "skills/ad-triage/references/intake"),
+            ("stale review blocker", "skills/ad-deliver/references/monitor"),
+        ]:
+            with self.subTest(term=term):
+                hit = book.search(term, 1)["results"][0]
+                self.assertEqual(hit["read_id"] if "#" in expected else hit["id"], expected)
+        self.assertEqual(book.search("/how", kind="playbook")["results"], [])
+
     def test_environment_routing(self):
         for phrase, key in [
             ("limited access internal organizations", "restricted-access"),

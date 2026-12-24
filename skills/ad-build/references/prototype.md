@@ -14,6 +14,12 @@ Build two small alternatives that differ on the contested dimension. For example
 
 Capture comparable outputs, costs, usability or error cases. Check whether a simplification in the mock favors one option. If the choice depends on preference, show both results without inventing an objective winner.
 
+## Build a decision instrument
+
+Write the choice and reversal threshold. For an open visual brief, collect approved examples and identify what varies. Build a switch or driver that feeds every variant the same data, viewport, events and delay schedule. Label variants in captures. Rotate order to expose warm caches. Strip unrelated polish from a timing experiment.
+
+For search, type two queries and make the older response arrive last. Compare time to the first useful result, requests sent and the final displayed query. Disqualify a fast stale result. If two viable interactions differ only in feel, show both and identify the preference still needed. Hand the winning constraint, rejected variant and captures to [feature work](feature.md). Keep scratch dependencies out of the product.
+
 ## Finish
 
 Return the recommendation, evidence, limitations and scratch location. The prototype remains disposable. Production integration requires its own feature checks.

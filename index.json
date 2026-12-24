@@ -55,27 +55,33 @@
         },
         {
           "level": 2,
+          "title": "Workflow audit",
+          "anchor": "workflow-audit",
+          "line": 16
+        },
+        {
+          "level": 2,
           "title": "Updating the comparison",
           "anchor": "updating-the-comparison",
-          "line": 16
+          "line": 20
         },
         {
           "level": 2,
           "title": "Harness engineering",
           "anchor": "harness-engineering",
-          "line": 20
+          "line": 24
         },
         {
           "level": 2,
           "title": "Portable edition",
           "anchor": "portable-edition",
-          "line": 26
+          "line": 30
         },
         {
           "level": 2,
           "title": "Engineering field guides",
           "anchor": "engineering-field-guides",
-          "line": 30
+          "line": 34
         }
       ]
     },
@@ -487,51 +493,57 @@
       "headings": [
         {
           "level": 2,
+          "title": "Explore Lauren Tan’s workflows",
+          "anchor": "explore-lauren-tans-workflows",
+          "line": 7
+        },
+        {
+          "level": 2,
           "title": "Learn from working engineers",
           "anchor": "learn-from-working-engineers",
-          "line": 7
+          "line": 11
         },
         {
           "level": 2,
           "title": "Work within a specific environment",
           "anchor": "work-within-a-specific-environment",
-          "line": 11
+          "line": 15
         },
         {
           "level": 2,
           "title": "Give an agent a search tool",
           "anchor": "give-an-agent-a-search-tool",
-          "line": 17
+          "line": 21
         },
         {
           "level": 2,
           "title": "Start with a bug",
           "anchor": "start-with-a-bug",
-          "line": 29
+          "line": 33
         },
         {
           "level": 2,
           "title": "Pick a learning path",
           "anchor": "pick-a-learning-path",
-          "line": 41
+          "line": 45
         },
         {
           "level": 2,
           "title": "Reading guide",
           "anchor": "reading-guide",
-          "line": 52
+          "line": 56
         },
         {
           "level": 2,
           "title": "Validation",
           "anchor": "validation",
-          "line": 69
+          "line": 74
         },
         {
           "level": 2,
           "title": "Where the ideas came from",
           "anchor": "where-the-ideas-came-from",
-          "line": 79
+          "line": 84
         }
       ]
     },
@@ -1150,6 +1162,112 @@
       "keywords": "Philipp Schmid harness tokens cost compact payload"
     },
     {
+      "id": "docs/13-pstack-audit",
+      "path": "docs/13-pstack-audit.md",
+      "kind": "guide",
+      "title": "Auditing the pstack workflows",
+      "summary": "What does an agent do when a procedure reaches a difficult decision? A complete source map answered where each idea went. This audit asks whether the instructions tell someone how to distinguish a real result from a misleading one.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Scope and method",
+          "anchor": "scope-and-method",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "What changed in practice",
+          "anchor": "what-changed-in-practice",
+          "line": 11
+        },
+        {
+          "level": 2,
+          "title": "Supporting material and limits",
+          "anchor": "supporting-material-and-limits",
+          "line": 18
+        },
+        {
+          "level": 2,
+          "title": "Run a comparison",
+          "anchor": "run-a-comparison",
+          "line": 34
+        },
+        {
+          "level": 2,
+          "title": "Coordination and session context",
+          "anchor": "coordination-and-session-context",
+          "line": 41
+        },
+        {
+          "level": 2,
+          "title": "Investigation and implementation",
+          "anchor": "investigation-and-implementation",
+          "line": 53
+        },
+        {
+          "level": 2,
+          "title": "Verification and evaluation",
+          "anchor": "verification-and-evaluation",
+          "line": 64
+        },
+        {
+          "level": 2,
+          "title": "Communication and documentation",
+          "anchor": "communication-and-documentation",
+          "line": 77
+        },
+        {
+          "level": 2,
+          "title": "Process improvement",
+          "anchor": "process-improvement",
+          "line": 91
+        },
+        {
+          "level": 2,
+          "title": "Benny automations",
+          "anchor": "benny-automations",
+          "line": 102
+        },
+        {
+          "level": 2,
+          "title": "Decisions and boundaries",
+          "anchor": "decisions-and-boundaries",
+          "line": 110
+        },
+        {
+          "level": 2,
+          "title": "Context and domain design",
+          "anchor": "context-and-domain-design",
+          "line": 123
+        },
+        {
+          "level": 2,
+          "title": "Outcomes and verification",
+          "anchor": "outcomes-and-verification",
+          "line": 136
+        },
+        {
+          "level": 2,
+          "title": "Investigation and repairs",
+          "anchor": "investigation-and-repairs",
+          "line": 149
+        },
+        {
+          "level": 2,
+          "title": "Verification and session management",
+          "anchor": "verification-and-session-management",
+          "line": 162
+        },
+        {
+          "level": 2,
+          "title": "Delivery and cleanup",
+          "anchor": "delivery-and-cleanup",
+          "line": 175
+        }
+      ],
+      "keywords": "pstack audit depth decision cases behavior comparison coverage"
+    },
+    {
       "id": "environments/README",
       "path": "environments/README.md",
       "kind": "environment",
@@ -1751,6 +1869,12 @@
           "title": "Refresh the catalog",
           "anchor": "refresh-the-catalog",
           "line": 79
+        },
+        {
+          "level": 2,
+          "title": "Find a pstack procedure by original name",
+          "anchor": "find-a-pstack-procedure-by-original-name",
+          "line": 83
         }
       ],
       "keywords": "install installation setup configure handbook search MCP server stdio index"
@@ -2179,15 +2303,20 @@
           "level": 2,
           "title": "tdd",
           "anchor": "tdd",
-          "line": 26
+          "line": 28
         },
         {
           "level": 2,
           "title": "typescript-best-practices",
           "anchor": "typescript-best-practices",
-          "line": 30
+          "line": 34
         }
-      ]
+      ],
+      "pstack": {
+        "architect": "skills/ad-build/SKILL#architect",
+        "tdd": "skills/ad-build/SKILL#tdd",
+        "typescript-best-practices": "skills/ad-build/SKILL#typescript-best-practices"
+      }
     },
     {
       "id": "skills/ad-build/references/bug-fix",
@@ -2216,11 +2345,20 @@
         },
         {
           "level": 2,
+          "title": "Isolate the first bad transition",
+          "anchor": "isolate-the-first-bad-transition",
+          "line": 17
+        },
+        {
+          "level": 2,
           "title": "Finish",
           "anchor": "finish",
-          "line": 17
+          "line": 23
         }
-      ]
+      ],
+      "pstack": {
+        "bug-fix": "skills/ad-build/references/bug-fix"
+      }
     },
     {
       "id": "skills/ad-build/references/feature",
@@ -2249,11 +2387,20 @@
         },
         {
           "level": 2,
+          "title": "Record four scheduling decisions",
+          "anchor": "record-four-scheduling-decisions",
+          "line": 17
+        },
+        {
+          "level": 2,
           "title": "Finish",
           "anchor": "finish",
-          "line": 17
+          "line": 26
         }
-      ]
+      ],
+      "pstack": {
+        "feature": "skills/ad-build/references/feature"
+      }
     },
     {
       "id": "skills/ad-build/references/go",
@@ -2309,11 +2456,20 @@
         },
         {
           "level": 2,
+          "title": "Make each phase executable",
+          "anchor": "make-each-phase-executable",
+          "line": 17
+        },
+        {
+          "level": 2,
           "title": "Finish",
           "anchor": "finish",
-          "line": 17
+          "line": 29
         }
-      ]
+      ],
+      "pstack": {
+        "multi-phase-plan": "skills/ad-build/references/multi-phase-plan"
+      }
     },
     {
       "id": "skills/ad-build/references/prototype",
@@ -2342,11 +2498,20 @@
         },
         {
           "level": 2,
+          "title": "Build a decision instrument",
+          "anchor": "build-a-decision-instrument",
+          "line": 17
+        },
+        {
+          "level": 2,
           "title": "Finish",
           "anchor": "finish",
-          "line": 17
+          "line": 23
         }
-      ]
+      ],
+      "pstack": {
+        "prototype": "skills/ad-build/references/prototype"
+      }
     },
     {
       "id": "skills/ad-build/references/refactoring",
@@ -2375,11 +2540,20 @@
         },
         {
           "level": 2,
+          "title": "Run two implementations against one contract",
+          "anchor": "run-two-implementations-against-one-contract",
+          "line": 17
+        },
+        {
+          "level": 2,
           "title": "Finish",
           "anchor": "finish",
-          "line": 17
+          "line": 23
         }
-      ]
+      ],
+      "pstack": {
+        "refactoring": "skills/ad-build/references/refactoring"
+      }
     },
     {
       "id": "skills/ad-build/references/repair-loop",
@@ -2440,11 +2614,20 @@
         },
         {
           "level": 2,
+          "title": "Keep ownership distinct from verification",
+          "anchor": "keep-ownership-distinct-from-verification",
+          "line": 17
+        },
+        {
+          "level": 2,
           "title": "Finish",
           "anchor": "finish",
-          "line": 17
+          "line": 25
         }
-      ]
+      ],
+      "pstack": {
+        "autopilot-full": "skills/ad-deliver/references/autopilot-full"
+      }
     },
     {
       "id": "skills/ad-deliver/references/autopilot-stack",
@@ -2473,11 +2656,20 @@
         },
         {
           "level": 2,
+          "title": "Reconcile moved ancestors",
+          "anchor": "reconcile-moved-ancestors",
+          "line": 17
+        },
+        {
+          "level": 2,
           "title": "Finish",
           "anchor": "finish",
-          "line": 17
+          "line": 23
         }
-      ]
+      ],
+      "pstack": {
+        "autopilot-stack": "skills/ad-deliver/references/autopilot-stack"
+      }
     },
     {
       "id": "skills/ad-deliver/references/babysit",
@@ -2506,11 +2698,20 @@
         },
         {
           "level": 2,
+          "title": "Choose the next observation",
+          "anchor": "choose-the-next-observation",
+          "line": 17
+        },
+        {
+          "level": 2,
           "title": "Finish",
           "anchor": "finish",
-          "line": 17
+          "line": 25
         }
-      ]
+      ],
+      "pstack": {
+        "babysit": "skills/ad-deliver/references/babysit"
+      }
     },
     {
       "id": "skills/ad-deliver/references/cleanup-plan",
@@ -2527,6 +2728,28 @@
       "title": "Prepare a focused commit",
       "summary": "First distinguish a request for a proposed message from a request to create a commit. Keep unrelated staged work intact.",
       "headings": []
+    },
+    {
+      "id": "skills/ad-deliver/references/monitor",
+      "path": "skills/ad-deliver/references/monitor.md",
+      "kind": "reference",
+      "title": "Monitor a pull request stack offline",
+      "summary": "Use the monitor for blocker order across an unmerged chain. Use the queue checker for separate PRs or a simple consistency check. Both require trusted observations. Neither watches a live repository.",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Find the first blocker",
+          "anchor": "find-the-first-blocker",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Supply complete observations",
+          "anchor": "supply-complete-observations",
+          "line": 25
+        }
+      ],
+      "keywords": "stale review ci pending priority blocker merge conflict monitor"
     },
     {
       "id": "skills/ad-deliver/references/opening-a-pr",
@@ -2555,11 +2778,20 @@
         },
         {
           "level": 2,
+          "title": "Prepare the reviewer’s first minute",
+          "anchor": "prepare-the-reviewers-first-minute",
+          "line": 17
+        },
+        {
+          "level": 2,
           "title": "Finish",
           "anchor": "finish",
-          "line": 17
+          "line": 23
         }
-      ]
+      ],
+      "pstack": {
+        "opening-a-pr": "skills/ad-deliver/references/opening-a-pr"
+      }
     },
     {
       "id": "skills/ad-deliver/references/pr-evidence",
@@ -2582,7 +2814,7 @@
       "path": "skills/ad-deliver/references/shipping.md",
       "kind": "playbook",
       "title": "Ship only the verified revision",
-      "summary": "Resolve the explicit targets and authority. Distinguish merging a PR from deploying a release. Require independently reviewed current evidence where policy demands it. Record the head, base and recovery procedure.",
+      "summary": "Resolve the explicit targets and authority. Distinguish merging a PR from deploying a release. For this procedure require a current independent verdict and satisfy all additional project rules. Record the head, base and recovery procedure.",
       "headings": [
         {
           "level": 2,
@@ -2604,11 +2836,20 @@
         },
         {
           "level": 2,
+          "title": "Freeze the landing ceiling",
+          "anchor": "freeze-the-landing-ceiling",
+          "line": 17
+        },
+        {
+          "level": 2,
           "title": "Finish",
           "anchor": "finish",
-          "line": 17
+          "line": 23
         }
-      ]
+      ],
+      "pstack": {
+        "shipping": "skills/ad-deliver/references/shipping"
+      }
     },
     {
       "id": "skills/ad-deliver/references/worktree-cleanup",
@@ -2637,11 +2878,20 @@
         },
         {
           "level": 2,
+          "title": "Classify recoverability before estimating savings",
+          "anchor": "classify-recoverability-before-estimating-savings",
+          "line": 17
+        },
+        {
+          "level": 2,
           "title": "Finish",
           "anchor": "finish",
-          "line": 17
+          "line": 23
         }
-      ]
+      ],
+      "pstack": {
+        "worktree-cleanup": "skills/ad-deliver/references/worktree-cleanup"
+      }
     },
     {
       "id": "skills/ad-docs/SKILL",
@@ -2696,15 +2946,19 @@
           "level": 2,
           "title": "benchmark-checklist",
           "anchor": "benchmark-checklist",
-          "line": 22
+          "line": 24
         },
         {
           "level": 2,
           "title": "Harness comparisons",
           "anchor": "harness-comparisons",
-          "line": 26
+          "line": 30
         }
-      ]
+      ],
+      "pstack": {
+        "arena": "skills/ad-eval/SKILL#arena",
+        "benchmark-checklist": "skills/ad-eval/SKILL#benchmark-checklist"
+      }
     },
     {
       "id": "skills/ad-eval/references/eval",
@@ -2733,12 +2987,21 @@
         },
         {
           "level": 2,
+          "title": "Audit what each arm actually saw",
+          "anchor": "audit-what-each-arm-actually-saw",
+          "line": 17
+        },
+        {
+          "level": 2,
           "title": "Finish",
           "anchor": "finish",
-          "line": 17
+          "line": 25
         }
       ],
-      "keywords": "test skills quality improvement benchmark matched agent trials"
+      "keywords": "test skills quality improvement benchmark matched agent trials",
+      "pstack": {
+        "eval": "skills/ad-eval/references/eval"
+      }
     },
     {
       "id": "skills/ad-eval/references/hillclimb",
@@ -2767,11 +3030,20 @@
         },
         {
           "level": 2,
+          "title": "Keep a reproducible sequence of trials",
+          "anchor": "keep-a-reproducible-sequence-of-trials",
+          "line": 17
+        },
+        {
+          "level": 2,
           "title": "Finish",
           "anchor": "finish",
-          "line": 17
+          "line": 23
         }
-      ]
+      ],
+      "pstack": {
+        "hillclimb": "skills/ad-eval/references/hillclimb"
+      }
     },
     {
       "id": "skills/ad-eval/references/pairs",
@@ -2808,11 +3080,42 @@
         },
         {
           "level": 2,
+          "title": "Order experiments by the cost of the mechanism",
+          "anchor": "order-experiments-by-the-cost-of-the-mechanism",
+          "line": 17
+        },
+        {
+          "level": 2,
           "title": "Finish",
           "anchor": "finish",
-          "line": 17
+          "line": 23
         }
-      ]
+      ],
+      "pstack": {
+        "perf-issue": "skills/ad-eval/references/perf-issue"
+      }
+    },
+    {
+      "id": "skills/ad-eval/references/trial-audit",
+      "path": "skills/ad-eval/references/trial-audit.md",
+      "kind": "reference",
+      "title": "Check trial contamination and missing runs",
+      "summary": "A better score can come from seeing an answer key. Reconcile every assigned pair before looking at the clean subset. Use the audit script for an explicitly assigned treatment. Use the paired scorer for simple outcomes or a different…",
+      "headings": [
+        {
+          "level": 2,
+          "title": "Keep a leaked win in the denominator",
+          "anchor": "keep-a-leaked-win-in-the-denominator",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "title": "Grade exposure and outcomes separately",
+          "anchor": "grade-exposure-and-outcomes-separately",
+          "line": 25
+        }
+      ],
+      "keywords": "leaked answer key evaluation contamination trial dropout"
     },
     {
       "id": "skills/ad-explain/SKILL",
@@ -2831,45 +3134,55 @@
           "level": 2,
           "title": "bro",
           "anchor": "bro",
-          "line": 14
+          "line": 16
         },
         {
           "level": 2,
           "title": "teach",
           "anchor": "teach",
-          "line": 18
+          "line": 22
         },
         {
           "level": 2,
           "title": "reframe",
           "anchor": "reframe",
-          "line": 22
+          "line": 28
         },
         {
           "level": 2,
           "title": "ketchup",
           "anchor": "ketchup",
-          "line": 26
+          "line": 34
         },
         {
           "level": 2,
           "title": "ketchup-video",
           "anchor": "ketchup-video",
-          "line": 30
+          "line": 40
         },
         {
           "level": 2,
           "title": "technical-writing",
           "anchor": "technical-writing",
-          "line": 34
+          "line": 46
         },
         {
           "level": 2,
           "title": "unslop",
           "anchor": "unslop",
-          "line": 38
+          "line": 52
         }
-      ]
+      ],
+      "pstack": {
+        "in-your-own-words": "skills/ad-explain/SKILL#in-your-own-words",
+        "bro": "skills/ad-explain/SKILL#bro",
+        "teach": "skills/ad-explain/SKILL#teach",
+        "reframe": "skills/ad-explain/SKILL#reframe",
+        "ketchup": "skills/ad-explain/SKILL#ketchup",
+        "ketchup-video": "skills/ad-explain/SKILL#ketchup-video",
+        "technical-writing": "skills/ad-explain/SKILL#technical-writing",
+        "unslop": "skills/ad-explain/SKILL#unslop"
+      }
     },
     {
       "id": "skills/ad-improve/SKILL",
@@ -2894,33 +3207,41 @@
           "level": 2,
           "title": "reflect",
           "anchor": "reflect",
-          "line": 21
+          "line": 23
         },
         {
           "level": 2,
           "title": "correct",
           "anchor": "correct",
-          "line": 25
+          "line": 29
         },
         {
           "level": 2,
           "title": "no-comments",
           "anchor": "no-comments",
-          "line": 29
+          "line": 35
         },
         {
           "level": 2,
           "title": "no-prose",
           "anchor": "no-prose",
-          "line": 33
+          "line": 41
         },
         {
           "level": 2,
           "title": "sharpen",
           "anchor": "sharpen",
-          "line": 37
+          "line": 47
         }
-      ]
+      ],
+      "pstack": {
+        "automate-me": "skills/ad-improve/SKILL#automate-me",
+        "reflect": "skills/ad-improve/SKILL#reflect",
+        "correct": "skills/ad-improve/SKILL#correct",
+        "no-comments": "skills/ad-improve/SKILL#no-comments",
+        "no-prose": "skills/ad-improve/SKILL#no-prose",
+        "sharpen": "skills/ad-improve/SKILL#sharpen"
+      }
     },
     {
       "id": "skills/ad-improve/references/authoring-a-skill",
@@ -2949,11 +3270,20 @@
         },
         {
           "level": 2,
+          "title": "Verify discovery separately from execution",
+          "anchor": "verify-discovery-separately-from-execution",
+          "line": 17
+        },
+        {
+          "level": 2,
           "title": "Finish",
           "anchor": "finish",
-          "line": 17
+          "line": 23
         }
-      ]
+      ],
+      "pstack": {
+        "authoring-a-skill": "skills/ad-improve/references/authoring-a-skill"
+      }
     },
     {
       "id": "skills/ad-improve/references/session-lesson",
@@ -2987,15 +3317,20 @@
           "level": 2,
           "title": "why",
           "anchor": "why",
-          "line": 22
+          "line": 24
         },
         {
           "level": 2,
           "title": "blast-radius",
           "anchor": "blast-radius",
-          "line": 26
+          "line": 30
         }
-      ]
+      ],
+      "pstack": {
+        "how": "skills/ad-investigate/SKILL#how",
+        "why": "skills/ad-investigate/SKILL#why",
+        "blast-radius": "skills/ad-investigate/SKILL#blast-radius"
+      }
     },
     {
       "id": "skills/ad-investigate/references/investigation",
@@ -3024,11 +3359,20 @@
         },
         {
           "level": 2,
+          "title": "Choose the form of the answer",
+          "anchor": "choose-the-form-of-the-answer",
+          "line": 17
+        },
+        {
+          "level": 2,
           "title": "Finish",
           "anchor": "finish",
-          "line": 17
+          "line": 23
         }
-      ]
+      ],
+      "pstack": {
+        "investigation": "skills/ad-investigate/references/investigation"
+      }
     },
     {
       "id": "skills/ad-investigate/references/runtime-forensics",
@@ -3057,11 +3401,20 @@
         },
         {
           "level": 2,
+          "title": "Separate allocation from retention",
+          "anchor": "separate-allocation-from-retention",
+          "line": 17
+        },
+        {
+          "level": 2,
           "title": "Finish",
           "anchor": "finish",
-          "line": 17
+          "line": 23
         }
-      ]
+      ],
+      "pstack": {
+        "runtime-forensics": "skills/ad-investigate/references/runtime-forensics"
+      }
     },
     {
       "id": "skills/ad-investigate/references/trace-forensics",
@@ -3090,11 +3443,20 @@
         },
         {
           "level": 2,
+          "title": "Reduce a fixed capture",
+          "anchor": "reduce-a-fixed-capture",
+          "line": 17
+        },
+        {
+          "level": 2,
           "title": "Finish",
           "anchor": "finish",
-          "line": 17
+          "line": 23
         }
-      ]
+      ],
+      "pstack": {
+        "trace-forensics": "skills/ad-investigate/references/trace-forensics"
+      }
     },
     {
       "id": "skills/ad-research/SKILL",
@@ -3166,21 +3528,27 @@
           "level": 2,
           "title": "triage-issue-reports",
           "anchor": "triage-issue-reports",
-          "line": 14
+          "line": 16
         },
         {
           "level": 2,
           "title": "reproduce-and-fix-issues",
           "anchor": "reproduce-and-fix-issues",
-          "line": 18
+          "line": 22
         },
         {
           "level": 2,
           "title": "make-bot-ui",
           "anchor": "make-bot-ui",
-          "line": 22
+          "line": 28
         }
-      ]
+      ],
+      "pstack": {
+        "make-bot-ui": "skills/ad-triage/SKILL#make-bot-ui",
+        "setup-benny": "skills/ad-triage/SKILL#setup-benny",
+        "triage-issue-reports": "skills/ad-triage/SKILL#triage-issue-reports",
+        "reproduce-and-fix-issues": "skills/ad-triage/SKILL#reproduce-and-fix-issues"
+      }
     },
     {
       "id": "skills/ad-triage/references/intake",
@@ -3188,7 +3556,15 @@
       "kind": "reference",
       "title": "Local issue intake",
       "summary": "Provide a classification made by an operator or trusted adapter, separately from the report text. The decision helper takes this JSON on stdin.",
-      "headings": []
+      "headings": [
+        {
+          "level": 2,
+          "title": "Check an existing fix",
+          "anchor": "check-an-existing-fix",
+          "line": 19
+        }
+      ],
+      "keywords": "Benny existing fix candidate patch issue intake replay"
     },
     {
       "id": "skills/ad-triage/references/mcp",
@@ -3234,33 +3610,41 @@
           "level": 2,
           "title": "maintain-verification-skill",
           "anchor": "maintain-verification-skill",
-          "line": 21
+          "line": 23
         },
         {
           "level": 2,
           "title": "create-formal-verification-skill",
           "anchor": "create-formal-verification-skill",
-          "line": 25
+          "line": 29
         },
         {
           "level": 2,
           "title": "maintain-formal-verification-skill",
           "anchor": "maintain-formal-verification-skill",
-          "line": 29
+          "line": 35
         },
         {
           "level": 2,
           "title": "statechart",
           "anchor": "statechart",
-          "line": 33
+          "line": 41
         },
         {
           "level": 2,
           "title": "interrogate",
           "anchor": "interrogate",
-          "line": 37
+          "line": 47
         }
-      ]
+      ],
+      "pstack": {
+        "create-verification-skill": "skills/ad-verify/SKILL#create-verification-skill",
+        "maintain-verification-skill": "skills/ad-verify/SKILL#maintain-verification-skill",
+        "create-formal-verification-skill": "skills/ad-verify/SKILL#create-formal-verification-skill",
+        "maintain-formal-verification-skill": "skills/ad-verify/SKILL#maintain-formal-verification-skill",
+        "statechart": "skills/ad-verify/SKILL#statechart",
+        "interrogate": "skills/ad-verify/SKILL#interrogate"
+      }
     },
     {
       "id": "skills/ad-verify/references/map",
@@ -3280,6 +3664,12 @@
           "title": "Adapt the check to a service or UI",
           "anchor": "adapt-the-check-to-a-service-or-ui",
           "line": 19
+        },
+        {
+          "level": 2,
+          "title": "Check the driver before trusting the map",
+          "anchor": "check-the-driver-before-trusting-the-map",
+          "line": 25
         }
       ]
     },
@@ -3301,6 +3691,12 @@
           "title": "Interpret the result",
           "anchor": "interpret-the-result",
           "line": 19
+        },
+        {
+          "level": 2,
+          "title": "Read a failing prefix",
+          "anchor": "read-a-failing-prefix",
+          "line": 26
         }
       ]
     },
@@ -3339,11 +3735,20 @@
         },
         {
           "level": 2,
+          "title": "Distinguish a changed component from a noisy capture",
+          "anchor": "distinguish-a-changed-component-from-a-noisy-capture",
+          "line": 17
+        },
+        {
+          "level": 2,
           "title": "Finish",
           "anchor": "finish",
-          "line": 17
+          "line": 23
         }
-      ]
+      ],
+      "pstack": {
+        "visual-parity": "skills/ad-verify/references/visual-parity"
+      }
     },
     {
       "id": "skills/agentic-dev/SKILL",
@@ -3374,39 +3779,48 @@
           "level": 2,
           "title": "poteto-help",
           "anchor": "poteto-help",
-          "line": 38
+          "line": 40
         },
         {
           "level": 2,
           "title": "setup-pstack",
           "anchor": "setup-pstack",
-          "line": 42
+          "line": 46
         },
         {
           "level": 2,
           "title": "figure-it-out",
           "anchor": "figure-it-out",
-          "line": 46
+          "line": 52
         },
         {
           "level": 2,
           "title": "swarm",
           "anchor": "swarm",
-          "line": 50
+          "line": 58
         },
         {
           "level": 2,
           "title": "show-me-your-work",
           "anchor": "show-me-your-work",
-          "line": 54
+          "line": 64
         },
         {
           "level": 2,
           "title": "recall",
           "anchor": "recall",
-          "line": 58
+          "line": 78
         }
-      ]
+      ],
+      "pstack": {
+        "poteto-mode": "skills/agentic-dev/SKILL#poteto-mode",
+        "poteto-help": "skills/agentic-dev/SKILL#poteto-help",
+        "setup-pstack": "skills/agentic-dev/SKILL#setup-pstack",
+        "figure-it-out": "skills/agentic-dev/SKILL#figure-it-out",
+        "swarm": "skills/agentic-dev/SKILL#swarm",
+        "show-me-your-work": "skills/agentic-dev/SKILL#show-me-your-work",
+        "recall": "skills/agentic-dev/SKILL#recall"
+      }
     },
     {
       "id": "skills/agentic-dev/references/autonomous-run",
@@ -3435,11 +3849,20 @@
         },
         {
           "level": 2,
+          "title": "Choose a wake condition",
+          "anchor": "choose-a-wake-condition",
+          "line": 17
+        },
+        {
+          "level": 2,
           "title": "Finish",
           "anchor": "finish",
-          "line": 17
+          "line": 23
         }
-      ]
+      ],
+      "pstack": {
+        "autonomous-run": "skills/agentic-dev/references/autonomous-run"
+      }
     },
     {
       "id": "skills/agentic-dev/references/pause-safely",
@@ -3468,11 +3891,20 @@
         },
         {
           "level": 2,
+          "title": "Prove the checkpoint survives a cold start",
+          "anchor": "prove-the-checkpoint-survives-a-cold-start",
+          "line": 17
+        },
+        {
+          "level": 2,
           "title": "Finish",
           "anchor": "finish",
-          "line": 17
+          "line": 23
         }
-      ]
+      ],
+      "pstack": {
+        "pause-safely": "skills/agentic-dev/references/pause-safely"
+      }
     },
     {
       "id": "skills/agentic-dev/references/principles",
@@ -3491,141 +3923,167 @@
           "level": 2,
           "title": "principle-boundary-discipline",
           "anchor": "principle-boundary-discipline",
-          "line": 9
+          "line": 11
         },
         {
           "level": 2,
           "title": "principle-build-the-lever",
           "anchor": "principle-build-the-lever",
-          "line": 13
+          "line": 17
         },
         {
           "level": 2,
           "title": "principle-encode-lessons-in-structure",
           "anchor": "principle-encode-lessons-in-structure",
-          "line": 17
+          "line": 23
         },
         {
           "level": 2,
           "title": "principle-exhaust-the-design-space",
           "anchor": "principle-exhaust-the-design-space",
-          "line": 21
+          "line": 29
         },
         {
           "level": 2,
           "title": "principle-experience-first",
           "anchor": "principle-experience-first",
-          "line": 25
+          "line": 35
         },
         {
           "level": 2,
           "title": "principle-explain-the-number",
           "anchor": "principle-explain-the-number",
-          "line": 29
+          "line": 41
         },
         {
           "level": 2,
           "title": "principle-fix-root-causes",
           "anchor": "principle-fix-root-causes",
-          "line": 33
+          "line": 47
         },
         {
           "level": 2,
           "title": "principle-foundational-thinking",
           "anchor": "principle-foundational-thinking",
-          "line": 37
+          "line": 53
         },
         {
           "level": 2,
           "title": "principle-guard-the-context-window",
           "anchor": "principle-guard-the-context-window",
-          "line": 41
+          "line": 59
         },
         {
           "level": 2,
           "title": "principle-laziness-protocol",
           "anchor": "principle-laziness-protocol",
-          "line": 45
+          "line": 65
         },
         {
           "level": 2,
           "title": "principle-make-operations-idempotent",
           "anchor": "principle-make-operations-idempotent",
-          "line": 49
+          "line": 71
         },
         {
           "level": 2,
           "title": "principle-migrate-callers-then-delete-legacy-apis",
           "anchor": "principle-migrate-callers-then-delete-legacy-apis",
-          "line": 53
+          "line": 77
         },
         {
           "level": 2,
           "title": "principle-minimize-reader-load",
           "anchor": "principle-minimize-reader-load",
-          "line": 57
+          "line": 83
         },
         {
           "level": 2,
           "title": "principle-model-the-domain",
           "anchor": "principle-model-the-domain",
-          "line": 61
+          "line": 89
         },
         {
           "level": 2,
           "title": "principle-never-block-on-the-human",
           "anchor": "principle-never-block-on-the-human",
-          "line": 65
+          "line": 95
         },
         {
           "level": 2,
           "title": "principle-outcome-oriented-execution",
           "anchor": "principle-outcome-oriented-execution",
-          "line": 69
+          "line": 101
         },
         {
           "level": 2,
           "title": "principle-prove-it-works",
           "anchor": "principle-prove-it-works",
-          "line": 73
+          "line": 107
         },
         {
           "level": 2,
           "title": "principle-redesign-from-first-principles",
           "anchor": "principle-redesign-from-first-principles",
-          "line": 77
+          "line": 113
         },
         {
           "level": 2,
           "title": "principle-separate-before-serializing-shared-state",
           "anchor": "principle-separate-before-serializing-shared-state",
-          "line": 81
+          "line": 119
         },
         {
           "level": 2,
           "title": "principle-sequence-verifiable-units",
           "anchor": "principle-sequence-verifiable-units",
-          "line": 85
+          "line": 125
         },
         {
           "level": 2,
           "title": "principle-subtract-before-you-add",
           "anchor": "principle-subtract-before-you-add",
-          "line": 89
+          "line": 131
         },
         {
           "level": 2,
           "title": "principle-test-behavior-not-implementation",
           "anchor": "principle-test-behavior-not-implementation",
-          "line": 93
+          "line": 137
         },
         {
           "level": 2,
           "title": "principle-type-system-discipline",
           "anchor": "principle-type-system-discipline",
-          "line": 97
+          "line": 143
         }
-      ]
+      ],
+      "pstack": {
+        "principle-attack-the-premise": "skills/agentic-dev/references/principles#principle-attack-the-premise",
+        "principle-boundary-discipline": "skills/agentic-dev/references/principles#principle-boundary-discipline",
+        "principle-build-the-lever": "skills/agentic-dev/references/principles#principle-build-the-lever",
+        "principle-encode-lessons-in-structure": "skills/agentic-dev/references/principles#principle-encode-lessons-in-structure",
+        "principle-exhaust-the-design-space": "skills/agentic-dev/references/principles#principle-exhaust-the-design-space",
+        "principle-experience-first": "skills/agentic-dev/references/principles#principle-experience-first",
+        "principle-explain-the-number": "skills/agentic-dev/references/principles#principle-explain-the-number",
+        "principle-fix-root-causes": "skills/agentic-dev/references/principles#principle-fix-root-causes",
+        "principle-foundational-thinking": "skills/agentic-dev/references/principles#principle-foundational-thinking",
+        "principle-guard-the-context-window": "skills/agentic-dev/references/principles#principle-guard-the-context-window",
+        "principle-laziness-protocol": "skills/agentic-dev/references/principles#principle-laziness-protocol",
+        "principle-make-operations-idempotent": "skills/agentic-dev/references/principles#principle-make-operations-idempotent",
+        "principle-migrate-callers-then-delete-legacy-apis": "skills/agentic-dev/references/principles#principle-migrate-callers-then-delete-legacy-apis",
+        "principle-minimize-reader-load": "skills/agentic-dev/references/principles#principle-minimize-reader-load",
+        "principle-model-the-domain": "skills/agentic-dev/references/principles#principle-model-the-domain",
+        "principle-never-block-on-the-human": "skills/agentic-dev/references/principles#principle-never-block-on-the-human",
+        "principle-outcome-oriented-execution": "skills/agentic-dev/references/principles#principle-outcome-oriented-execution",
+        "principle-prove-it-works": "skills/agentic-dev/references/principles#principle-prove-it-works",
+        "principle-redesign-from-first-principles": "skills/agentic-dev/references/principles#principle-redesign-from-first-principles",
+        "principle-separate-before-serializing-shared-state": "skills/agentic-dev/references/principles#principle-separate-before-serializing-shared-state",
+        "principle-sequence-verifiable-units": "skills/agentic-dev/references/principles#principle-sequence-verifiable-units",
+        "principle-subtract-before-you-add": "skills/agentic-dev/references/principles#principle-subtract-before-you-add",
+        "principle-test-behavior-not-implementation": "skills/agentic-dev/references/principles#principle-test-behavior-not-implementation",
+        "principle-type-system-discipline": "skills/agentic-dev/references/principles#principle-type-system-discipline"
+      }
     },
     {
       "id": "skills/agentic-dev/references/session-pickup",
@@ -3654,11 +4112,20 @@
         },
         {
           "level": 2,
+          "title": "Reconstruct a small ledger",
+          "anchor": "reconstruct-a-small-ledger",
+          "line": 17
+        },
+        {
+          "level": 2,
           "title": "Finish",
           "anchor": "finish",
-          "line": 17
+          "line": 23
         }
-      ]
+      ],
+      "pstack": {
+        "session-pickup": "skills/agentic-dev/references/session-pickup"
+      }
     }
   ]
 }

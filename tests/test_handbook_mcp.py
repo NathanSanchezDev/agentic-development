@@ -37,6 +37,8 @@ class HandbookMCP(unittest.TestCase):
                     self.assertTrue(all(t.annotations.readOnlyHint for t in tools))
                     term = "slow database queries"
                     for tool, payload, args in [
+                        ("search_handbook", {"query": "/pstack:swarm", "limit": 1},
+                         ["search", "/pstack:swarm", "--limit", "1"]),
                         ("search_handbook", {"query": term, "limit": 3}, ["search", term, "--limit", "3"]),
                         ("read_handbook", {"doc_id": "practices/traces"}, ["read", "practices/traces"]),
                         ("search_handbook", {"query": "MCP", "kind": "glossary"},

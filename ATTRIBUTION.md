@@ -13,6 +13,10 @@ This is an independent adaptation maintained in Nathan Sanchez’s agentic-devel
 - The procedures favor the current runtime and project checks. Fixed model names, private application controls, implicit cloud scheduling and blanket comment removal are omitted. The local tools evaluate supplied data without contacting GitHub, Slack or model providers.
 - The shipment example, executable checks, review scenarios and setup instructions are specific to this adaptation. They use synthetic cases.
 
+## Workflow audit
+
+The [decision audit](docs/13-pstack-audit.md) includes the supporting worker, comment reviewer, monitor, issue intake and statechart contracts. Lauren Tan’s pstack informs the expanded instructions and offline checks. The new Python scripts implement local decisions using supplied observations. The audit identifies differences in host responsibilities and evidence requirements.
+
 ## Updating the comparison
 
 Resolve a new immutable cursor/plugins revision. Compare the path inventory under `pstack/skills` and `pstack/automations/benny/skills` for SKILL.md files and `pstack/skills/poteto-mode/playbooks` for Markdown files. Read changed procedures and their dependencies. Review licensing, revise the local decisions and [map](docs/10-upstream-map.md), and rerun the [validation commands](README.md#validation). Avoid updating the revision alone.

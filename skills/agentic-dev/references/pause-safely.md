@@ -14,6 +14,12 @@ Record repository, branch, base, current revision, working tree differences and 
 
 Record the last successful command and observed result, the next failing check, limits, decisions still required and how to resume. Use an approved local checkpoint or return it in the chat. Exclude secrets.
 
+## Prove the checkpoint survives a cold start
+
+Pass a stop to each owned worker and record acknowledgments, active leases and jobs you could not cancel. Block a replacement writer while another can still publish. If an external operation timed out, save the non-secret request identifier, destination and status lookup. Never resend to make the checkpoint look complete.
+
+Write objective, authority, base and head, changed paths by owner, recoverable patch location if approved, tests run, known failures, open effects, remaining budget and first read-only command. Reopen the checkpoint from a clean working directory. Can a new operator locate the same branch and fixture without conversational context? If edits exist only on a temporary machine, flag loss risk before stopping.
+
 ## Finish
 
 Confirm the paths exist. State what still runs and which actions have an unknown result. Do not confuse pausing with completion.

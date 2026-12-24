@@ -6,6 +6,7 @@ import sys
 import subprocess
 
 from handbook import outline
+from pstack import cases
 
 ROOT = Path(__file__).resolve().parents[1]
 PACK = ROOT / "skills"
@@ -66,6 +67,7 @@ def check():
             if slug:
                 require(slug in {h["anchor"] for h in outline(read(dest))}, url)
             count += 1
+    cases()
     mapping = read(ROOT / "docs/10-upstream-map.md")
     links = re.findall(r"\| \[([^\]]+)\]\(https://github.com/cursor/plugins/blob/([0-9a-f]{40})/pstack/([^)]*)\)", mapping)
     require(len({sha for _, sha, _ in links}) == 1, "expected one upstream revision")

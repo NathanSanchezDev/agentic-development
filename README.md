@@ -4,6 +4,10 @@ A practical handbook for building and evaluating software with AI agents. **12 p
 
 [Topic index](INDEX.md) · [Glossary](GLOSSARY.md) · [Skills](skills/README.md) · [Playbooks](playbooks/README.md) · [Environments](environments/README.md) · [Agent search](integrations/handbook-search.md) · [Credits](attributions/README.md)
 
+## Explore Lauren Tan’s workflows
+
+The [pstack audit](docs/13-pstack-audit.md) pairs each of 85 source entries with a decision, practice request and grading criterion. Try [handling a stale PR](skills/ad-deliver/references/monitor.md), [detecting a leaked answer](skills/ad-eval/references/trial-audit.md) or [checking an existing fix](skills/ad-triage/references/intake.md#check-an-existing-fix). Search by the original name with `python3 tools/handbook.py search "/poteto-mode" --limit 1`.
+
 ## Learn from working engineers
 
 [Eight field guides](practices/README.md) trace how engineers changed their workflows and give you a local exercise for each. Start with [Mitchell Hashimoto on repeated mistakes](practices/feedback.md), [Matt Pocock on domain language](practices/domain.md) or [Scott Cooper on investigating slow queries](practices/traces.md). Use the [trial record](evaluations/improvement.md) to decide whether a practice helps your project.
@@ -65,6 +69,7 @@ Look for `A, B, A` in the first failure. The west warehouse should have seven un
 | 10 · [pstack adaptation map](docs/10-upstream-map.md) | Where did each upstream definition go? |
 | 11 · [Behavior trials](docs/11-behavior-trials.md) | How can I assess an agent session? |
 | 12 · [Harness engineering](docs/12-harness-engineering.md) | How much does an agent need to read to diagnose a bug? |
+| 13 · [pstack workflow audit](docs/13-pstack-audit.md) | What should an agent do at each difficult decision? |
 
 ## Validation
 

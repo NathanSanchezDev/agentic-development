@@ -79,3 +79,9 @@ Use the [trial template](../evaluations/improvement.md) when authorized to test 
 ## Refresh the catalog
 
 From the root of a Git checkout, stage new handbook pages, then run `python3 tools/handbook.py build`. The builder reads tracked Markdown paths in approved locations and the current file contents. Inspect the diff and commit both generated files, `INDEX.md` and `index.json`, with the documents. Run `python3 tools/handbook.py build --check` to detect drift in titles, summaries, keywords, headings, line positions or paths. Body text is searched directly at query time.
+
+## Find a pstack procedure by original name
+
+Search for `/poteto-mode`, `/pstack:swarm` or `bug-fix`. Both the CLI and MCP return the local procedure first. These names are lookup keys only. No command executes. For a playbook, read the full page. For a skill or principle, read the selected section and its prerequisites. A mismatched kind filter still excludes the result. The optional `pstack` field in each relevant catalog record maps exact names to read IDs.
+
+For example, `python3 tools/handbook.py search "/pstack:swarm" --limit 1` points to `skills/agentic-dev/SKILL#swarm`. See the [source comparison](../docs/13-pstack-audit.md) for challenge cases. Keep that comparison out of blind trial workspaces.

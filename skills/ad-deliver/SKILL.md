@@ -5,7 +5,7 @@ description: "Prepare a PR, audit CI or review threads, assess a queue or stack,
 
 # Deliver
 
-A status check, a draft, publication, merge and deployment are distinct requests. Inspect live branch protection, not just local summaries. Use [the queue checker](scripts/queue_check.py) with [the queue contract](references/queue.md) for an offline readiness calculation. It has no forge credentials or write operations.
+A status check, a draft, publication, merge and deployment are distinct requests. Inspect live branch protection, not just local summaries. Use [the queue checker](scripts/queue_check.py) with [the queue contract](references/queue.md) for an offline readiness calculation. For conflicts, threads and check priority use the [snapshot monitor](references/monitor.md). Both tools are read-only.
 
 ## Playbooks
 

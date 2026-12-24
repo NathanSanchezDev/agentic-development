@@ -15,6 +15,10 @@ PAGES = {"GLOSSARY.md", "AGENTS.md", "README.md", "ATTRIBUTION.md"}
 PAGE_SIZE = 3600
 # Curated terms bridge the symptom a reader names and the practice that addresses it.
 ALIASES = {
+    "docs/13-pstack-audit": "pstack audit depth decision cases behavior comparison coverage",
+    "skills/ad-deliver/references/monitor": "stale review ci pending priority blocker merge conflict monitor",
+    "skills/ad-eval/references/trial-audit": "leaked answer key evaluation contamination trial dropout",
+    "skills/ad-triage/references/intake": "Benny existing fix candidate patch issue intake replay",
     "environments/README": "modular legacy AI development environment niches restricted organization engineering",
     "environments/restricted-access": "restricted internal organization enterprise limited access no installs offline air gap airgapped locked down workstation self hosted local restricted source approval policies",
     "environments/framework-build": "classic legacy dotnet framework MSBuild MSB3644 reference assemblies targeting pack private NuGet offline restore packages.config Visual Studio",
@@ -150,6 +154,12 @@ def build():
     paths = subprocess.check_output(["git", "ls-files", "-z", "--", "*.md"], cwd=ROOT)
     playbooks = set(re.findall(r"^\| \[[^\]]+\]\(\.\./(skills/[^)]+\.md)\)",
                                document("playbooks/README.md"), re.M))
+    routes = {}
+    for name, path, fragment in re.findall(
+            r"^\| \[([^\]]+)\]\(https://github.com/cursor/plugins/blob/[^)]+\).*"
+            r"\]\(\.\./(skills/[^)]+?\.md)(#[^)]+)?\) \|$",
+            document("docs/10-upstream-map.md"), re.M):
+        routes.setdefault(path, {})[name] = path[:-3] + fragment
     records = []
     for path in sorted(paths.decode().split("\0")):
         if path not in PAGES and path.partition("/")[0] not in SECTIONS:
@@ -184,6 +194,8 @@ def build():
                     headings=headers[1:])
         if key in ALIASES:
             item["keywords"] = ALIASES[key]
+        if path in routes:
+            item["pstack"] = routes[path]
         records.append(item)
     if ALIASES.keys() - {r["id"] for r in records}:
         raise ValueError("search aliases reference a missing page")
@@ -220,11 +232,16 @@ def _passages(path, modified, size):
 
 
 def search(query, limit=5, kind=None):
-    if not isinstance(query, str) or len(query) > 240 or not (terms := words(query)):
+    if not isinstance(query, str) or len(query) > 240:
         raise ValueError("enter search terms of up to 240 characters")
     if type(limit) is not int or not 1 <= limit <= 10:
         raise ValueError("limit must be 1 through 10")
+    original = query.strip().casefold().removeprefix("/").removeprefix("pstack:")
     records = catalog()
+    terms = words(query)
+    # A complete procedure name can also be a stop word, as in /how.
+    if not terms and not any(original in r.get("pstack", {}) for r in records.values()):
+        raise ValueError("enter search terms of up to 240 characters")
     if kind is not None and kind not in {r["kind"] for r in records.values()}:
         raise ValueError("unknown document kind")
     primary = {frozenset(words(name)): key for name, key in [
@@ -257,6 +274,11 @@ def search(query, limit=5, kind=None):
                 best, selected = quality, header
         score = sum(10 if t in title else 8 if t in tags else 4 if t in summary
                     else 1 if t in body else 0 for t in terms)
+        route = item.get("pstack", {}).get(original)
+        if route:
+            target = route.partition("#")[2]
+            selected = next((h for h, _, _ in parts if h["anchor"] == target), parts[0][0])
+            score += 100
         if not score:
             continue
         if item["id"] == primary.get(frozenset(terms)):

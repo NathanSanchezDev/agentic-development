@@ -14,6 +14,12 @@ Run the relevant checks and summarize observed behavior. Draft a title naming th
 
 If authorized to open a PR, check for an existing PR for the same head and base. Push only the intended branch with an ordinary fast-forward update. Select draft status from the request and project policy. Reconcile ambiguous responses before retrying.
 
+## Prepare the reviewer’s first minute
+
+Use the project title convention and name the affected behavior. Write why the old result mattered, what changed, scope, the rejected alternative a reviewer is likely to ask about, affected callers and verification. Include before and after observations with the tested revision. Keep long logs in a sanitized artifact. Link parent and child changes, marking anything that only works at the combined tip.
+
+Inspect the final diff again after formatting and generated output. Resolve source repository, branch, target repository and actual base. If creation times out, query by all four and verify the head before reusing a result. A matching branch name from another fork proves nothing. Report the resulting state. Monitoring requires its own request.
+
 ## Finish
 
 Read back the PR URL, base and head. When access is missing, return the ready-to-use body and specific remaining step. Opening a PR never implies merging it.

@@ -1,10 +1,10 @@
 # The pstack adaptation map
 
-[Choose a skill](../skills/README.md) · [Source and credit](../ATTRIBUTION.md)
+[Decision audit and challenge cases](13-pstack-audit.md) · [Choose a skill](../skills/README.md) · [Source and credit](../ATTRIBUTION.md)
 
 This review covers 63 SKILL.md files and 22 playbooks at [pstack 0.15.51](https://github.com/cursor/plugins/tree/200f83121db39557df1aaed3bd11738d6b4f2eff/pstack). Lauren Tan’s three Benny files are separate from the 60 core definitions. Each row links the specific upstream revision to the procedure or decision in this repository. The middle column describes the original. The last link opens the adaptation.
 
-The original pack consolidates overlapping triggers into nine skills. It replaces fixed model panels with capability checks and optional independent review. The queue, intake, measurement and state helpers operate on local input. They do not grant merge rights, run a hosted bot or reproduce a prover. See [the implementation boundaries](../integrations/README.md#limits) before running a workflow.
+Our adaptation consolidates overlapping triggers into nine skills. It replaces fixed model panels with capability checks and explicit reviewer roles. The queue, intake, measurement and state helpers operate on local input. They do not grant merge rights, run a hosted bot or reproduce a prover. See [the implementation boundaries](../integrations/README.md#limits) before running a workflow.
 
 ## Workflows
 

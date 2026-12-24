@@ -21,3 +21,19 @@ python3 "$model" generate --depth 4 |
 The adapter reads one JSON object per line with name, start and events. It returns name and history in input order. History contains a complete stock object after every event. Depth 4 gives 121 ordered cases. The checker reports the shortest failing prefix by length. Exit 0 means all histories match, 1 means a mismatch, 2 means malformed or incomplete observations. Depth is limited to 1 through 7.
 
 This finite check does not explore interleavings inside a delivery. To model a database race, separate read, claim, commit, crash and acknowledge into distinct actions. Link atomic transitions to real storage guarantees. Validate a counterexample using two workers before changing service behavior.
+
+
+## Read a failing prefix
+
+Run the pipeline above with the last-ID consumer. For west starting at ten, decode the first failing prefix as follows. Preserve the remembered ID in a separate column because the same stock value can have different successors.
+
+| Step | Event | Last ID remembered | Expected west | Observed west |
+| --- | --- | --- | --- | --- |
+| 0 | Start | None | 10 | 10 |
+| 1 | A removes two | A | 8 | 8 |
+| 2 | B removes one | B | 7 | 7 |
+| 3 | A returns | A | 7 | 5 |
+
+The oracle retains both IDs. The running consumer forgets A when B arrives. Repeat with the scoped consumer and the same bound. A pass excludes that discrepancy in these histories only. If the distinction depends on an unseen variable, add it to the projection before drawing conclusions.
+
+Adapted from [Lauren Tan’s statechart workflow](https://github.com/cursor/plugins/blob/200f83121db39557df1aaed3bd11738d6b4f2eff/pstack/skills/statechart/SKILL.md). [MIT notice](../../agentic-dev/LICENSE.pstack)

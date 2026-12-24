@@ -1,6 +1,6 @@
 # Handbook index
 
-107 indexed pages. Choose a topic below or search by a symptom from the repository root.
+110 indexed pages. Choose a topic below or search by a symptom from the repository root.
 
 ```sh
 python3 -B tools/handbook.py search "duplicate callbacks" --limit 3
@@ -31,6 +31,7 @@ Generated from the [machine catalog](index.json). Edit the source pages and rebu
 - [The pstack adaptation map](docs/10-upstream-map.md)
 - [Behavior trials for the portable pack](docs/11-behavior-trials.md)
 - [12 · How much does an agent need to read?](docs/12-harness-engineering.md)
+- [Auditing the pstack workflows](docs/13-pstack-audit.md)
 
 ## Working environments
 
@@ -130,9 +131,11 @@ Generated from the [machine catalog](index.json). Edit the source pages and rebu
 ## Supporting references
 
 - [Go service checks](skills/ad-build/references/go.md)
+- [Monitor a pull request stack offline](skills/ad-deliver/references/monitor.md)
 - [Inspect readiness offline](skills/ad-deliver/references/queue.md)
 - [Pick the right page](skills/ad-docs/references/pages.md)
 - [Matched evaluation records](skills/ad-eval/references/pairs.md)
+- [Check trial contamination and missing runs](skills/ad-eval/references/trial-audit.md)
 - [Turn a source into a testable decision](skills/ad-research/references/evidence.md)
 - [Bound a tool call](skills/ad-tools/references/call.md)
 - [Local issue intake](skills/ad-triage/references/intake.md)
