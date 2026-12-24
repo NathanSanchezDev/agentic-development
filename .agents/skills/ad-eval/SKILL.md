@@ -23,4 +23,10 @@ Read the linked procedure for the matching task before executing it.
 
 **Audit a performance claim.** Inspect what starts and stops the clock. Equalize data size, concurrency, warm-up and resource limits. Count actual results, errors, retries and cache hits. Alternate versions, report raw runs and spread, and take a separate profile to locate the limiting resource. Check the magnitude against available CPU, disk or network capacity and a user-visible metric. Treat missing work or overlapping noise as inconclusive.
 
+## Harness comparisons
+
+When changing instructions, tool access or response size, vary one element at a time. Freeze the model, permissions, fixtures and independent checks. Include a task that needs omitted evidence. Charge follow-up reads, failures and retries to the same trial. Compare pass counts, critical failures and total spend per verified success. Report payload bytes separately from measured token usage. Treat a missing bill as unknown and a zero-success ratio as undefined.
+
+This comparison draws on [Philipp Schmid’s AI Engineer talk](https://www.youtube.com/watch?v=AnUH-wLTizU&t=378s).
+
 Adapted from [pstack by Lauren Tan (@poteto)](https://github.com/cursor/plugins/blob/200f83121db39557df1aaed3bd11738d6b4f2eff/pstack/README.md). [MIT notice](../agentic-dev/LICENSE.pstack)

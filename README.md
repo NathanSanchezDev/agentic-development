@@ -6,6 +6,8 @@
 
 Adapted from [Lauren Tan’s pstack](https://github.com/cursor/plugins/tree/200f83121db39557df1aaed3bd11738d6b4f2eff/pstack). This independent Codex implementation includes [her original MIT notice](.agents/skills/agentic-dev/LICENSE.pstack).
 
+[Measure harness overhead](docs/12-harness-engineering.md) with a second lecture and an offline experiment. Can you diagnose a duplicate shipment from 241 bytes of evidence?
+
 ## Try it in Codex
 
 Open this checkout in Codex and ask the following.
@@ -37,6 +39,7 @@ That gap is the subject of this guide. It follows one bug from a vague report th
 | 09 · [Codex setup and examples](docs/09-codex.md) | How do I run the skills here or copy them into another repository? |
 | 10 · [Upstream adaptation map](docs/10-upstream-map.md) | Where did each skill, principle and playbook go? |
 | 11 · [Behavior trials](docs/11-behavior-trials.md) | How can I assess an actual Codex session? |
+| 12 · [Harness engineering](docs/12-harness-engineering.md) | How much does an agent need to read to diagnose a bug? |
 
 ## Try one experiment
 
@@ -50,6 +53,8 @@ The command runs three implementations against the same cases. Look at the row f
 
 ## Where the ideas came from
 
-This is an independent reading of Lauren Tan’s [*SpaceX AI Engineer Lauren Tan: Part 1*](https://www.youtube.com/watch?v=XALMxKMRFS8), uploaded by Agentic AI on December 3, 2026. The guide draws on the timestamped transcript. The examples, decision tables, measurements and rollout recommendations are original teaching material. They do not describe an employer’s production environment.
+The original guide is an independent reading of Lauren Tan’s [*SpaceX AI Engineer Lauren Tan: Part 1*](https://www.youtube.com/watch?v=XALMxKMRFS8), uploaded by Agentic AI on December 3, 2026. The guide draws on the timestamped transcript. The examples, decision tables, measurements and rollout recommendations are original teaching material. They do not describe an employer’s production environment.
 
 The most useful place to start in the recording is [05:39](https://www.youtube.com/watch?v=XALMxKMRFS8&t=339s), where Tan explains what an agent needs to observe for itself.
+
+[Chapter 12](docs/12-harness-engineering.md) builds on Philipp Schmid’s [AI Engineer Code Summit talk](https://www.youtube.com/watch?v=AnUH-wLTizU), published December 7, 2026. Start at [06:18](https://www.youtube.com/watch?v=AnUH-wLTizU&t=378s) for the comparison. Run `python3 -B tools/harness_lab.py` to see what a compact tool response preserves in this repository’s replay.

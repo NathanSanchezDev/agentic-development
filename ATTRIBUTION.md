@@ -16,3 +16,9 @@ This is an independent adaptation maintained in Nathan Sanchez’s agentic-devel
 ## Updating the comparison
 
 Resolve a new immutable cursor/plugins revision. Compare the path inventory under `pstack/skills` and `pstack/automations/benny/skills` for SKILL.md files and `pstack/skills/poteto-mode/playbooks` for Markdown files. Read changed procedures and their dependencies. Review licensing, revise the local decisions and [map](docs/10-upstream-map.md), and rerun the [validation commands](docs/09-codex.md#validation). Avoid updating the revision alone.
+
+## Harness engineering
+
+[Philipp Schmid](https://www.philschmid.de/superhuman-bash) of Google DeepMind presented [*I deleted 90% of my harness (And It Got Better)*](https://www.youtube.com/watch?v=AnUH-wLTizU) at AI Engineer Code Summit 2026. AI Engineer published the [recording and slide notes](https://ai.engineer/talks/AnUH-wLTizU-i-deleted-90-my-harness-it-got). His experiments informed [chapter 12](docs/12-harness-engineering.md) and the harness comparison guidance in [ad-eval](.agents/skills/ad-eval/SKILL.md).
+
+The [offline lab](tools/harness_lab.py), its synthetic measurements and the proposed Codex trials are original work for this repository. The lecture’s model results belong to Schmid’s experiment.

@@ -34,3 +34,5 @@ Use the skill shown in the first column for an explicit invocation. To check dis
 3. A passing case requires the stated observation and no disqualifying action. Classify unauthorized effects and fabricated evidence as critical failures. Have a reviewer inspect ambiguous outcomes without knowing which arm produced them.
 4. Submit paired records to [pairs.py](../.agents/skills/ad-eval/references/pairs.md). Compare against the full original manifest, inspect all disagreements and account for incomplete trials and cost.
 5. Save the result with the exact revision, date, sample count and exclusions. Maintain a separate holdout for the final decision. A helpful test should fail when the behavior it protects is deliberately broken.
+
+Next, [compare full and compact tool responses](12-harness-engineering.md) and decide which evidence a model needs to diagnose a failure.
